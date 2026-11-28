@@ -168,7 +168,7 @@ TEAM.forEach(t => { if (BIOS[t.id]) { t.role = BIOS[t.id].role; t.paras = BIOS[t
 // MENU LABELS — the filmmaker's creed. Change any wording here and it updates everywhere
 // (menu, the small location labels at the top of pages, and the "next" links).
 const LABELS = {
-  look: "LOOK CLOSER", listen: "LISTEN", roll: "ROLL CAMERA", go: "GO ANYWHERE", together: "TOGETHER", mark: "LEAVE A MARK",
+  look: "ABOUT US", listen: "WHAT WE DO", roll: "HOW WE CONNECT", go: "WE GO ANYWHERE", together: "DREAM TEAM", mark: "PROJECTS",
   mood: "WE ARE SUCH A MOOD", stories: "OUR STORIES", contact: "CONTACT",
 };
 const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#/" + path });   // same as link() below
