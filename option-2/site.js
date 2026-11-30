@@ -189,9 +189,9 @@ const WHAT_INTRO = [
 const WHY_INTRO = [
   { id: "how-we-connect", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "HOW WE CONNECT", title: "IT BEGINS<br>WITH CURIOSITY.",
     paras: [
-      "The most compelling stories often reveal themselves in unexpected ways. A quiet conversation, an unguarded moment, a simple gesture that says more than the words that follow.",
-      "We approach every project with an open mind, a genuine curiosity, and a desire to understand the people at their heart, and the experiences at their core. We listen, observe, and allow the story to unfold naturally, discovering the moments of truth that make each film uniquely human.",
-      "Because real connection can’t be manufactured. It has to be earned." ],
+      "FLATTERY FILMS TURNS THE POWER OF AUTHENTIC HUMAN STORYTELLING INTO CINEMATIC EXPERIENCES THAT MOVE AUDIENCES, FORGE EMOTIONAL CONNECTIONS, AND LEAVE A LASTING IMPRESSION.",
+     
+      "FLATTERY WILL GET YOU EVERYWHERE!." ],
     links: [NEXT(LABELS.listen, "about")] },
 ];
 const ABOUT_INTRO = [
