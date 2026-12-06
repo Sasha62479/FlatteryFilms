@@ -362,3 +362,6 @@ a.head{text-decoration:none}
 .foot svg{width:17px;height:17px;display:block}
 .option-tag{left:auto;right:24px}
 .open .foot{opacity:0;pointer-events:none}
+
+/* PREVIOUS · NEXT at the end of every page */
+.pager{margin-top:34px}

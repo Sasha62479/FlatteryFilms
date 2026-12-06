@@ -183,6 +183,18 @@ const LABELS = {
 };
 const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#/" + path });   // same as link() below
 
+// PAGE ORDER — every page ends with PREVIOUS · NEXT in this order (same as the menu).
+// The ends wrap round to HOME. A project joins the line as soon as it has chapters.
+const ORDER = [["about", LABELS.about], ["what", LABELS.what], ["where", LABELS.go], ["who", LABELS.team],
+  ...PROJECTS.filter(p => p.chapters).map(p => ["what/" + p.id, p.title]),
+  ["stories", LABELS.stories], ["mood", LABELS.mood], ["contact", LABELS.contact]];
+const HOME_PAGE = ["", "HOME"];
+const pager = path => {
+  const i = ORDER.findIndex(([p]) => p === path), prev = ORDER[i - 1] || HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;
+  return [{ label: "PREVIOUS &nbsp;·&nbsp; " + prev[1], href: "#/" + prev[0] }, { label: "NEXT &nbsp;·&nbsp; " + next[1], href: "#/" + next[0] }];
+};
+const pagerHTML = path => `<div class="end-links pager">${pager(path).map(l => `<a href="${l.href}">${l.label}</a>`).join("")}</div>`;
+
 const WHAT_INTRO = [
   { id: "what-we-do", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "WHAT", title: "WHAT WE DO",
     paras: [
@@ -223,7 +235,7 @@ const ABOUT_INTRO = [
     paras: [
       "Flattery Films is a collective of award-winning directors, cinematographers, and producers united by a shared commitment to meaningful storytelling.",
       "We believe great storytelling begins with trust. It’s what allows us to look deeper, connect more honestly, and capture the moments that make a story worth telling." ],
-    links: [NEXT(LABELS.what, "what"), { label: LABELS.connect, href: "#/why" }] },
+    links: pager("about") },
 ];
 const WHERE_INTRO = { id: "everywhere", intro: true, img: IMG + "alaska-helicopter-glacier.jpg", kicker: LABELS.go, title: "EVERYWHERE!",
   lede: "Air · Sea · Studio · Land.", paras: ["Flattery will get you everywhere!"] };
@@ -717,7 +729,7 @@ function mountProject(app, p, chapterId) {
   return mountStory(app, {
     list: p.chapters, total: p.chapters.length, base: "what/" + p.id,
     crumb: `<button data-mark>${LABELS.projects}</button> &nbsp;/&nbsp; ${p.title}`,
-    endLinks: `<button data-top>BACK TO THE START</button>${p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>` : ""}<a href="${link("stories")}">ALL STORIES</a><a href="${link("")}">HOME</a>`,
+    endLinks: `${p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>` : ""}${pager("what/" + p.id).map(l => `<a href="${l.href}">${l.label}</a>`).join("")}`,
   }, chapterId);
 }
 
@@ -731,7 +743,7 @@ function mountWho(app, personId) {
     iris: true,
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
-    endLinks: `<button data-top>BACK TO THE START</button><button data-who>PICK SOMEONE</button>`,
+    endLinks: pager("who").map(l => `<a href="${l.href}">${l.label}</a>`).join(""),
     onShow: c => document.querySelectorAll(".people a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
   }, personId);
 }
@@ -750,7 +762,7 @@ function mountWhat(app) {
     <header><div class="kicker">FLATTERY FILMS</div><h2>${LABELS.what}</h2>
       <p class="lede">${lede}</p><div class="cols">${rest.map(t => `<p>${t}</p>`).join("")}</div></header>
     <section class="phases">${PHASES.map(phase).join("")}</section>
-    <div class="end-links"><a href="${link("where")}">NEXT &nbsp;·&nbsp; ${LABELS.go}</a><button data-mark>${LABELS.projects}</button></div>
+    ${pagerHTML("what")}
   </main>`;
   // mouse: the list rolls out while the cursor is on the square · touch / keyboard: tap or Enter to open and close
   app.querySelectorAll(".phase").forEach(el => {
@@ -778,7 +790,7 @@ function mountWhereStory(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), kicker: LABELS.go + " · " + String(i + 1).padStart(2, "0"), title: w.word, text: w.line,
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
-  worlds[worlds.length - 1].links = [NEXT(LABELS.team, "who")];
+  worlds[worlds.length - 1].links = pager("where");
   const list = [WHERE_INTRO, ...worlds];
   return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND` }, chapterId);
 }
@@ -822,7 +834,7 @@ function mountWhere(app) {
 function mountMood(app) {
   const s = screen(app, "mood", `
     <div class="kicker">MOOD · REEL</div><h2>WE ARE<br>SUCH A MOOD</h2>
-    <button class="btn-line sound">PLAY WITH SOUND</button>`,
+    <button class="btn-line sound">PLAY WITH SOUND</button>${pagerHTML("mood")}`,
     `<video class="film" src="${REEL}" muted loop playsinline autoplay></video>`);
   const v = $("video", s), b = $(".sound", s);
   b.onclick = () => {
@@ -837,7 +849,7 @@ function mountContact(app) {
   screen(app, "contact", `
     <div class="kicker">CONTACT</div><h2>FLATTERY WILL GET<br>YOU EVERYWHERE</h2>
     <a class="email" href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a>
-    <ul class="socials">${SOCIAL.map(s => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}</ul>`,
+    <ul class="socials">${SOCIAL.map(s => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}</ul>${pagerHTML("contact")}`,
     `<div class="still" style="background-image:url('${PEN}Sean+Water+Shot.jpeg?format=auto')"></div>`);
 }
 
@@ -849,7 +861,7 @@ function mountStories(app) {
     : [`<li><span><b>${p.num}</b>${p.title} &nbsp;—&nbsp; SOON</span></li>`]);
   const s = screen(app, "stories", `
     <div class="kicker">STORIES</div><h2>EVERY IMAGE<br>HAS A STORY</h2>
-    <ul class="rows">${rows.join("")}</ul>`,
+    <ul class="rows">${rows.join("")}</ul>${pagerHTML("stories")}`,
     `<div class="still"></div>`);
   const still = $(".still", s);
   s.querySelectorAll("a[data-img]").forEach(a => a.addEventListener("pointerenter", () => {
