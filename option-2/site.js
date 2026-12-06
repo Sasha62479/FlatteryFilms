@@ -212,7 +212,7 @@ const WHAT_INTRO = [
 //   img = the square's picture · clip = optional silent video that plays in the square
 const V = "../assets/video/", POST = "../assets/img/posters/";
 const PHASES = [
-  { title: "PRE-PRODUCTION", img: IMG + "thin-space-scotland-bagpiper.jpg",
+  { title: "PRE-PRODUCTION", img: IMG + "pre-production-bote-collage.jpg",
     list: ["Permitting", "Show Development", "Original Scripting", "Script Rewrites", "Talent Acquisition",
            "Location Scouting &amp; Procurement", "Local Hires"] },
   { title: "PRODUCTION", img: IMG + "sean-murphy-water-softbox.jpg",
