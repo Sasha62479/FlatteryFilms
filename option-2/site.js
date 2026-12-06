@@ -203,7 +203,7 @@ const PHASES = [
   { title: "PRE-PRODUCTION", img: IMG + "thin-space-scotland-bagpiper.jpg",
     list: ["Permitting", "Show Development", "Original Scripting", "Script Rewrites", "Talent Acquisition",
            "Location Scouting &amp; Procurement", "Local Hires"] },
-  { title: "PRODUCTION", img: POST + "where-air-flight.jpg", clip: V + "where-air-flight.mp4",
+  { title: "PRODUCTION", img: IMG + "sean-murphy-water-softbox.jpg",
     list: ["Studio &amp; On-Location Production", "Cinematic Drone Cinematography", "Deep-Sea Filming",
            "Behind-the-Scenes (BTS)", "World-Class Still Photography"] },
   { title: "POST-PRODUCTION", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4",
