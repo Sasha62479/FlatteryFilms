@@ -100,9 +100,18 @@ const HOME_STILLS = [
   { src: PEN + "Thin-Space-Scotland-Sean-Murphy-D5-052547463.jpg", caption: "Thin Space — Scotland.", story: "what/thin-space/scotland" },
   { src: PEN + "Thin-Space-Scotland-Sean-Murphy-D1Leica-052536906.jpg", caption: "Thin Space — Scotland.", story: "what/thin-space/end" },
   { src: PEN + "Thin-Space-Scotland-Sean-Murphy-D2-052537900.jpg", caption: "Thin Space — Scotland.", story: "what/thin-space/intro" },
-  { src: PEN + "5I9A9838.jpg", caption: "Thin Space — Scotland." },
-  { src: PEN + "Image+3-10-24+at+10.40%E2%80%AFAM.jpg", caption: "Alaska — U.S." },
-  { src: PEN + "Sean+Water+Shot.jpeg?format=auto", caption: "Alaska — U.S." },
+  { src: PEN + "5I9A9838.jpg" },
+  { src: PEN + "Image+3-10-24+at+10.40%E2%80%AFAM.jpg" },
+  { src: PEN + "Sean+Water+Shot.jpeg?format=auto" },
+  { src: PEN + "Thin-Space-Bahamas-crab+under+water.jpg" },
+  { src: PEN + "Sean-Bison close up.jpg" },
+  { src: PEN + "Thin-Space-Scotland-FoodGrill-Tommy in the background with chefs hands in front.jpg" },
+  { src: PEN + "SeanMurphy- Tenatious D Boxing Shot.jpg" },
+  { src: PEN + "Thin-Space-Eric-Pall293340adino-Sean-Murphy-D3-CostaRica-1124.jpg" },
+  { src: PEN + "20161018-Blog_newwork113056.JPG" },
+  { src: PEN + "Image 3-12-24 at 12.35 PM.jpg" },
+  { src: PEN + "IMG_4175.jpeg" },
+  { src: PEN + "Image 3-21-24 at 12.51 PM.jpg" },
 ];
 
 // ---------------------------------------------------------------------
@@ -237,7 +246,7 @@ function mountHome(app) {
 
   // 2) LOOK & FEEL
   const SPEED       = 14;   // film speed, px per second (0 = still)
-  const HOVER_SPEED = 2;    // speed while the cursor is on the logo (slows so you can pick a frame)
+  const HOVER_SPEED = 4;    // speed while the cursor is on the logo (slows so you can pick a frame)
   const IDLE_ALPHA  = 0.75;  // brightness of the black-and-white frames at rest (0–1)
   const COLOR_REACH = 1.3;  // how far the colour spreads from the cursor, in frame-widths
 
