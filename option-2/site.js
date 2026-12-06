@@ -196,24 +196,19 @@ const WHAT_INTRO = [
            "Location procurement", "Voice-over", "Original scoring", "Show development", "Studio and on location", "Drone",
            "Deep sea capabilities", "BTS", "Product & marketing stills", "In-house editing", "Color correction", "Sound design", "Edit direction"] },
 ];
-// WHAT WE DO — one square card per kind of work, each with a real example.
-//   title = the service · does = what's included · eg = the example shown · img = square picture
-//   clip  = optional silent video that plays inside the square on hover · href = where the card opens
+// WHAT WE DO — three squares. Hover (or tap) one and its list rolls out over black.
+//   img = the square's picture · clip = optional silent video that plays in the square
 const V = "../assets/video/", POST = "../assets/img/posters/";
-const SERVICES = [
-  { title: "DOCUSERIES",            does: "Docuseries · Show development",            eg: "Thin Space",            img: IMG + "thin-space-costa-rica-boat.jpg",        href: "what/thin-space" },
-  { title: "ORIGINAL SERIES",       does: "Show development · Docuseries",            eg: "Wild Response",         img: IMG + "wild-response-helicopter.jpg" },
-  { title: "FULL-LENGTH FILMS",     does: "Full-length docs · Full-length features",  eg: "The USS United States", img: "" },
-  { title: "BRANDED FILMS",         does: "Branded content",                           eg: "Beneath the Surface · BOTE", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4", href: "what/short-films/beneath-the-surface" },
-  { title: "SCRIPTING",             does: "Original scripting · Script rewrites",      eg: "Devils of the Deep",    img: POST + "short-devils-of-the-deep.jpg", clip: V + "short-devils-of-the-deep.mp4", href: "what/short-films/devils-of-the-deep" },
-  { title: "TALENT & LOCATIONS",    does: "Talent acquisition · Location procurement", eg: "Thin Space · Scotland", img: IMG + "thin-space-scotland-bagpiper.jpg",     href: "what/thin-space/scotland" },
-  { title: "DRONE",                 does: "Aerial, from the view above",               eg: "Air",                   img: POST + "where-air-flight.jpg", clip: V + "where-air-flight.mp4", href: "where/air" },
-  { title: "DEEP SEA",              does: "Underwater capabilities",                   eg: "Thin Space · Mexico",   img: IMG + "thin-space-mexico-underwater.jpg",     href: "where/sea" },
-  { title: "STUDIO & ON LOCATION",  does: "Studio, network, anywhere",                 eg: "Sean Murphy · boxing",  img: IMG + "sean-murphy-boxing.jpg",               href: "where/studio" },
-  { title: "PRODUCT & MARKETING STILLS", does: "Stills for brands and campaigns",       eg: "Sean Murphy",           img: IMG + "sean-murphy-shoe-fence.jpg",           href: "who/sean" },
-  { title: "BEHIND THE SCENES",     does: "BTS for every shoot",                       eg: "Thin Space · Scotland", img: IMG + "thin-space-scotland-dinner-shoot.jpg" },
-  { title: "POST-PRODUCTION",       does: "In-house editing · Color · Sound design · Original scoring · Voice-over · Edit direction",
-                                                                                       eg: "Simmer Down",           img: POST + "short-simmer-down.jpg", clip: V + "short-simmer-down.mp4", href: "what/short-films/simmer-down" },
+const PHASES = [
+  { title: "PRE-PRODUCTION", img: IMG + "thin-space-scotland-bagpiper.jpg",
+    list: ["Permitting", "Show Development", "Original Scripting", "Script Rewrites", "Talent Acquisition",
+           "Location Scouting &amp; Procurement", "Local Hires"] },
+  { title: "PRODUCTION", img: POST + "where-air-flight.jpg", clip: V + "where-air-flight.mp4",
+    list: ["Studio &amp; On-Location Production", "Cinematic Drone Cinematography", "Deep-Sea Filming",
+           "Behind-the-Scenes (BTS)", "World-Class Still Photography"] },
+  { title: "POST-PRODUCTION", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4",
+    list: ["Editing", "Editorial Direction", "Color Correction", "Sound Design", "Original Scoring", "Voiceover",
+           "Fast-Channel Creation"] },
 ];
 const WHY_INTRO = [
   { id: "how-we-connect", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "HOW WE CONNECT", title: "IT BEGINS<br>WITH CURIOSITY.",
@@ -228,7 +223,7 @@ const ABOUT_INTRO = [
     paras: [
       "Flattery Films is a collective of award-winning directors, cinematographers, and producers united by a shared commitment to meaningful storytelling.",
       "We believe great storytelling begins with trust. It’s what allows us to look deeper, connect more honestly, and capture the moments that make a story worth telling." ],
-    links: [NEXT(LABELS.go, "where")] },
+    links: [NEXT(LABELS.what, "what"), { label: LABELS.connect, href: "#/why" }] },
 ];
 const WHERE_INTRO = { id: "everywhere", intro: true, img: IMG + "alaska-helicopter-glacier.jpg", kicker: LABELS.go, title: "EVERYWHERE!",
   lede: "Air · Sea · Studio · Land.", paras: ["Flattery will get you everywhere!"] };
@@ -260,7 +255,7 @@ const SOCIAL = [
 // =====================================================================
 function mountHome(app) {
   app.innerHTML = `<main class="hero"><div class="hero-in"><canvas id="logo" aria-label="Flattery Films logo as a moving film strip"></canvas>
-    <p class="tagline">FLATTERY WILL GET YOU <span>EVERYWHERE!</span></p></div></main>
+    <p class="tagline">FLATTERY WILL GET YOU EVERYWHERE!</p></div></main>
     <div class="lightbox" id="lightbox"><figure><img alt=""><p></p><a class="story-link" hidden>READ THE STORY</a></figure></div>`;
   let alive = true;
   const STILLS = HOME_STILLS;
@@ -535,6 +530,17 @@ function mountHome(app) {
 const link = path => "#/" + path;
 const $ = (sel, root = document) => root.querySelector(sel);
 
+// ---- FOOTER — small social icons, bottom left on every page ----
+(() => {
+  const ICON = {
+    INSTAGRAM: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/>',
+    FACEBOOK:  '<path d="M14 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5H17V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H8v3h2.6V21"/>',
+    YOUTUBE:   '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>',
+  };
+  document.body.insertAdjacentHTML("beforeend", `<footer class="foot">${SOCIAL.map(s => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}" title="${s.label}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">${ICON[s.label] || ""}</svg></a>`).join("")}</footer>`);
+})();
+
 // ---- MENU (assets/site.js on the real site) ----
 (() => {
   // href = goes straight to its page · services / people / projects = opens like an accordion
@@ -730,26 +736,30 @@ function mountWho(app, personId) {
   }, personId);
 }
 
-// ---- PAGE · WHAT (what/) — the write-up, then a grid of square cards (SERVICES above) ----
+// ---- PAGE · WHAT (what/) — the write-up, then PRE-PRODUCTION / PRODUCTION / POST-PRODUCTION ----
 function mountWhat(app) {
   const [lede, ...rest] = WHAT_INTRO[0].paras;
-  const card = c => {
-    const tag = c.href ? `a href="${link(c.href)}"` : "div";
-    const pic = c.img ? `<span class="sq" style="background-image:url('${c.img}')">${c.clip ? `<video muted loop playsinline preload="none" data-src="${c.clip}"></video>` : ""}</span>`
-                      : `<span class="sq empty"><em>STILLS COMING</em></span>`;
-    return `<${tag} class="card">${pic}<b>${c.title}</b><span class="does">${c.does}</span><span class="eg">${c.eg}</span></${c.href ? "a" : "div"}>`;
-  };
+  const phase = (c, i) => `<div class="phase" tabindex="0" aria-expanded="false">
+      <div class="sq" style="background-image:url('${c.img}')">
+        ${c.clip ? `<video muted loop playsinline autoplay preload="metadata" src="${c.clip}"></video>` : ""}
+        <div class="roll"><ul>${c.list.map((t, j) => `<li style="--d:${j * 60}ms">${t}</li>`).join("")}</ul></div>
+      </div>
+      <b><i>${String(i + 1).padStart(2, "0")}</i>${c.title}</b><span class="hint">${c.list.length} SERVICES</span>
+    </div>`;
   app.innerHTML = `<main class="wwd">
     <header><div class="kicker">FLATTERY FILMS</div><h2>${LABELS.what}</h2>
       <p class="lede">${lede}</p><div class="cols">${rest.map(t => `<p>${t}</p>`).join("")}</div></header>
-    <section class="cards">${SERVICES.map(card).join("")}</section>
-    <div class="end-links"><button data-mark>${LABELS.projects}</button><a href="${link("why")}">NEXT &nbsp;·&nbsp; ${LABELS.connect}</a></div>
+    <section class="phases">${PHASES.map(phase).join("")}</section>
+    <div class="end-links"><a href="${link("where")}">NEXT &nbsp;·&nbsp; ${LABELS.go}</a><button data-mark>${LABELS.projects}</button></div>
   </main>`;
-  // a card with a clip plays it, silently, while the cursor is on it
-  app.querySelectorAll(".card").forEach(el => {
-    const v = el.querySelector("video"); if (!v) return;
-    el.addEventListener("pointerenter", () => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); el.classList.add("playing"); });
-    el.addEventListener("pointerleave", () => { v.pause(); el.classList.remove("playing"); });
+  // mouse: the list rolls out while the cursor is on the square · touch / keyboard: tap or Enter to open and close
+  app.querySelectorAll(".phase").forEach(el => {
+    const set = on => { el.classList.toggle("open", on); el.setAttribute("aria-expanded", on); };
+    let mouse = false;
+    el.addEventListener("pointerenter", e => { mouse = e.pointerType === "mouse"; if (mouse) set(true); });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") set(false); });
+    el.addEventListener("click", () => { if (!mouse) set(!el.classList.contains("open")); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(!el.classList.contains("open")); } });
   });
 }
 
