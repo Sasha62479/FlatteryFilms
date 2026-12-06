@@ -107,7 +107,7 @@ const HOME_STILLS = [
   { src: PEN + "Sean-Bison close up.jpg" },
   { src: PEN + "Thin-Space-Scotland-FoodGrill-Tommy in the background with chefs hands in front.jpg" },
   { src: PEN + "SeanMurphy- Tenatious D Boxing Shot.jpg" },
-  { src: PEN + "Thin-Space-Eric-Pall293340adino-Sean-Murphy-D3-CostaRica-1124.jpg" },
+  { src: PEN + "6.jpg" },
   { src: PEN + "20161018-Blog_newwork113056.JPG" },
   { src: PEN + "Image 3-12-24 at 12.35 PM.jpg" },
   { src: PEN + "IMG_4175.jpeg" },
