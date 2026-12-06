@@ -82,7 +82,13 @@ a{color:inherit}
    HOME — film-strip logo (index.html on the site)
    ===================================================================== */
 .hero{min-height:100vh;display:grid;place-items:center}
-#logo{width:min(86vmin,720px);aspect-ratio:1;display:block;touch-action:none}
+#logo{width:min(80vmin,680px);aspect-ratio:1;display:block;touch-action:none}
+.hero-in{display:flex;flex-direction:column;align-items:center}
+/* the company line, centred under the logo; fades in once the film is running */
+.tagline{margin-top:-3.5vmin;font-size:clamp(11px,1.25vw,15px);letter-spacing:.5em;padding-left:.5em;color:var(--dim);text-align:center;
+  opacity:0;animation:tagline 1.6s ease 1.2s forwards}
+.tagline span{color:var(--red)}
+@keyframes tagline{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.92);display:grid;place-items:center;
   opacity:0;pointer-events:none;transition:opacity .5s;cursor:zoom-out;padding:24px}
 .lightbox.show{opacity:1;pointer-events:auto}

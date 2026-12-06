@@ -259,7 +259,8 @@ const SOCIAL = [
 //  PAGE · HOME — the film-strip logo (same code as index.html)
 // =====================================================================
 function mountHome(app) {
-  app.innerHTML = `<main class="hero"><canvas id="logo" aria-label="Flattery Films logo as a moving film strip"></canvas></main>
+  app.innerHTML = `<main class="hero"><div class="hero-in"><canvas id="logo" aria-label="Flattery Films logo as a moving film strip"></canvas>
+    <p class="tagline">FLATTERY WILL GET YOU <span>EVERYWHERE!</span></p></div></main>
     <div class="lightbox" id="lightbox"><figure><img alt=""><p></p><a class="story-link" hidden>READ THE STORY</a></figure></div>`;
   let alive = true;
   const STILLS = HOME_STILLS;
