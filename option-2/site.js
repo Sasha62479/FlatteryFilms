@@ -184,7 +184,8 @@ const LABELS = {
 const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#/" + path });   // same as link() below
 
 const WHAT_INTRO = [
-  { id: "what-we-do", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "WHAT", title: "WHAT WE DO",
+  { id: "what-we-do", intro: true, clip: "../assets/video/what-we-do-beneath-the-surface.mp4", img: "../assets/img/posters/what-we-do-beneath-the-surface.jpg",
+    kicker: "WHAT", title: "WHAT WE DO",
     paras: [
       "Flattery Films is a collective of award-winning directors, cinematographers, and producers united by a shared commitment to meaningful storytelling.",
       "We create cinematic documentaries and docuseries that explore the honesty, complexity, and beauty of the human experience.",
@@ -520,7 +521,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
   // href = goes straight to its page · services / people / projects = opens like an accordion
   const MENU = [
     { label: LABELS.about,    href: link("about") },                    // About us
-    { label: LABELS.what,     services: WHAT_INTRO[1].list },           // What we do (services)
+    { label: LABELS.what,     href: link("what") },                     // What we do → services → projects
     { label: LABELS.go,       href: link("where") },                    // Air · Sea · Studio · Land
     { label: LABELS.team,     people: TEAM, more: ["WHO WE ARE", "who"] },
     { label: LABELS.projects, projects: PROJECTS },                     // Projects
