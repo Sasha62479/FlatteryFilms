@@ -174,11 +174,12 @@ const BIOS = {
     "Whether he’s part of the team or a one-man-show, Shane’s creativity and adaptability have made him a force within the world of TV and video production. Creating, hosting, and shooting television shows for Nat Geo, Animal Planet, and the Travel Channel, Shane has shot in over 30 countries and accumulated over 32 major awards." ] },
 };
 TEAM.forEach(t => { if (BIOS[t.id]) { t.role = BIOS[t.id].role; t.paras = BIOS[t.id].paras; t.intro = true; } });
-// MENU LABELS — the filmmaker's creed. Change any wording here and it updates everywhere
+// MENU LABELS — change any wording here and it updates everywhere
 // (menu, the small location labels at the top of pages, and the "next" links).
 const LABELS = {
-  look: "ABOUT US", listen: "WHAT WE DO", roll: "HOW WE CONNECT", go: "WE GO ANYWHERE", together: "DREAM TEAM", mark: "PROJECTS",
-  mood: "WE ARE SUCH A MOOD", stories: "OUR STORIES", contact: "CONTACT",
+  about: "ABOUT US", what: "WHAT WE DO", go: "WE GO EVERYWHERE", team: "DREAM TEAM", projects: "SEE WHAT WE DO",
+  stories: "OUR STORIES", mood: "WE ARE SUCH A MOOD", contact: "CONTACT",
+  connect: "HOW WE CONNECT",   // not in the menu: the page between the last project and About Us
 };
 const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#/" + path });   // same as link() below
 
@@ -201,7 +202,7 @@ const WHY_INTRO = [
       "FLATTERY FILMS TURNS THE POWER OF AUTHENTIC HUMAN STORYTELLING INTO CINEMATIC EXPERIENCES THAT MOVE AUDIENCES, FORGE EMOTIONAL CONNECTIONS, AND LEAVE A LASTING IMPRESSION.",
      
       "FLATTERY WILL GET YOU EVERYWHERE!." ],
-    links: [NEXT(LABELS.listen, "about")] },
+    links: [NEXT(LABELS.about, "about")] },
 ];
 const ABOUT_INTRO = [
   { id: "about-us", intro: true, img: IMG + "thin-space-scotland-bagpiper.jpg", kicker: "ABOUT US", title: "REAL CONNECTION<br>HAS TO BE EARNED.",
@@ -217,7 +218,7 @@ const WHERE_CLIPS = { AIR: ["../assets/video/where-air-flight.mp4", "../assets/i
                       LAND: ["../assets/video/where-land-car-rollover.mp4", "../assets/img/posters/where-land-car-rollover.jpg"] };
 const WHERE_STILLS = { AIR: IMG + "wild-response-helicopter.jpg", SEA: IMG + "thin-space-mexico-underwater.jpg",
                        STUDIO: IMG + "sean-murphy-boxing.jpg", LAND: IMG + "thin-space-scotland-kilts-street.jpg" };
-const WHO_INTRO = { id: "who-we-are", intro: true, img: IMG + "sean-murphy-water-softbox.jpg", pos: "50% 55%", kicker: LABELS.together, title: "WHO WE ARE",
+const WHO_INTRO = { id: "who-we-are", intro: true, img: IMG + "sean-murphy-water-softbox.jpg", pos: "50% 55%", kicker: LABELS.team, title: "WHO WE ARE",
   lede: "Experience is important, but it’s only the beginning.",
   paras: [
     "The Flattery Films team brings decades of experience across documentary filmmaking, television, and cinematic branded storytelling, collectively earning more than 20 Emmy nominations, 9 wins, and over a billion views worldwide.",
@@ -381,6 +382,10 @@ function mountHome(app) {
       return { ri, w, r: w / 2, S, cl, piece: rt.piece, len: S[S.length - 1].s, offset: 0, m, fh, fl, pitch: fl + gap,
                hole: { along: w * 0.05, across: w * 0.075, pitch: w * 0.14 } };
     });
+    // give each strip its own run of photos, so no two strips show the same ones
+    // (nothing repeats on screen once HOME_STILLS has about 40 photos)
+    let first = 0;
+    for (const R of routes) { R.first = first; first += Math.ceil((R.len + R.pitch * 2) / R.pitch); }
   }
 
   function frame(t) {
@@ -401,7 +406,7 @@ function mountHome(app) {
       for (let i = 0; i < n; i++) {
         const s = ((((R.offset + i * R.pitch) % loop) + loop) % loop) - R.pitch;
         if (s < -R.fl || s > R.len + R.fl) continue;
-        const p = at(R, s), f = frames[(i + R.ri * 2) % frames.length], key = R.ri + ":" + i;
+        const p = at(R, s), f = frames[(R.first + i) % frames.length], key = R.ri + ":" + i;
         const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
         const target = Math.max(0, Math.min(1, 1.25 - d / (R.fh * COLOR_REACH)));
         glow[key] = (glow[key] || 0) + (target - (glow[key] || 0)) * 0.1;
@@ -514,15 +519,14 @@ const $ = (sel, root = document) => root.querySelector(sel);
 (() => {
   // href = goes straight to its page · services / people / projects = opens like an accordion
   const MENU = [
-    { label: LABELS.look,     href: link("why") },                      // How we connect
-    { label: LABELS.listen,   href: link("about") },                    // About us
-    { label: LABELS.roll,     services: WHAT_INTRO[1].list },           // What we do
+    { label: LABELS.about,    href: link("about") },                    // About us
+    { label: LABELS.what,     services: WHAT_INTRO[1].list },           // What we do (services)
     { label: LABELS.go,       href: link("where") },                    // Air · Sea · Studio · Land
-    { label: LABELS.together, people: TEAM, more: ["WHO WE ARE", "who"] },
-    { label: LABELS.mark,     projects: PROJECTS },                     // Projects
+    { label: LABELS.team,     people: TEAM, more: ["WHO WE ARE", "who"] },
+    { label: LABELS.projects, projects: PROJECTS },                     // Projects
   ];
   const LINKS = [
-    { label: LABELS.stories, href: link("stories") },                   // still undecided (overlaps LEAVE A MARK)
+    { label: LABELS.stories, href: link("stories") },
     { label: LABELS.mood,    href: link("mood") },
     { label: LABELS.contact, href: link("contact") },
   ];
@@ -686,7 +690,7 @@ function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris }, s
 function mountProject(app, p, chapterId) {
   return mountStory(app, {
     list: p.chapters, total: p.chapters.length, base: "what/" + p.id,
-    crumb: `<button data-mark>${LABELS.mark}</button> &nbsp;/&nbsp; ${p.title}`,
+    crumb: `<button data-mark>${LABELS.projects}</button> &nbsp;/&nbsp; ${p.title}`,
     endLinks: `<button data-top>BACK TO THE START</button>${p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>` : ""}<a href="${link("stories")}">ALL STORIES</a><a href="${link("")}">HOME</a>`,
   }, chapterId);
 }
@@ -700,7 +704,7 @@ function mountWho(app, personId) {
              pinLabel: t.name.split(" ")[0], pinNote: String(i + 1).padStart(2, "0") })), END],
     iris: true,
     total: TEAM.length + 1, base: "who",
-    crumb: `<a href="${link("who/who-we-are")}">${LABELS.together}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
+    crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
     endLinks: `<button data-top>BACK TO THE START</button><button data-who>PICK SOMEONE</button>`,
     onShow: c => document.querySelectorAll(".people a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
   }, personId);
@@ -712,19 +716,19 @@ function mountWhat(app, chapterId) {
     ? { id: "project-" + p.id, img: p.cover, kicker: "PROJECT " + p.num + " · " + p.year, title: p.title,
         text: p.chapters[0].text.replace(/<\/?mark>/g, ""), links: [{ label: "OPEN THE STORY", href: link("what/" + p.id) }] }
     : { id: "project-" + p.id, kicker: "PROJECT " + p.num, title: p.title, text: "Coming soon." });
-  projects[projects.length - 1].links = [...(projects[projects.length - 1].links || []), NEXT(LABELS.look, "why")];
+  projects[projects.length - 1].links = [...(projects[projects.length - 1].links || []), NEXT(LABELS.connect, "why")];
   const list = [...WHAT_INTRO, ...projects];
-  return mountStory(app, { list, total: list.length, base: "what", crumb: `${LABELS.roll} &nbsp;/&nbsp; WHAT WE DO` }, chapterId);
+  return mountStory(app, { list, total: list.length, base: "what", crumb: `${LABELS.what} &nbsp;/&nbsp; ${LABELS.projects}` }, chapterId);
 }
 
 // ---- PAGE · WHY (why/) ----
 function mountWhy(app) {
-  return mountStory(app, { list: WHY_INTRO, total: WHY_INTRO.length, base: "why", crumb: `${LABELS.look} &nbsp;/&nbsp; HOW WE CONNECT` }, null);
+  return mountStory(app, { list: WHY_INTRO, total: WHY_INTRO.length, base: "why", crumb: `${LABELS.about} &nbsp;/&nbsp; ${LABELS.connect}` }, null);
 }
 
 // ---- PAGE · LISTEN (about/) ----
 function mountAbout(app) {
-  return mountStory(app, { list: ABOUT_INTRO, total: ABOUT_INTRO.length, base: "about", crumb: `${LABELS.listen} &nbsp;/&nbsp; ABOUT US` }, null);
+  return mountStory(app, { list: ABOUT_INTRO, total: ABOUT_INTRO.length, base: "about", crumb: `${LABELS.about}` }, null);
 }
 
 // ---- PAGE · WHERE (where/) — the write-up, then one full screen per world ----
@@ -732,9 +736,9 @@ function mountWhereStory(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), kicker: LABELS.go + " · " + String(i + 1).padStart(2, "0"), title: w.word, text: w.line,
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
-  worlds[worlds.length - 1].links = [NEXT(LABELS.together, "who")];
+  worlds[worlds.length - 1].links = [NEXT(LABELS.team, "who")];
   const list = [WHERE_INTRO, ...worlds];
-  return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; EVERYWHERE` }, chapterId);
+  return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND` }, chapterId);
 }
 
 // =====================================================================
@@ -855,7 +859,7 @@ function route(first) {
 }
 addEventListener("hashchange", () => route(false));
 document.addEventListener("click", e => {          // crumbs + end-card buttons that open the menu
-  if (e.target.closest("[data-who]")) window.FFMenu.openAt(LABELS.together);
-  if (e.target.closest("[data-what], [data-mark]")) window.FFMenu.openAt(LABELS.mark);
+  if (e.target.closest("[data-who]")) window.FFMenu.openAt(LABELS.team);
+  if (e.target.closest("[data-what], [data-mark]")) window.FFMenu.openAt(LABELS.projects);
 });
 route(true);
