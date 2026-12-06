@@ -184,8 +184,7 @@ const LABELS = {
 const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#/" + path });   // same as link() below
 
 const WHAT_INTRO = [
-  { id: "what-we-do", intro: true, clip: "../assets/video/what-we-do-beneath-the-surface.mp4", img: "../assets/img/posters/what-we-do-beneath-the-surface.jpg",
-    kicker: "WHAT", title: "WHAT WE DO",
+  { id: "what-we-do", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "WHAT", title: "WHAT WE DO",
     paras: [
       "Flattery Films is a collective of award-winning directors, cinematographers, and producers united by a shared commitment to meaningful storytelling.",
       "We create cinematic documentaries and docuseries that explore the honesty, complexity, and beauty of the human experience.",
@@ -196,6 +195,25 @@ const WHAT_INTRO = [
     list: ["Docuseries", "Full-length docs", "Full-length features", "Scripting", "Original scripting", "Script rewrites", "Talent acquisition",
            "Location procurement", "Voice-over", "Original scoring", "Show development", "Studio and on location", "Drone",
            "Deep sea capabilities", "BTS", "Product & marketing stills", "In-house editing", "Color correction", "Sound design", "Edit direction"] },
+];
+// WHAT WE DO — one square card per kind of work, each with a real example.
+//   title = the service · does = what's included · eg = the example shown · img = square picture
+//   clip  = optional silent video that plays inside the square on hover · href = where the card opens
+const V = "../assets/video/", POST = "../assets/img/posters/";
+const SERVICES = [
+  { title: "DOCUSERIES",            does: "Docuseries · Show development",            eg: "Thin Space",            img: IMG + "thin-space-costa-rica-boat.jpg",        href: "what/thin-space" },
+  { title: "ORIGINAL SERIES",       does: "Show development · Docuseries",            eg: "Wild Response",         img: IMG + "wild-response-helicopter.jpg" },
+  { title: "FULL-LENGTH FILMS",     does: "Full-length docs · Full-length features",  eg: "The USS United States", img: "" },
+  { title: "BRANDED FILMS",         does: "Branded content",                           eg: "Beneath the Surface · BOTE", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4", href: "what/short-films/beneath-the-surface" },
+  { title: "SCRIPTING",             does: "Original scripting · Script rewrites",      eg: "Devils of the Deep",    img: POST + "short-devils-of-the-deep.jpg", clip: V + "short-devils-of-the-deep.mp4", href: "what/short-films/devils-of-the-deep" },
+  { title: "TALENT & LOCATIONS",    does: "Talent acquisition · Location procurement", eg: "Thin Space · Scotland", img: IMG + "thin-space-scotland-bagpiper.jpg",     href: "what/thin-space/scotland" },
+  { title: "DRONE",                 does: "Aerial, from the view above",               eg: "Air",                   img: POST + "where-air-flight.jpg", clip: V + "where-air-flight.mp4", href: "where/air" },
+  { title: "DEEP SEA",              does: "Underwater capabilities",                   eg: "Thin Space · Mexico",   img: IMG + "thin-space-mexico-underwater.jpg",     href: "where/sea" },
+  { title: "STUDIO & ON LOCATION",  does: "Studio, network, anywhere",                 eg: "Sean Murphy · boxing",  img: IMG + "sean-murphy-boxing.jpg",               href: "where/studio" },
+  { title: "PRODUCT & MARKETING STILLS", does: "Stills for brands and campaigns",       eg: "Sean Murphy",           img: IMG + "sean-murphy-shoe-fence.jpg",           href: "who/sean" },
+  { title: "BEHIND THE SCENES",     does: "BTS for every shoot",                       eg: "Thin Space · Scotland", img: IMG + "thin-space-scotland-dinner-shoot.jpg" },
+  { title: "POST-PRODUCTION",       does: "In-house editing · Color · Sound design · Original scoring · Voice-over · Edit direction",
+                                                                                       eg: "Simmer Down",           img: POST + "short-simmer-down.jpg", clip: V + "short-simmer-down.mp4", href: "what/short-films/simmer-down" },
 ];
 const WHY_INTRO = [
   { id: "how-we-connect", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "HOW WE CONNECT", title: "IT BEGINS<br>WITH CURIOSITY.",
@@ -521,7 +539,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
   // href = goes straight to its page · services / people / projects = opens like an accordion
   const MENU = [
     { label: LABELS.about,    href: link("about") },                    // About us
-    { label: LABELS.what,     href: link("what") },                     // What we do → services → projects
+    { label: LABELS.what,     href: link("what") },                     // What we do — the square cards
     { label: LABELS.go,       href: link("where") },                    // Air · Sea · Studio · Land
     { label: LABELS.team,     people: TEAM, more: ["WHO WE ARE", "who"] },
     { label: LABELS.projects, projects: PROJECTS },                     // Projects
@@ -711,15 +729,27 @@ function mountWho(app, personId) {
   }, personId);
 }
 
-// ---- PAGE · WHAT (what/) — what we do, services, then the projects ----
-function mountWhat(app, chapterId) {
-  const projects = PROJECTS.map((p, i) => p.chapters
-    ? { id: "project-" + p.id, img: p.cover, kicker: "PROJECT " + p.num + " · " + p.year, title: p.title,
-        text: p.chapters[0].text.replace(/<\/?mark>/g, ""), links: [{ label: "OPEN THE STORY", href: link("what/" + p.id) }] }
-    : { id: "project-" + p.id, kicker: "PROJECT " + p.num, title: p.title, text: "Coming soon." });
-  projects[projects.length - 1].links = [...(projects[projects.length - 1].links || []), NEXT(LABELS.connect, "why")];
-  const list = [...WHAT_INTRO, ...projects];
-  return mountStory(app, { list, total: list.length, base: "what", crumb: `${LABELS.what} &nbsp;/&nbsp; ${LABELS.projects}` }, chapterId);
+// ---- PAGE · WHAT (what/) — the write-up, then a grid of square cards (SERVICES above) ----
+function mountWhat(app) {
+  const [lede, ...rest] = WHAT_INTRO[0].paras;
+  const card = c => {
+    const tag = c.href ? `a href="${link(c.href)}"` : "div";
+    const pic = c.img ? `<span class="sq" style="background-image:url('${c.img}')">${c.clip ? `<video muted loop playsinline preload="none" data-src="${c.clip}"></video>` : ""}</span>`
+                      : `<span class="sq empty"><em>STILLS COMING</em></span>`;
+    return `<${tag} class="card">${pic}<b>${c.title}</b><span class="does">${c.does}</span><span class="eg">${c.eg}</span></${c.href ? "a" : "div"}>`;
+  };
+  app.innerHTML = `<main class="wwd">
+    <header><div class="kicker">FLATTERY FILMS</div><h2>${LABELS.what}</h2>
+      <p class="lede">${lede}</p><div class="cols">${rest.map(t => `<p>${t}</p>`).join("")}</div></header>
+    <section class="cards">${SERVICES.map(card).join("")}</section>
+    <div class="end-links"><button data-mark>${LABELS.projects}</button><a href="${link("why")}">NEXT &nbsp;·&nbsp; ${LABELS.connect}</a></div>
+  </main>`;
+  // a card with a clip plays it, silently, while the cursor is on it
+  app.querySelectorAll(".card").forEach(el => {
+    const v = el.querySelector("video"); if (!v) return;
+    el.addEventListener("pointerenter", () => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); el.classList.add("playing"); });
+    el.addEventListener("pointerleave", () => { v.pause(); el.classList.remove("playing"); });
+  });
 }
 
 // ---- PAGE · WHY (why/) ----
@@ -839,7 +869,7 @@ function route(first) {
     const p = PROJECTS.find(x => x.id === b && x.chapters);
     key = "what/" + b; sub = c; mount = el => mountProject(el, p, c);
   }
-  else if (a === "what")    { sub = b; mount = el => mountWhat(el, b); }
+  else if (a === "what")    mount = mountWhat;
   else if (a === "why")     mount = mountWhy;
   else if (a === "about")   mount = mountAbout;
   else if (a === "who")     { sub = b; mount = el => mountWho(el, b); }
