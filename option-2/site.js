@@ -956,7 +956,7 @@ function mountMood(app) {
           if (t >= 1) { t0 = 0; kind = "blink"; next = now + 2600 + Math.random() * 2400; } }
       }
     }
-    ball.style.transform = `scaleY(${lid2.toFixed(3)})`;
+    ball.style.transform = `scaleY(${lid2.toFixed(3)})`; ball.style.opacity = (1 - smile).toFixed(3);
     lash.style.opacity = smile.toFixed(3);
     paint(); requestAnimationFrame(blink);
   };
