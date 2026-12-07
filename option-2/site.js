@@ -135,7 +135,7 @@ const IMG = "../assets/img/stills/";
 // Bigger team photos kept in the repo (assets/img/team/<id>.jpg).
 //   pos: which part of the photo stays in frame · pin: where the name tag sits on screen [left %, top %]
 const TEAM_PHOTOS = {
-  wil:     { img: "../assets/img/team/wil.jpg",     pos: "50% 40%", pin: [62, 40] },
+  wil:     { img: "../assets/img/team/wil.jpg?v=colour",     pos: "50% 40%", pin: [62, 40] },
   dani:    { img: "../assets/img/team/dani.jpg",    pos: "50% 25%", pin: [57, 24] },
   steven:  { img: "../assets/img/team/steven.jpg",  pos: "58% 30%", pin: [68, 24],
              reels: [["WATCH THE MULTI-CAMERA REEL", "../assets/video/steven-multi-camera-reel.mp4"],
