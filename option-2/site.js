@@ -51,7 +51,7 @@ const PROJECTS = [
   { id: "short-films", num: "III", title: "SHORT FILMS", year: "WIL BEAUCHER", cover: "../assets/img/posters/short-films-intro.jpg",
     chapters: [
       { id: "intro", img: "../assets/img/posters/short-films-intro.jpg",
-        kicker: "PROJECT III · SHORT FILMS", title: "SHORT FILMS",
+        kicker: "PROJECT III", title: "SHORT FILMS",
         text: "Wil wrote, directed and produced short films for BOTE, all of them with photographer <mark>Sean Murphy</mark>, from Alaska to Belize, Costa Rica and Mexico, alongside the brand’s spokespeople." },
       { id: "devils-of-the-deep", clip: "../assets/video/short-devils-of-the-deep.mp4", img: "../assets/img/posters/short-devils-of-the-deep.jpg",
         kicker: "SHORT FILM · BOTE", title: "DEVILS OF THE DEEP",
@@ -187,7 +187,7 @@ const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#
 // The ends wrap round to HOME. A project joins the line as soon as it has chapters.
 const ORDER = [["about", LABELS.about], ["what", LABELS.what], ["where", LABELS.go], ["who", LABELS.team],
   ...PROJECTS.filter(p => p.chapters).map(p => ["what/" + p.id, p.title]),
-  ["stories", LABELS.stories], ["mood", LABELS.mood], ["contact", LABELS.contact]];
+  /* ["stories", LABELS.stories], — after launch */ ["mood", LABELS.mood], ["contact", LABELS.contact]];
 const HOME_PAGE = ["", "HOME"];
 const pager = path => {
   const i = ORDER.findIndex(([p]) => p === path), prev = ORDER[i - 1] || HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;
@@ -581,7 +581,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
         PROJECTS.map(p => ({ id: p.id, href: p.chapters ? link("what/" + p.id) : "", img: p.cover, label: `${p.num} · ${p.title}` })) },  // no page yet = greyed out
   ];
   const LINKS = [
-    { label: LABELS.stories, href: link("stories") },
+    // { label: LABELS.stories, href: link("stories") },        // OUR STORIES — after launch
     { label: LABELS.mood,    href: link("mood") },
     { label: LABELS.contact, href: link("contact") },
   ];
@@ -657,7 +657,7 @@ function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris }, s
       + (c.paras ? c.paras.map(t => `<p>${t}</p>`).join("") : (text ? `<p>${text}</p>` : ""))
       + (c.list ? `<ul class="svc">${c.list.map(t => `<li>${t}</li>`).join("")}</ul>` : "");
     copy.insertAdjacentHTML("beforeend", `<article class="chap${c.intro ? " intro" : ""}">
-      <div class="kicker">${c.kicker}</div><h2>${c.title}</h2>${body}
+      ${c.bignum ? `<div class="bignum">${c.bignum}</div>` : ""}<div class="kicker">${c.kicker}</div><h2>${c.title}</h2>${body}
       ${c.links ? `<div class="end-links">${c.links.map(l => `<a href="${l.href}">${l.label}</a>`).join("")}</div>` : ""}
       ${c.credits ? `<div class="credits">CREDITS &nbsp;<b>${c.credits}</b></div>` : ""}
       ${c.reels ? `<div class="reels">${c.reels.map(([l, s]) => `<button class="reel" data-src="${s}"><span></span>${l}</button>`).join("")}</div>` : ""}
@@ -740,7 +740,7 @@ function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris }, s
 // ---- PAGE · PROJECT (what/thin-space/) ----
 function mountProject(app, p, chapterId) {
   return mountStory(app, {
-    list: p.chapters, total: p.chapters.length, base: "what/" + p.id,
+    list: p.chapters.map((c, i) => i === 0 ? { ...c, bignum: p.num } : c), total: p.chapters.length, base: "what/" + p.id,
     crumb: `<button data-mark>${LABELS.projects}</button> &nbsp;/&nbsp; ${p.title}`,
     endLinks: p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>` : "",
   }, chapterId);
@@ -903,7 +903,7 @@ function mountMood(app) {
         <div class="eye-red"></div>
         <div class="mp-hero-copy">
           <div class="kicker">${LABELS.mood}</div>
-          <h1 class="mp-word" aria-label="MOOD"><span>M</span><span class="o o1"></span><span class="o o2"><i class="ball"></i><svg class="lash" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 60 Q50 24 90 60"/></svg></span><span>D</span></h1>
+          <h1 class="mp-word" aria-label="MOOD"><span>M</span><span class="o o1"></span><span class="o o2"></span><span>D</span></h1>
           <p class="mp-sub">THE PLACES, THE LIGHT, AND THE FEELING IN BETWEEN.</p>
         </div>
         <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
@@ -938,26 +938,15 @@ function mountMood(app) {
     stage.style.setProperty("--copy", clamp(1 - p / .22).toFixed(3));
     stage.style.setProperty("--cap", clamp((p - .78) / .15).toFixed(3));
   };
-  // the eyes: now and then both blink together; and now and then the second one winks —
-  // it closes on its own into a little smiling curve and holds it for a beat (only while the eye is still closed)
-  const ball = $(".o2 .ball", app), lash = $(".o2 .lash", app);
-  let next = performance.now() + 1800, t0 = 0, kind = "wink", lid2 = 1;
+  // blinking: every few seconds the first O's lid drops to a line and opens again (only while the eye is still closed)
+  let next = performance.now() + 1400, t0 = 0;
   const blink = now => {
     if (!alive) return;
-    lid = 1; lid2 = 1; let smile = 0;
     if (p < .02 && !still) {
       if (!t0 && now > next) t0 = now;
-      if (t0) {
-        if (kind === "blink") { const t = (now - t0) / 260; lid = lid2 = t >= 1 ? 1 : 1 - .94 * Math.sin(Math.PI * t);
-          if (t >= 1) { t0 = 0; kind = Math.random() < .4 ? "wink" : "blink"; next = now + (Math.random() < .25 ? 220 : 2400 + Math.random() * 2000); } }
-        else { const t = (now - t0) / 900;                          // close fast, hold, open
-          const shut = t < .15 ? t / .15 : t < .7 ? 1 : t < 1 ? 1 - (t - .7) / .3 : 0;
-          lid2 = 1 - .97 * ease(shut); smile = ease(clamp((shut - .5) * 2));
-          if (t >= 1) { t0 = 0; kind = "blink"; next = now + 2600 + Math.random() * 2400; } }
-      }
-    }
-    ball.style.transform = `scaleY(${lid2.toFixed(3)})`; ball.style.opacity = (1 - smile).toFixed(3);
-    lash.style.opacity = smile.toFixed(3);
+      if (t0) { const t = (now - t0) / 260; lid = t >= 1 ? 1 : 1 - .94 * Math.sin(Math.PI * t);
+        if (t >= 1) { t0 = 0; next = now + (Math.random() < .25 ? 220 : 2600 + Math.random() * 2200); } }   // sometimes a double blink
+    } else lid = 1;
     paint(); requestAnimationFrame(blink);
   };
 
@@ -999,13 +988,32 @@ function mountMood(app) {
     io.disconnect(); stopVideo(v)(); } };
 }
 
-// ---- PAGE · CONTACT (contact/) ----
+// ---- PAGE · CONTACT (contact/) — a light page, like the mood boards: white paper, red outline type, one bright picture ----
 function mountContact(app) {
-  screen(app, "contact", `
-    <div class="kicker">CONTACT</div><h2>FLATTERY WILL GET<br>YOU EVERYWHERE</h2>
-    <a class="email" href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a>
-    <ul class="socials">${SOCIAL.map(s => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}</ul>`,
-    `<div class="still" style="background-image:url('${PEN}Sean+Water+Shot.jpeg?format=auto')"></div>`);
+  const PIC = IMG + "thin-space-mexico-flats.jpg", BADGE = "FLATTERY WILL GET YOU EVERYWHERE · ";
+  app.classList.remove("iris");
+  app.innerHTML = `<main class="ct">
+    <div class="crumb">${LABELS.contact}</div>
+    <div class="ct-in">
+      <div class="ct-copy">
+        <div class="kicker">${LABELS.contact}</div>
+        <h1 class="ct-title"><span class="out">SAY</span><span class="fill">HELLO.</span></h1>
+        <a class="ct-email" href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a>
+        <dl class="mb-meta ct-meta">
+          <dt>WRITE</dt><dd>→ <a href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a></dd>
+          <dt>FOLLOW</dt><dd>${SOCIAL.map(x => `→ <a href="${x.href}" target="_blank" rel="noopener">${x.label}</a>`).join("<br>")}</dd>
+        </dl>
+      </div>
+      <div class="ct-pic">
+        <div class="mb-red"></div>
+        <figure><img src="${PIC}" alt=""></figure>
+        <div class="mb-badge"><svg viewBox="0 0 200 200"><defs><path id="ctc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <circle cx="100" cy="100" r="99" /><text><textPath href="#ctc">${BADGE + BADGE}</textPath></text></svg><b>FF</b></div>
+      </div>
+    </div>
+  </main>`;
+  document.body.classList.add("paper-top", "paper-br", "paper-bl");       // menu, corner links and icons go dark on the white
+  return () => document.body.classList.remove("paper-top", "paper-br", "paper-bl");
 }
 
 // ---- PAGE · STORIES (stories/) — an index; every row opens the chapter ----

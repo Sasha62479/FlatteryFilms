@@ -391,10 +391,7 @@ a.head{text-decoration:none}
 .mp-word{font-weight:300;font-size:clamp(96px,23vw,380px);line-height:.9;letter-spacing:.04em;display:flex;align-items:center;gap:.05em;margin-left:-.05em}
 .mp-word .o{display:inline-block;width:.7em;height:.7em;border-radius:50%;flex:none}
 .mp-word .o1{visibility:hidden}                       /* its place is drawn by the eye layers above */
-.mp-word .o2{position:relative}
-.mp-word .o2 .ball{position:absolute;inset:0;border-radius:50%;background:var(--red)}
-.mp-word .o2 .lash{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:visible}   /* the closed, winking eye */
-.mp-word .o2 .lash path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round}
+.mp-word .o2{background:var(--red)}
 .mp-sub{font-size:11px;letter-spacing:.38em;line-height:2.1;color:var(--dim);margin-top:5vh;max-width:540px}
 .mp-scroll{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;
   font-size:9px;letter-spacing:.45em;color:var(--dim);opacity:var(--copy,1)}
@@ -490,3 +487,26 @@ a.head{text-decoration:none}
 body.paper-top .burger{color:#0a0a0a}
 body.paper-br .corner a{color:rgba(10,10,10,.75)}
 body.paper-bl .foot a{color:rgba(10,10,10,.6)}
+
+/* the big outlined project number (PROJECT I, III…) on each project's first screen */
+.chap .bignum{font-weight:600;font-size:clamp(80px,13vw,210px);line-height:.85;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px var(--red);margin-bottom:3vh}
+
+/* CONTACT — white paper, like the mood boards */
+.ct{min-height:100vh;background:#fff;color:#0a0a0a;padding:20vh 7vw 16vh;position:relative}
+.ct .crumb{position:absolute;color:rgba(10,10,10,.45)}
+.ct .kicker{color:rgba(10,10,10,.6)}
+.ct-in{display:grid;grid-template-columns:1.15fr .85fr;gap:6vw;align-items:center;max-width:1500px;margin:0 auto}
+.ct-title{font-weight:600;font-size:clamp(64px,12vw,200px);line-height:.92;letter-spacing:.02em;margin:3vh 0 6vh}
+.ct-title span{display:block}
+.ct-title .out{color:transparent;-webkit-text-stroke:2px var(--red)}
+.ct-email{display:inline-block;font-size:clamp(16px,2.2vw,30px);letter-spacing:.18em;color:#0a0a0a;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:10px;margin-bottom:6vh}
+.ct-meta{position:static;font-size:10px}
+.ct-meta a{color:inherit;text-decoration:none}
+.ct-meta a:hover{color:var(--red)}
+.ct-pic{position:relative;aspect-ratio:4/5}
+.ct-pic > *{position:absolute;margin:0}
+.ct-pic .mb-red{right:-6%;top:-5%;width:68%;height:78%}
+.ct-pic figure{left:0;top:7%;width:84%;height:93%;overflow:hidden}
+.ct-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-pic .mb-badge{left:-12%;bottom:5%;width:30%}
+@media (max-width:760px){ .ct-in{grid-template-columns:1fr} .ct-pic{width:86%;margin:4vh auto 0} }
