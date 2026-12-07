@@ -957,12 +957,15 @@ function mountMood(app) {
   const paper = (x, y) => document.elementsFromPoint(x, y).some(el => el.classList && el.classList.contains("mb"));
   const tick = () => {
     ticking = false;
-    const B = document.body;
-    B.classList.toggle("paper-top", paper(innerWidth - 60, 38));
-    B.classList.toggle("paper-br", paper(innerWidth - 80, innerHeight - 26));
-    B.classList.toggle("paper-bl", paper(60, innerHeight - 26));
-    const r = eye.getBoundingClientRect();
+    const B = document.body, r = eye.getBoundingClientRect();
     p = clamp(-r.top / (r.height - innerHeight));
+    // once the eye is open, the white margins beside the collage count as paper too
+    const im = $(".eye-img img", app), open = p > .6 && r.bottom > innerHeight / 2 && im.naturalWidth;
+    const shown = open ? Math.min(innerWidth, innerHeight * im.naturalWidth / im.naturalHeight) : innerWidth;
+    const margin = x => open && (x < (innerWidth - shown) / 2 || x > (innerWidth + shown) / 2);
+    B.classList.toggle("paper-top", paper(innerWidth - 60, 38) || margin(innerWidth - 60));
+    B.classList.toggle("paper-br", paper(innerWidth - 80, innerHeight - 26) || margin(innerWidth - 80));
+    B.classList.toggle("paper-bl", paper(60, innerHeight - 26) || margin(60));
     if (still) return paint();
     drift.forEach(el => { const b = el.getBoundingClientRect(); el.style.translate = `0 ${((b.top + b.height / 2 - innerHeight / 2) * +el.dataset.speed).toFixed(1)}px`; });
     rows.forEach(row => { const b = row.getBoundingClientRect(); row.style.transform = `translateX(${(-25 + (b.top / innerHeight) * 18 * +row.dataset.dir).toFixed(2)}%)`; });
