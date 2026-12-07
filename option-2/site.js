@@ -858,19 +858,20 @@ function mountMood(app) {
   const EYE = IMG + "thin-space-scotland-bagpiper.jpg";          // the picture inside the blinking O
   // each mood board is laid out like a magazine spread: layout "a" · "a flip" (mirrored) · "c" (full-bleed)
   //   out = the outlined words · fill = the solid word · hero = big picture · side = small picture · strip = three small ones
+  const M = "../assets/img/mood/";
   const BOARDS = [
-    { n: "I", layout: "a", out: "SALT &amp;", fill: "WATER",
-      hero: IMG + "thin-space-costa-rica-rods.jpg", heroPos: "55% 50%", side: PEN + "Thin-Space-Bahamas-crab+under+water.jpg",
-      strip: [IMG + "thin-space-costa-rica-boat.jpg", IMG + "thin-space-mexico-flats.jpg", IMG + "thin-space-mexico-underwater.jpg"],
-      meta: [["LOCATION", "COSTA RICA · MEXICO · ABACO"], ["FROM", "THIN SPACE"], ["FEELS LIKE", "SUN ON SALT, DEEP BLUE, NO SIGNAL"]] },
-    { n: "II", layout: "a flip", out: "HIGH", fill: "LANDS",
-      hero: IMG + "thin-space-scotland-kilts-street.jpg", heroPos: "50% 40%", side: IMG + "thin-space-scotland-axe.jpg", sidePos: "40% 50%",
-      strip: [IMG + "thin-space-scotland-mussels.jpg", IMG + "thin-space-scotland-food-truck.jpg", IMG + "thin-space-scotland-dinner-crew.jpg"],
-      meta: [["LOCATION", "SCOTLAND"], ["FROM", "THIN SPACE"], ["FEELS LIKE", "WOOL, SMOKE, LATE LIGHT"]] },
-    { n: "III", layout: "c", out: "THE FAR", fill: "EDGE",
-      hero: IMG + "alaska-helicopter-glacier.jpg", heroPos: "50% 60%", side: IMG + "wild-response-helicopter.jpg", sidePos: "60% 50%",
-      strip: [IMG + "thin-space-abandoned-plane.jpg", IMG + "sean-murphy-bison.jpg", IMG + "sean-murphy-shoe-fence.jpg"],
-      meta: [["LOCATION", "ALASKA · DESERT · ROAD"], ["FROM", "THE ARCHIVE"], ["FEELS LIKE", "ICE, DUST, ROTOR WASH"]] },
+    { n: "I", layout: "a", out: "PAINT IT", fill: "LOUD",
+      hero: M + "paint-jump.jpg", heroPos: "50% 40%", side: M + "spoonbill.jpg", sidePos: "48% 50%",
+      strip: [M + "shapers.jpg", M + "detroit-board.jpg"],
+      meta: [["WITH", "BOTE"], ["FEELS LIKE", "PINK WALLS, WET PAINT, NO RULES"]] },
+    { n: "II", layout: "a flip", out: "STRIKE A", fill: "POSE",
+      hero: M + "portrait-devil.jpg", heroPos: "50% 30%", side: M + "portrait-top-hat.jpg", sidePos: "50% 20%",
+      strip: [M + "portrait-beach-band.jpg", M + "portrait-grapes.jpg"],
+      meta: [["SUBJECTS", "MUSICIANS, MISFITS"], ["FEELS LIKE", "FLASH, NERVE, A STRAIGHT FACE"]] },
+    { n: "III", layout: "c", out: "MADE BY", fill: "HAND",
+      hero: M + "artist-studio.jpg", heroPos: "45% 50%", side: M + "artist-painting.jpg", sidePos: "55% 50%",
+      strip: [M + "artist-marker.jpg", M + "artist-screen.jpg", M + "artist-wall.jpg"],
+      meta: [["SUBJECT", "THE ARTIST AT WORK"], ["FEELS LIKE", "FOAM, INK, LATE NIGHTS"]] },
   ];
   const CREED = ["LOOK CLOSER", "LISTEN", "ROLL CAMERA", "GO ANYWHERE", "TOGETHER", "LEAVE A MARK"];
   const BADGE = "FLATTERY WILL GET YOU EVERYWHERE · ";
@@ -888,7 +889,7 @@ function mountMood(app) {
           <circle cx="100" cy="100" r="99" /><text><textPath href="#mbc${k}">${BADGE + BADGE}</textPath></text></svg><b>${b.n}</b></div>
         <h3 class="mb-title"><span class="out">${b.out}</span><span class="fill">${b.fill}</span></h3>
         <dl class="mb-meta"><dt>MOOD BOARD</dt><dd>→ ${b.n}</dd>${b.meta.map(([t, d]) => `<dt>${t}</dt><dd>→ ${d}</dd>`).join("")}</dl>
-        <div class="mb-strip" data-speed="-.03">${b.strip.map((src, i) => `<figure><img src="${src}" alt="" loading="lazy"><figcaption>0${i + 1}</figcaption></figure>`).join("")}</div>
+        <div class="mb-strip" data-speed="-.03" style="--n:${b.strip.length}">${b.strip.map((src, i) => `<figure><img src="${src}" alt="" loading="lazy"><figcaption>0${i + 1}</figcaption></figure>`).join("")}</div>
       </div>
     </section>`;
 
