@@ -932,7 +932,7 @@ function mountMood(app) {
     const e = ease(clamp(p / .8)), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
     const r = r0 + e * (far - r0 + 40);
     stage.style.setProperty("--clip", `ellipse(${r.toFixed(1)}px ${(r * lid).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`);
-    stage.style.setProperty("--red", clamp(1 - p / .1).toFixed(3));        // the red lid lifts first…
+    stage.style.setProperty("--lidfade", clamp(1 - p / .1).toFixed(3));        // the red lid lifts first…
     stage.style.setProperty("--zoom", (1.35 - .35 * e).toFixed(4));        // …then the picture inflates and settles
     stage.style.setProperty("--copy", clamp(1 - p / .22).toFixed(3));
     stage.style.setProperty("--cap", clamp((p - .78) / .15).toFixed(3));
