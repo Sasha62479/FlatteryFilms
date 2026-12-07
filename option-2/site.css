@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&display=swap');
 
 /* =====================================================================
    FLATTERY FILMS — shared styles (every page loads this file)
@@ -372,87 +372,92 @@ a.head{text-decoration:none}
 .chap:not(.intro) .svc{columns:1;font-size:12px}
 
 /* =====================================================================
-   WE ARE SUCH A MOOD — the mood board: aperture (circle) · frame (rectangle) · mark (red)
+   WE ARE SUCH A MOOD — the blinking eye, then mood boards laid out like magazine spreads
    ===================================================================== */
 .mp{position:relative}
+.mp .crumb{position:absolute}
 .mp-h{display:flex;align-items:center;gap:18px;font-size:10px;letter-spacing:.4em;color:var(--dim);margin-bottom:8vh}
-.mp-h b{font-weight:400;color:var(--red)}
 .mp-h::after{content:"";width:60px;height:1px;background:var(--line)}
 .mp-sec{padding:18vh 7vw}
 
-/* hero — the O's of MOOD are an aperture and a red dot */
-.mp-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 7vw 10vh;position:relative}
+/* the eye — MOOD with two red O's; the first one blinks, then opens into a full-page picture */
+.mp-eye{height:300vh;position:relative}
+.mp-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.eye-img,.eye-red{position:absolute;inset:0;clip-path:var(--clip,circle(0))}
+.eye-img img{width:100%;height:100%;object-fit:cover;transform:scale(var(--zoom,1.35))}
+.eye-red{background:var(--red);opacity:var(--red,1)}
+.mp-hero-copy{position:absolute;left:7vw;right:7vw;top:50%;transform:translateY(-46%);opacity:var(--copy,1)}
 .mp-word{font-weight:300;font-size:clamp(96px,23vw,380px);line-height:.9;letter-spacing:.04em;display:flex;align-items:center;gap:.05em;margin-left:-.05em}
-.mp-word .o{display:inline-block;width:.7em;height:.7em;border-radius:50%;overflow:hidden;flex:none}
-.o-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform .8s ease-out}
-.o-red{background:var(--red)}
-.o-img{animation:mp-pop 1.3s cubic-bezier(.2,.7,.2,1) .15s both}
-.o-red{animation:mp-pop 1.3s cubic-bezier(.2,.7,.2,1) .45s both}
-@keyframes mp-pop{from{transform:scale(0)}}
+.mp-word .o{display:inline-block;width:.7em;height:.7em;border-radius:50%;flex:none}
+.mp-word .o1{visibility:hidden}                       /* its place is drawn by the eye layers above */
+.mp-word .o2{background:var(--red)}
 .mp-sub{font-size:11px;letter-spacing:.38em;line-height:2.1;color:var(--dim);margin-top:5vh;max-width:540px}
-.mp-scroll{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-size:9px;letter-spacing:.45em;color:var(--faint)}
-.mp-scroll::after{content:"";display:block;width:1px;height:40px;background:var(--red);margin:14px auto 0;animation:mp-drip 2.2s ease-in-out infinite}
-@keyframes mp-drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.mp-scroll{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;
+  font-size:9px;letter-spacing:.45em;color:var(--dim);opacity:var(--copy,1)}
+.mp-scroll i{width:1px;height:34px;background:var(--red)}
+.mp-eye-cap{position:absolute;left:7vw;bottom:14vh;opacity:var(--cap,0);transform:translateY(calc((1 - var(--cap,0)) * 30px))}
+.mp-eye-cap h2{font-weight:300;font-size:clamp(40px,7vw,110px);line-height:1.1;letter-spacing:.2em;text-shadow:0 0 40px rgba(0,0,0,.35)}
 
-/* 01 aperture — a circle that opens as you scroll */
-.mp-aperture{height:280vh;position:relative}
-.mp-stick{position:sticky;top:0;height:100vh;overflow:hidden}
-.mp-stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  clip-path:circle(calc(15vmin + var(--p,0) * 110vmax) at 64% 50%);filter:grayscale(calc(1 - var(--p,0)))}
-.mp-ring{position:absolute;left:64%;top:50%;width:calc(30vmin + 28px);height:calc(30vmin + 28px);border:1px solid var(--red);border-radius:50%;
-  transform:translate(-50%,-50%) scale(calc(1 + var(--p,0) * 3));opacity:calc(1 - var(--p,0) * 3)}
-.mp-ap-copy{position:absolute;left:7vw;top:50%;transform:translateY(-50%);opacity:calc(1 - var(--p,0) * 2.4)}
-.mp-ap-copy h2{font-weight:300;font-size:clamp(40px,7vw,110px);line-height:1.1;letter-spacing:.2em}
+/* mood boards — bone paper, black & white pictures, one red block, outlined type over everything */
+.mb{background:#e6e3dc;color:#0a0a0a;padding:9vh 5vw;position:relative;overflow:hidden}
+.mb + .mb{border-top:1px solid rgba(10,10,10,.12)}
+.mb-in{position:relative;aspect-ratio:16/10;max-width:1600px;margin:0 auto}
+.mb-in > *{position:absolute;margin:0}
+.mb.flip .mb-in{transform:scaleX(-1)}
+.mb.flip .mb-in > *{transform:scaleX(-1)}
+.mb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .8s}
+.mb figure:hover img{filter:none}
+.mb-red{background:var(--red)}
+.mb-black{background:#0a0a0a}
+.mb-hero,.mb-side{overflow:hidden}
+.mb-title{font-weight:600;font-size:clamp(48px,9.6vw,170px);line-height:.95;letter-spacing:.02em;z-index:3;pointer-events:none;white-space:nowrap}
+.mb-title span{display:block}
+.mb-title .out{color:transparent;-webkit-text-stroke:2px var(--red)}
+.mb-title .fill{color:#0a0a0a}
+.mb-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:10px;letter-spacing:.22em;line-height:1.6;z-index:3}
+.mb-meta dt{color:rgba(10,10,10,.5)}
+.mb-meta dd{font-weight:400}
+.mb-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mb-strip figure{position:relative;height:100%}
+.mb-strip figcaption{position:absolute;left:0;bottom:-20px;font-size:9px;letter-spacing:.3em;color:rgba(10,10,10,.55)}
+.mb-badge{z-index:4;aspect-ratio:1}
+.mb-badge svg{width:100%;height:100%;animation:mb-spin 26s linear infinite;overflow:visible}
+.mb-badge circle{fill:none;stroke:var(--red);stroke-width:1}
+.mb-badge text{font-size:11.5px;letter-spacing:4px;fill:#0a0a0a;font-family:Jost,sans-serif;font-weight:400}
+.mb-badge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:clamp(14px,1.6vw,26px);letter-spacing:.2em;color:var(--red)}
+@keyframes mb-spin{to{transform:rotate(360deg)}}
 
-/* 02 palette — brand colours as big shapes, found colours as dots */
-.mp-bars{display:flex;height:46vh}
-.mp-bars .bar{position:relative;background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
-.mp-bars .bar:first-child{background:radial-gradient(circle at 68% 38%,transparent 0 17%,var(--c) 17.2%)}   /* the aperture, cut out of the red */
-.mp-bars .bar span{position:absolute;left:22px;bottom:22px;font-size:10px;letter-spacing:.35em;line-height:2;color:var(--ink)}
-.mp-bars .bar:last-child span{color:#08090a}
-.mp-bars em{font-style:normal;opacity:.6}
-.mp-note{margin:12vh 0 6vh;font-size:10px;letter-spacing:.38em;color:var(--faint)}
-.mp-found{display:grid;grid-template-columns:repeat(6,1fr);gap:3vw}
-.mp-found .dot{aspect-ratio:1;border-radius:50%;background:var(--c);overflow:hidden}
-.mp-found .dot img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.2);transition:opacity .6s,transform 1s}
-.mp-found figure:hover .dot img{opacity:1;transform:none}
-.mp-found figcaption{margin-top:18px;font-size:10px;letter-spacing:.3em;line-height:1.9}
-.mp-found figcaption b{display:block;font-weight:400}
-.mp-found figcaption em{display:block;font-style:normal;font-size:9px;color:var(--faint)}
+/* layout a (and a flip, mirrored) — left/top/width/height in % of the spread */
+.mb.a .mb-red   {left:24%;top:3%; width:30%;height:80%}
+.mb.a .mb-hero  {left:13%;top:13%;width:34%;height:80%}
+.mb.a .mb-black {left:74%;top:0;  width:26%;height:52%}
+.mb.a .mb-side  {left:64%;top:12%;width:16%;height:44%}
+.mb.a .mb-badge {left:41%;top:0;  width:12%}
+.mb.a .mb-title {left:4%; top:47%}
+.mb.a .mb-meta  {left:57%;top:62%}
+.mb.a .mb-strip {left:57%;top:78%;width:43%;height:20%}
+.mb.flip .mb-title,.mb.flip .mb-meta{text-align:left}
+/* layout c — the full-bleed spread */
+.mb.c .mb-hero  {left:0;  top:0;  width:100%;height:64%}
+.mb.c .mb-red   {left:68%;top:50%;width:28%;height:34%}
+.mb.c .mb-black {display:none}
+.mb.c .mb-side  {left:72%;top:42%;width:20%;height:52%}
+.mb.c .mb-badge {left:82%;top:5%; width:11%}
+.mb.c .mb-badge text{fill:#e6e3dc}
+.mb.c .mb-title {left:4%; top:40%}
+.mb.c .mb-title .fill{color:#e6e3dc;text-shadow:0 0 50px rgba(0,0,0,.25)}
+.mb.c .mb-meta  {left:4%; top:74%}
+.mb.c .mb-strip {left:34%;top:72%;width:34%;height:24%}
 
-/* 03 type */
-.mp-type-in{display:grid;grid-template-columns:auto 1fr;gap:6vw;align-items:center}
-.mp-aa{font-size:clamp(140px,24vw,400px);line-height:.85;letter-spacing:-.01em}
-.mp-aa::first-letter{color:var(--red)}
-.mp-spec p{font-size:11px;letter-spacing:.35em;line-height:2.2;color:var(--dim);margin-bottom:18px}
-.mp-spec .mp-mark{color:var(--red);font-size:clamp(18px,2.4vw,34px);letter-spacing:calc(.12em + var(--t,0) * .7em);white-space:nowrap;margin-bottom:5vh;line-height:1.4}
-.mp-spec .mp-abc{font-size:15px;letter-spacing:.18em;color:var(--ink)}
-.mp-spec .mp-rule{color:var(--faint)}
-
-/* 04 board — shapes on a 12-column grid, lots of air */
-.mp-board{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:6.2vw;gap:1.6vw}
-.mp-board .tile{position:relative;overflow:hidden;will-change:translate}
-.mp-board img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.85;transition:filter .7s,opacity .7s,transform 1.2s}
-.mp-board .tile:hover img{filter:none;opacity:1;transform:scale(1.04)}
-.mp-board .circle,.mp-board .square,.mp-board .ring{aspect-ratio:1;align-self:start}
-.mp-board .circle,.mp-board .ring{border-radius:50%}
-.mp-board .arch{border-radius:999px 999px 0 0}
-.mp-board .scope{aspect-ratio:2.39;align-self:center}
-.mp-board .red{background:var(--red);display:flex;align-items:flex-end;padding:1.8vw}
-.mp-board .red span{font-size:clamp(12px,1.25vw,19px);letter-spacing:.3em;line-height:1.8}
-.mp-board .ring{border:1px solid var(--red);display:flex;align-items:center;justify-content:center;text-align:center}
-.mp-board .ring span{font-size:9px;letter-spacing:.35em;line-height:1.9;color:var(--faint)}
-.mp-board .dash{height:1px;background:var(--red);align-self:center}
-
-/* 05 creed — two lines of words sliding past each other */
-.mp-creed{padding:14vh 0;overflow:hidden}
+/* the creed — two lines of words sliding past each other */
+.mp-creed{padding:16vh 0 12vh;overflow:hidden}
 .mp-creed .mp-h{padding:0 7vw}
 .mp-row{display:flex;align-items:center;gap:3vw;white-space:nowrap;font-size:clamp(40px,8vw,130px);letter-spacing:.12em;line-height:1.3;will-change:transform}
 .mp-row span{color:transparent;-webkit-text-stroke:1px rgba(233,230,223,.45)}
 .mp-row span.fill{color:var(--red);-webkit-text-stroke:0}
 .mp-row i{flex:none;width:.2em;height:.2em;border-radius:50%;background:var(--red)}
 
-/* 06 reel — a widescreen slot that opens up when the sound goes on */
+/* the reel — a widescreen slot that opens up when the sound goes on */
 .mp-reel{padding-bottom:24vh}
 .mp-screen{aspect-ratio:2.39;overflow:hidden;background:#000;transition:aspect-ratio .9s cubic-bezier(.7,0,.2,1)}
 .mp-screen video{width:100%;height:100%;object-fit:cover;filter:grayscale(.5);transition:filter .9s}
@@ -461,13 +466,15 @@ a.head{text-decoration:none}
 .mp-sound{margin-top:34px}
 
 @media (max-width:760px){
-  .mp-found{grid-template-columns:repeat(3,1fr)}
-  .mp-type-in{grid-template-columns:1fr}
-  .mp-bars{height:34vh}
-  .mp-board{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:4vw}
-  .mp-board .tile{grid-column:auto !important;grid-row:auto !important;translate:none !important}
-  .mp-board .slit{aspect-ratio:1/2} .mp-board .arch{aspect-ratio:3/4}
-  .mp-board .scope,.mp-board .red,.mp-board .dash{grid-column:1 / -1 !important}
-  .mp-board .red{aspect-ratio:2}
+  .mb{padding:8vh 6vw}
+  .mb-in{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mb.flip .mb-in,.mb.flip .mb-in > *{transform:none}
+  .mb-in > *{position:relative;left:auto !important;top:auto !important;width:auto !important;height:auto !important;translate:none !important}
+  .mb-red,.mb-black{display:none}
+  .mb-title{grid-column:1 / -1;order:-1;font-size:15vw}
+  .mb-hero{grid-column:1 / -1;aspect-ratio:4/5}
+  .mb-side{aspect-ratio:3/4}
+  .mb-badge{width:auto !important;align-self:center}
+  .mb-meta{grid-column:1 / -1}
+  .mb-strip{grid-column:1 / -1;aspect-ratio:3/1}
 }
-.mp .crumb{position:absolute}

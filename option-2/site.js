@@ -854,129 +854,126 @@ function mountWhere(app) {
 
 // ---- PAGE · MOOD (mood/) — the reel ----
 function mountMood(app) {
-  // ---- what the page is made of (swap pictures / colours here) ----
-  const IDENTITY = [   // the brand colours — the big shapes
-    { name: "FLATTERY RED", hex: "#A30101", w: 46 }, { name: "NIGHT", hex: "#08090A", w: 30 }, { name: "BONE", hex: "#E9E6DF", w: 24 } ];
-  const FOUND = [      // colours pulled out of Wil's own footage — hover a circle to see where it came from
-    { name: "GLACIER",   hex: "#6C8390", img: IMG + "alaska-helicopter-glacier.jpg",    from: "ALASKA" },
-    { name: "DEEP",      hex: "#01475C", img: IMG + "thin-space-mexico-underwater.jpg", from: "MEXICO" },
-    { name: "MOSS",      hex: "#4F4C2B", img: IMG + "thin-space-scotland-bagpiper.jpg", from: "SCOTLAND" },
-    { name: "DUST",      hex: "#9B714B", img: IMG + "wild-response-helicopter.jpg",     from: "WILD RESPONSE" },
-    { name: "DUSK",      hex: "#5C5163", img: IMG + "sean-murphy-water-softbox.jpg",    from: "SEAN MURPHY" },
-    { name: "LAMPLIGHT", hex: "#996D40", img: IMG + "thin-space-scotland-dinner-crew.jpg", from: "SCOTLAND" } ];
-  const CREED = ["LOOK CLOSER", "LISTEN", "ROLL CAMERA", "GO ANYWHERE", "TOGETHER", "LEAVE A MARK"];
-  // the board: shape = circle · arch · slit (tall sliver) · scope (2.39:1 letterbox) · square · red · ring · dash
-  //   at = grid placement "column / span, row / span" on a 12-column grid · speed = how much it drifts on scroll
-  const BOARD = [
-    { shape: "circle", img: IMG + "thin-space-mexico-underwater.jpg",  at: "1 / span 4, 1 / span 4",  speed: -.06 },
-    { shape: "slit",   img: IMG + "thin-space-scotland-kilts-street.jpg", at: "6 / span 2, 1 / span 6", speed: .08, pos: "48% 50%" },
-    { shape: "red",    text: "FLATTERY<br>WILL GET YOU<br>EVERYWHERE!",  at: "9 / span 4, 2 / span 3",  speed: -.03 },
-    { shape: "arch",   img: IMG + "thin-space-costa-rica-boat.jpg",     at: "9 / span 3, 6 / span 5",  speed: .05, pos: "55% 50%" },
-    { shape: "scope",  img: IMG + "alaska-helicopter-glacier.jpg",      at: "1 / span 7, 7 / span 3",  speed: -.04 },
-    { shape: "ring",   text: "NEGATIVE<br>SPACE",                       at: "3 / span 2, 11 / span 2", speed: .1 },
-    { shape: "square", img: IMG + "thin-space-scotland-mussels.jpg",    at: "6 / span 3, 11 / span 3", speed: -.05 },
-    { shape: "slit",   img: IMG + "sean-murphy-boxing.jpg",             at: "10 / span 2, 12 / span 5", speed: .07, pos: "70% 50%" },
-    { shape: "dash",                                                     at: "1 / span 3, 14 / span 1", speed: .02 },
-    { shape: "circle", img: IMG + "wild-response-helicopter.jpg",       at: "1 / span 3, 15 / span 3", speed: .09 },
-    { shape: "scope",  img: IMG + "thin-space-scotland-dinner-crew.jpg", at: "4 / span 6, 16 / span 3", speed: -.03 },
-    { shape: "arch",   img: IMG + "thin-space-scotland-kilts-ferns.jpg", at: "4 / span 2, 19 / span 3", speed: .06, pos: "35% 30%" },
-    { shape: "square", img: IMG + "sean-murphy-shoe-fence.jpg",         at: "7 / span 3, 20 / span 3", speed: .04 },
+  // ---- what the page is made of — swap pictures and words here ----
+  const EYE = IMG + "thin-space-scotland-bagpiper.jpg";          // the picture inside the blinking O
+  // each mood board is laid out like a magazine spread: layout "a" · "a flip" (mirrored) · "c" (full-bleed)
+  //   out = the outlined words · fill = the solid word · hero = big picture · side = small picture · strip = three small ones
+  const BOARDS = [
+    { n: "I", layout: "a", out: "SALT &amp;", fill: "WATER",
+      hero: IMG + "thin-space-costa-rica-rods.jpg", heroPos: "55% 50%", side: PEN + "Thin-Space-Bahamas-crab+under+water.jpg",
+      strip: [IMG + "thin-space-costa-rica-boat.jpg", IMG + "thin-space-mexico-flats.jpg", IMG + "thin-space-mexico-underwater.jpg"],
+      meta: [["LOCATION", "COSTA RICA · MEXICO · ABACO"], ["FROM", "THIN SPACE"], ["FEELS LIKE", "SUN ON SALT, DEEP BLUE, NO SIGNAL"]] },
+    { n: "II", layout: "a flip", out: "HIGH", fill: "LANDS",
+      hero: IMG + "thin-space-scotland-kilts-street.jpg", heroPos: "50% 40%", side: IMG + "thin-space-scotland-axe.jpg", sidePos: "40% 50%",
+      strip: [IMG + "thin-space-scotland-mussels.jpg", IMG + "thin-space-scotland-food-truck.jpg", IMG + "thin-space-scotland-dinner-crew.jpg"],
+      meta: [["LOCATION", "SCOTLAND"], ["FROM", "THIN SPACE"], ["FEELS LIKE", "WOOL, SMOKE, LONG TABLES, LATE LIGHT"]] },
+    { n: "III", layout: "c", out: "THE FAR", fill: "EDGE",
+      hero: IMG + "alaska-helicopter-glacier.jpg", heroPos: "50% 60%", side: IMG + "wild-response-helicopter.jpg", sidePos: "60% 50%",
+      strip: [IMG + "thin-space-abandoned-plane.jpg", IMG + "sean-murphy-bison.jpg", IMG + "sean-murphy-shoe-fence.jpg"],
+      meta: [["LOCATION", "ALASKA · THE DESERT · THE ROAD"], ["FROM", "THE ARCHIVE"], ["FEELS LIKE", "ICE, DUST, ROTOR WASH"]] },
   ];
-  const plate = (n, t) => `<header class="mp-h"><b>${n}</b><span>${t}</span></header>`;
+  const CREED = ["LOOK CLOSER", "LISTEN", "ROLL CAMERA", "GO ANYWHERE", "TOGETHER", "LEAVE A MARK"];
+  const BADGE = "FLATTERY WILL GET YOU EVERYWHERE · ";
+
+  const label = t => `<header class="mp-h"><span>${t}</span></header>`;
   const creedRow = (dir, from) => { const words = [...CREED.slice(from), ...CREED.slice(0, from)];   // each line starts on a different word
     return `<div class="mp-row" data-dir="${dir}">${[...words, ...words, ...words].map(w =>
       `<span class="${w === "LEAVE A MARK" ? "fill" : ""}">${w}</span><i></i>`).join("")}</div>`; };
+  const board = (b, k) => `<section class="mb ${b.layout}">
+      <div class="mb-in">
+        <div class="mb-red" data-speed="-.05"></div><div class="mb-black"></div>
+        <figure class="mb-hero" data-speed=".04"><img src="${b.hero}" alt="" loading="lazy" style="object-position:${b.heroPos || "center"}"></figure>
+        <figure class="mb-side" data-speed="-.08"><img src="${b.side}" alt="" loading="lazy" style="object-position:${b.sidePos || "center"}"></figure>
+        <div class="mb-badge" data-speed=".1"><svg viewBox="0 0 200 200"><defs><path id="mbc${k}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <circle cx="100" cy="100" r="99" /><text><textPath href="#mbc${k}">${BADGE + BADGE}</textPath></text></svg><b>${b.n}</b></div>
+        <h3 class="mb-title"><span class="out">${b.out}</span><span class="fill">${b.fill}</span></h3>
+        <dl class="mb-meta"><dt>MOOD BOARD</dt><dd>→ ${b.n}</dd>${b.meta.map(([t, d]) => `<dt>${t}</dt><dd>→ ${d}</dd>`).join("")}</dl>
+        <div class="mb-strip" data-speed="-.03">${b.strip.map((src, i) => `<figure><img src="${src}" alt="" loading="lazy"><figcaption>0${i + 1}</figcaption></figure>`).join("")}</div>
+      </div>
+    </section>`;
 
   app.classList.remove("iris");
   app.innerHTML = `<main class="mp">
-    <div class="crumb">${LABELS.mood} &nbsp;/&nbsp; THE MOOD BOARD</div>
+    <div class="crumb">${LABELS.mood} &nbsp;/&nbsp; MOOD BOARDS</div>
 
-    <section class="mp-hero">
-      <div class="kicker">${LABELS.mood}</div>
-      <h1 class="mp-word" aria-label="MOOD"><span>M</span><span class="o o-img"><img src="${IMG}thin-space-mexico-underwater.jpg" alt=""></span><span class="o o-red"></span><span>D</span></h1>
-      <p class="mp-sub">THE LOOK, THE COLOUR, THE TYPE, AND THE FEELING IN BETWEEN.</p>
-      <span class="mp-scroll">SCROLL</span>
-    </section>
-
-    <section class="mp-aperture">
-      <div class="mp-stick">
-        <img src="${IMG}thin-space-scotland-bagpiper.jpg" alt="" loading="lazy">
-        <div class="mp-ring"></div>
-        <div class="mp-ap-copy">${plate("01", "THE APERTURE")}<h2>LOOK<br>CLOSER.</h2></div>
-      </div>
-    </section>
-
-    <section class="mp-sec mp-palette">
-      ${plate("02", "THE PALETTE")}
-      <div class="mp-bars">${IDENTITY.map(c => `<div class="bar" style="--c:${c.hex};flex:${c.w}"><span>${c.name}<br><em>${c.hex}</em></span></div>`).join("")}</div>
-      <p class="mp-note">THE COLOURS WE KEEP FINDING — PULLED STRAIGHT OUT OF THE FOOTAGE.</p>
-      <div class="mp-found">${FOUND.map(c => `<figure style="--c:${c.hex}"><div class="dot"><img src="${c.img}" alt="" loading="lazy"></div>
-        <figcaption><b>${c.name}</b><em>${c.hex} · ${c.from}</em></figcaption></figure>`).join("")}</div>
-    </section>
-
-    <section class="mp-sec mp-type">
-      ${plate("03", "THE TYPE")}
-      <div class="mp-type-in">
-        <div class="mp-aa">Aa</div>
-        <div class="mp-spec">
-          <p class="mp-mark">FLATTERY FILMS</p>
-          <p>JOST &nbsp;—&nbsp; LIGHT 300 &nbsp;·&nbsp; REGULAR 400</p>
-          <p class="mp-abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz &nbsp;0123456789</p>
-          <p class="mp-rule">ALWAYS CAPITALS, ALWAYS AIR BETWEEN THE LETTERS.</p>
+    <section class="mp-eye">
+      <div class="mp-stage">
+        <div class="eye-img"><img src="${EYE}" alt=""></div>
+        <div class="eye-red"></div>
+        <div class="mp-hero-copy">
+          <div class="kicker">${LABELS.mood}</div>
+          <h1 class="mp-word" aria-label="MOOD"><span>M</span><span class="o o1"></span><span class="o o2"></span><span>D</span></h1>
+          <p class="mp-sub">THE PLACES, THE LIGHT, AND THE FEELING IN BETWEEN.</p>
         </div>
+        <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
+        <div class="mp-eye-cap"><div class="kicker">THIN SPACE · SCOTLAND</div><h2>LOOK<br>CLOSER.</h2></div>
       </div>
     </section>
 
-    <section class="mp-sec mp-board-sec">
-      ${plate("04", "THE BOARD")}
-      <div class="mp-board">${BOARD.map(b => { const [col, row] = b.at.split(",");
-        return `<div class="tile ${b.shape}" data-speed="${b.speed}" style="grid-column:${col};grid-row:${row}">${
-          b.img ? `<img src="${b.img}" alt="" loading="lazy" style="object-position:${b.pos || "center"}">` : b.text ? `<span>${b.text}</span>` : ""}</div>`; }).join("")}</div>
-    </section>
+    ${BOARDS.map(board).join("")}
 
-    <section class="mp-creed">
-      ${plate("05", "THE CREED")}
-      ${creedRow(1, 0)}${creedRow(-1, 3)}
-    </section>
+    <section class="mp-creed">${label("→ THE CREED")}${creedRow(1, 0)}${creedRow(-1, 3)}</section>
 
     <section class="mp-sec mp-reel">
-      ${plate("06", "THE REEL")}
+      ${label("→ THE REEL")}
       <div class="mp-screen"><video src="${REEL}" muted loop playsinline preload="none"></video></div>
       <button class="btn-line mp-sound">PLAY WITH SOUND</button>
     </section>
   </main>`;
 
-  // ---- motion: everything follows the scroll (and the hero follows the mouse) ----
-  const vh = () => innerHeight, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const ap = $(".mp-aperture", app), aa = $(".mp-type", app), rows = [...app.querySelectorAll(".mp-row")];
-  const tiles = [...app.querySelectorAll("[data-speed]")], heroImg = $(".o-img img", app);
+  // ---- the eye: the first O blinks; scrolling opens it and its picture grows to fill the page ----
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
+  const eye = $(".mp-eye", app), stage = $(".mp-stage", app), o1 = $(".o1", app);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cx = 0, cy = 0, r0 = 0, p = 0, lid = 1, alive = true;
+  const measure = () => { const s = stage.getBoundingClientRect(), o = o1.getBoundingClientRect();
+    cx = o.left - s.left + o.width / 2; cy = o.top - s.top + o.height / 2; r0 = o.width / 2; };
+  const paint = () => {
+    const e = ease(clamp(p / .8)), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+    const r = r0 + e * (far - r0 + 40);
+    stage.style.setProperty("--clip", `ellipse(${r.toFixed(1)}px ${(r * lid).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`);
+    stage.style.setProperty("--red", clamp(1 - p / .1).toFixed(3));        // the red lid lifts first…
+    stage.style.setProperty("--zoom", (1.35 - .35 * e).toFixed(4));        // …then the picture inflates and settles
+    stage.style.setProperty("--copy", clamp(1 - p / .22).toFixed(3));
+    stage.style.setProperty("--cap", clamp((p - .78) / .15).toFixed(3));
+  };
+  // blinking: every few seconds the lid drops to a line and opens again (only while the eye is still closed)
+  let next = performance.now() + 1400, t0 = 0;
+  const blink = now => {
+    if (!alive) return;
+    if (p < .02 && !still) {
+      if (!t0 && now > next) t0 = now;
+      if (t0) { const t = (now - t0) / 260; lid = t >= 1 ? 1 : 1 - .94 * Math.sin(Math.PI * t);
+        if (t >= 1) { t0 = 0; next = now + (Math.random() < .25 ? 220 : 2600 + Math.random() * 2200); } }   // sometimes a double blink
+    } else lid = 1;
+    paint(); requestAnimationFrame(blink);
+  };
+
+  // ---- everything else follows the scroll ----
+  const rows = [...app.querySelectorAll(".mp-row")], drift = [...app.querySelectorAll("[data-speed]")];
   let ticking = false;
   const tick = () => {
     ticking = false;
-    const r = ap.getBoundingClientRect();
-    ap.style.setProperty("--p", clamp(-r.top / (r.height - vh())).toFixed(4));            // 0 → 1 while the aperture opens
-    const t = aa.getBoundingClientRect();
-    aa.style.setProperty("--t", clamp(1 - (t.top + t.height / 2) / vh()).toFixed(4));    // the wordmark breathes out
-    if (still) return;
-    tiles.forEach(el => { const b = el.getBoundingClientRect(); el.style.translate = `0 ${((b.top + b.height / 2 - vh() / 2) * +el.dataset.speed).toFixed(1)}px`; });
-    rows.forEach(row => { const b = row.getBoundingClientRect(); row.style.transform = `translateX(${(-25 + (b.top / vh()) * 18 * +row.dataset.dir).toFixed(2)}%)`; });
+    const r = eye.getBoundingClientRect();
+    p = clamp(-r.top / (r.height - innerHeight));
+    if (still) return paint();
+    drift.forEach(el => { const b = el.getBoundingClientRect(); el.style.translate = `0 ${((b.top + b.height / 2 - innerHeight / 2) * +el.dataset.speed).toFixed(1)}px`; });
+    rows.forEach(row => { const b = row.getBoundingClientRect(); row.style.transform = `translateX(${(-25 + (b.top / innerHeight) * 18 * +row.dataset.dir).toFixed(2)}%)`; });
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
-  const onMove = e => { if (still) return;
-    heroImg.style.transform = `scale(1.25) translate(${((e.clientX / innerWidth - .5) * -8).toFixed(2)}%, ${((e.clientY / innerHeight - .5) * -8).toFixed(2)}%)`; };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); addEventListener("pointermove", onMove);
-  tick();
+  const onResize = () => { measure(); onScroll(); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
+  document.fonts.ready.then(onResize); onResize(); requestAnimationFrame(blink);
 
   // the reel plays (silently) once it's on screen; the button turns the sound on and opens the frame up
-  const v = $(".mp-screen video", app), b = $(".mp-sound", app), reel = $(".mp-reel", app);
+  const v = $(".mp-screen video", app), btn = $(".mp-sound", app), reel = $(".mp-reel", app);
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else if (v.muted) v.pause(); }, { threshold: .4 });
   io.observe(v);
-  b.onclick = () => {
-    if (v.muted) { v.muted = false; v.currentTime = 0; v.play(); b.textContent = "SOUND OFF"; reel.classList.add("open-up"); }
-    else { v.muted = true; b.textContent = "PLAY WITH SOUND"; reel.classList.remove("open-up"); }
+  btn.onclick = () => {
+    if (v.muted) { v.muted = false; v.currentTime = 0; v.play(); btn.textContent = "SOUND OFF"; reel.classList.add("open-up"); }
+    else { v.muted = true; btn.textContent = "PLAY WITH SOUND"; reel.classList.remove("open-up"); }
   };
-  return { cleanup: () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); removeEventListener("pointermove", onMove);
+  return { cleanup: () => { alive = false; removeEventListener("scroll", onScroll); removeEventListener("resize", onResize);
     io.disconnect(); stopVideo(v)(); } };
 }
 
