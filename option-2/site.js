@@ -866,11 +866,11 @@ function mountMood(app) {
     { n: "II", layout: "a flip", out: "HIGH", fill: "LANDS",
       hero: IMG + "thin-space-scotland-kilts-street.jpg", heroPos: "50% 40%", side: IMG + "thin-space-scotland-axe.jpg", sidePos: "40% 50%",
       strip: [IMG + "thin-space-scotland-mussels.jpg", IMG + "thin-space-scotland-food-truck.jpg", IMG + "thin-space-scotland-dinner-crew.jpg"],
-      meta: [["LOCATION", "SCOTLAND"], ["FROM", "THIN SPACE"], ["FEELS LIKE", "WOOL, SMOKE, LONG TABLES, LATE LIGHT"]] },
+      meta: [["LOCATION", "SCOTLAND"], ["FROM", "THIN SPACE"], ["FEELS LIKE", "WOOL, SMOKE, LATE LIGHT"]] },
     { n: "III", layout: "c", out: "THE FAR", fill: "EDGE",
       hero: IMG + "alaska-helicopter-glacier.jpg", heroPos: "50% 60%", side: IMG + "wild-response-helicopter.jpg", sidePos: "60% 50%",
       strip: [IMG + "thin-space-abandoned-plane.jpg", IMG + "sean-murphy-bison.jpg", IMG + "sean-murphy-shoe-fence.jpg"],
-      meta: [["LOCATION", "ALASKA · THE DESERT · THE ROAD"], ["FROM", "THE ARCHIVE"], ["FEELS LIKE", "ICE, DUST, ROTOR WASH"]] },
+      meta: [["LOCATION", "ALASKA · DESERT · ROAD"], ["FROM", "THE ARCHIVE"], ["FEELS LIKE", "ICE, DUST, ROTOR WASH"]] },
   ];
   const CREED = ["LOOK CLOSER", "LISTEN", "ROLL CAMERA", "GO ANYWHERE", "TOGETHER", "LEAVE A MARK"];
   const BADGE = "FLATTERY WILL GET YOU EVERYWHERE · ";
@@ -952,8 +952,14 @@ function mountMood(app) {
   // ---- everything else follows the scroll ----
   const rows = [...app.querySelectorAll(".mp-row")], drift = [...app.querySelectorAll("[data-speed]")];
   let ticking = false;
+  // over the light boards, the menu button, corner links and icons turn dark so they stay readable
+  const paper = (x, y) => document.elementsFromPoint(x, y).some(el => el.classList && el.classList.contains("mb"));
   const tick = () => {
     ticking = false;
+    const B = document.body;
+    B.classList.toggle("paper-top", paper(innerWidth - 60, 38));
+    B.classList.toggle("paper-br", paper(innerWidth - 80, innerHeight - 26));
+    B.classList.toggle("paper-bl", paper(60, innerHeight - 26));
     const r = eye.getBoundingClientRect();
     p = clamp(-r.top / (r.height - innerHeight));
     if (still) return paint();
@@ -974,6 +980,7 @@ function mountMood(app) {
     else { v.muted = true; btn.textContent = "PLAY WITH SOUND"; reel.classList.remove("open-up"); }
   };
   return { cleanup: () => { alive = false; removeEventListener("scroll", onScroll); removeEventListener("resize", onResize);
+    document.body.classList.remove("paper-top", "paper-br", "paper-bl");
     io.disconnect(); stopVideo(v)(); } };
 }
 

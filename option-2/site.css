@@ -444,10 +444,10 @@ a.head{text-decoration:none}
 .mb.c .mb-side  {left:72%;top:42%;width:20%;height:52%}
 .mb.c .mb-badge {left:82%;top:5%; width:11%}
 .mb.c .mb-badge text{fill:#e6e3dc}
-.mb.c .mb-title {left:4%; top:40%}
+.mb.c .mb-title {left:4%; top:26%}
 .mb.c .mb-title .fill{color:#e6e3dc;text-shadow:0 0 50px rgba(0,0,0,.25)}
 .mb.c .mb-meta  {left:4%; top:74%}
-.mb.c .mb-strip {left:34%;top:72%;width:34%;height:24%}
+.mb.c .mb-strip {left:40%;top:72%;width:28%;height:24%}
 
 /* the creed — two lines of words sliding past each other */
 .mp-creed{padding:16vh 0 12vh;overflow:hidden}
@@ -478,3 +478,6 @@ a.head{text-decoration:none}
   .mb-meta{grid-column:1 / -1}
   .mb-strip{grid-column:1 / -1;aspect-ratio:3/1}
 }
+body.paper-top .burger{color:#0a0a0a}
+body.paper-br .corner a{color:rgba(10,10,10,.75)}
+body.paper-bl .foot a{color:rgba(10,10,10,.6)}
