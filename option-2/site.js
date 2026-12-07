@@ -634,7 +634,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 //  SCROLL STORY — one engine for projects and WHO
 //  (on the real site: the script in what/thin-space/index.html and who/index.html)
 // =====================================================================
-function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris }, startId) {
+function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris, tiled }, startId) {
   const stroke = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 6 C 20 2, 45 9, 70 4 S 95 5, 99 3"/></svg>';
   app.innerHTML = `
     <div class="bgs"></div><div class="shade"></div><div class="pins"></div>
@@ -645,7 +645,8 @@ function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris }, s
     <main class="steps"></main>
     <div class="player" hidden><video controls playsinline></video><button class="player-x">CLOSE</button></div>`;
   const bgs = $(".bgs", app), copy = $(".copy", app), steps = $(".steps", app), pins = $(".pins", app);
-  app.classList.toggle("iris", !!iris);      // WHO: each person opens out of the dark in a soft circle (like DARK)
+  app.classList.toggle("iris", !!iris);
+  app.classList.toggle("tiled", !!tiled);   // TRIAL: the words sit on white tiles, so the photos can run at full brightness      // WHO: each person opens out of the dark in a soft circle (like DARK)
 
   list.forEach((c, i) => {
     bgs.insertAdjacentHTML("beforeend", c.clip
@@ -753,7 +754,7 @@ function mountWho(app, personId) {
   return mountStory(app, {
     list: [WHO_INTRO, ...TEAM.map((t, i) => ({ ...t, kicker: t.role, title: t.name, text: t.bio,
              pinLabel: t.name.split(" ")[0], pinNote: String(i + 1).padStart(2, "0") })), END],
-    iris: true,
+    iris: true, tiled: true,
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
     endLinks: "",
@@ -814,7 +815,7 @@ function mountWhereStory(app, chapterId) {
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
     const list = [WHERE_INTRO, ...worlds];
   return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND`,
-    onShow: c => markHere("where", c.id) }, chapterId);
+    onShow: c => markHere("where", c.id), tiled: true }, chapterId);
 }
 
 // =====================================================================
@@ -1070,6 +1071,7 @@ function route(first) {
   const go = () => {
     if (page && page.cleanup) page.cleanup();
     scrollTo(0, 0);
+    app.classList.remove("iris", "tiled");
     const r = mount(app) || {};
     page = { key, cleanup: typeof r === "function" ? r : r.cleanup, jump: r.jump };
   };
