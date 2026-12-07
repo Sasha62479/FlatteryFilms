@@ -470,3 +470,4 @@ a.head{text-decoration:none}
   .mp-board .scope,.mp-board .red,.mp-board .dash{grid-column:1 / -1 !important}
   .mp-board .red{aspect-ratio:2}
 }
+.mp .crumb{position:absolute}

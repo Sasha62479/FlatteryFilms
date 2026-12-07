@@ -883,8 +883,9 @@ function mountMood(app) {
     { shape: "square", img: IMG + "sean-murphy-shoe-fence.jpg",         at: "7 / span 3, 20 / span 3", speed: .04 },
   ];
   const plate = (n, t) => `<header class="mp-h"><b>${n}</b><span>${t}</span></header>`;
-  const creedRow = (dir) => `<div class="mp-row" data-dir="${dir}">${[...CREED, ...CREED, ...CREED].map((w, i) =>
-    `<span class="${i % 6 === 5 ? "fill" : ""}">${w}</span><i></i>`).join("")}</div>`;
+  const creedRow = (dir, from) => { const words = [...CREED.slice(from), ...CREED.slice(0, from)];   // each line starts on a different word
+    return `<div class="mp-row" data-dir="${dir}">${[...words, ...words, ...words].map(w =>
+      `<span class="${w === "LEAVE A MARK" ? "fill" : ""}">${w}</span><i></i>`).join("")}</div>`; };
 
   app.classList.remove("iris");
   app.innerHTML = `<main class="mp">
@@ -935,7 +936,7 @@ function mountMood(app) {
 
     <section class="mp-creed">
       ${plate("05", "THE CREED")}
-      ${creedRow(1)}${creedRow(-1)}
+      ${creedRow(1, 0)}${creedRow(-1, 3)}
     </section>
 
     <section class="mp-sec mp-reel">
