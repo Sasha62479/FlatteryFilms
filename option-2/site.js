@@ -185,9 +185,9 @@ const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#
 
 // PAGE ORDER — every page ends with PREVIOUS · NEXT in this order (same as the menu).
 // The ends wrap round to HOME. A project joins the line as soon as it has chapters.
-const ORDER = [["about", LABELS.about], ["what", LABELS.what], ["where", LABELS.go], ["who", LABELS.team],
+const ORDER = [["about", LABELS.about], ["what", LABELS.what], ["where", LABELS.go], ["mood", LABELS.mood], ["who", LABELS.team],
   ...PROJECTS.filter(p => p.chapters).map(p => ["what/" + p.id, p.title]),
-  /* ["stories", LABELS.stories], — after launch */ ["mood", LABELS.mood], ["contact", LABELS.contact]];
+  /* ["stories", LABELS.stories], — after launch */ ["contact", LABELS.contact]];
 const HOME_PAGE = ["", "HOME"];
 const pager = path => {
   const i = ORDER.findIndex(([p]) => p === path), prev = ORDER[i - 1] || HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;
@@ -574,6 +574,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
     { label: LABELS.go,       key: "where", cols: 3, wide: true, tiles: [
         { id: "everywhere", href: link("where/everywhere"), img: WHERE_INTRO.img, label: "EVERYWHERE" },
         ...WHERE.map(w => ({ id: w.word.toLowerCase(), href: link("where/" + w.word.toLowerCase()), img: WHERE_STILLS[w.word], label: w.word }))] },
+    { label: LABELS.mood,     href: link("mood") },
     { label: LABELS.team,     key: "who", cols: 3, tiles: [
         { id: "who-we-are", href: link("who/who-we-are"), img: WHO_INTRO.img, pos: WHO_INTRO.pos, label: "WHO WE ARE" },
         ...TEAM.map(p => ({ id: p.id, href: link("who/" + p.id), img: p.img, pos: p.pos, label: p.name.replace(" ", "<br>") }))] },
@@ -582,7 +583,6 @@ const $ = (sel, root = document) => root.querySelector(sel);
   ];
   const LINKS = [
     // { label: LABELS.stories, href: link("stories") },        // OUR STORIES — after launch
-    { label: LABELS.mood,    href: link("mood") },
     { label: LABELS.contact, href: link("contact") },
   ];
 
