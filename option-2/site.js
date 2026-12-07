@@ -213,15 +213,21 @@ const WHAT_INTRO = [
 //   img = the square's picture · clip = optional silent video that plays in the square
 const V = "../assets/video/", POST = "../assets/img/posters/";
 const PHASES = [
-  { title: "PRE-PRODUCTION", img: IMG + "pre-production-bote-collage.jpg",
+  { id: "pre-production", title: "PRE-PRODUCTION", img: IMG + "pre-production-bote-collage-wide.jpg", sq: IMG + "pre-production-bote-collage.jpg",
     list: ["Permitting", "Show Development", "Original Scripting", "Script Rewrites", "Talent Acquisition",
            "Location Scouting &amp; Procurement", "Local Hires"] },
-  { title: "PRODUCTION", img: IMG + "sean-murphy-water-softbox.jpg",
+  { id: "production", title: "PRODUCTION", img: IMG + "thin-space-scotland-dinner-shoot.jpg", sq: IMG + "sean-murphy-water-softbox.jpg",
     list: ["Studio &amp; On-Location Production", "Cinematic Drone Cinematography", "Deep-Sea Filming",
            "Behind-the-Scenes (BTS)", "World-Class Still Photography"] },
-  { title: "POST-PRODUCTION", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4",
+  { id: "post-production", title: "POST-PRODUCTION", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4",
     list: ["Editing", "Editorial Direction", "Color Correction", "Sound Design", "Original Scoring", "Voiceover",
            "Fast-Channel Creation"] },
+];
+const WHAT_STORY = [
+  { id: "what-we-do", intro: true, img: IMG + "sean-murphy-bison.jpg", kicker: LABELS.what, title: "GREAT STORYTELLING<br>BEGINS WITH TRUST.",
+    paras: WHAT_INTRO[0].paras.slice(0, 4) },        // the 5th paragraph ("We believe great storytelling…") is on ABOUT US
+  ...PHASES.map((c, i) => ({ id: c.id, kicker: LABELS.what + " · " + String(i + 1).padStart(2, "0"), title: c.title,
+    img: c.img, clip: c.clip, list: c.list })),
 ];
 const WHY_INTRO = [
   { id: "how-we-connect", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "HOW WE CONNECT", title: "IT BEGINS<br>WITH CURIOSITY.",
@@ -559,9 +565,9 @@ const $ = (sel, root = document) => root.querySelector(sel);
   // href = goes straight to its page · services / people / projects = opens like an accordion
   const MENU = [
     { label: LABELS.about,    href: link("about") },                    // About us
-    { label: LABELS.what,     href: link("what") },                     // What we do — the square cards
+    { label: LABELS.what,     phases: PHASES, intro: ["what/what-we-do", LABELS.what, WHAT_STORY[0].img] },
     { label: LABELS.go,       href: link("where") },                    // Air · Sea · Studio · Land
-    { label: LABELS.team,     people: TEAM, more: ["WHO WE ARE", "who"] },
+    { label: LABELS.team,     people: TEAM, intro: ["who/who-we-are", "WHO WE ARE", WHO_INTRO.img, WHO_INTRO.pos] },
     { label: LABELS.projects, projects: PROJECTS },                     // Projects
   ];
   const LINKS = [
@@ -570,13 +576,19 @@ const $ = (sel, root = document) => root.querySelector(sel);
     { label: LABELS.contact, href: link("contact") },
   ];
 
+  // the first picture in DREAM TEAM and WHAT WE DO opens that section's intro page
+  const introTile = m => m.intro ? `<a href="${link(m.intro[0])}" data-id="${m.intro[0].split("/")[1]}" class="intro-tile">
+      <i style="background-image:url('${m.intro[2]}');background-position:${m.intro[3] || "center"}"></i><b>${m.intro[1]}</b></a>` : "";
   const item = m => m.href ? `
     <div class="item" data-label="${m.label}"><a class="head" href="${m.href}">${m.label}</a></div>` : `
     <div class="item" data-label="${m.label}">
       <button class="head" aria-expanded="false">${m.label} <span class="chev"></span></button>
       <div class="body"><div><div class="inner">${
-        m.people
-          ? `<div class="people">${m.people.map(p => `<a href="${link("who/" + p.id)}" data-id="${p.id}">
+        m.phases
+          ? `<div class="people phase-menu">${introTile(m)}${m.phases.map(p => `<a href="${link("what/" + p.id)}" data-id="${p.id}">
+               <i style="background-image:url('${p.sq || p.img}')"></i><b>${p.title}</b></a>`).join("")}</div>`
+        : m.people
+          ? `<div class="people">${introTile(m)}${m.people.map(p => `<a href="${link("who/" + p.id)}" data-id="${p.id}">
                <i style="background-image:url('${p.img}');background-position:${p.pos || "center"}"></i>
                <b>${p.name.replace(" ", "<br>")}</b></a>`).join("")}</div>`
         : m.projects
@@ -614,6 +626,10 @@ const $ = (sel, root = document) => root.querySelector(sel);
     document.querySelectorAll(".item").forEach(i => { i.classList.remove("is-open"); i.querySelector(".head").setAttribute("aria-expanded", "false"); });
     if (!was) { it.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); }
   });
+  document.querySelectorAll(".item").forEach(it => it.addEventListener("pointerenter", e => {
+    const btn = it.querySelector("button.head");
+    if (e.pointerType === "mouse" && btn && !it.classList.contains("is-open")) btn.click();
+  }));
   $(".nav").addEventListener("click", e => { if (e.target.closest("a")) close(); });   // any link closes the menu
   window.FFMenu = { open, close, openAt };
 })();
@@ -745,15 +761,24 @@ function mountWho(app, personId) {
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
     endLinks: "",
-    onShow: c => document.querySelectorAll(".people a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
+    onShow: c => document.querySelectorAll(".people:not(.phase-menu) a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
   }, personId);
 }
 
-// ---- PAGE · WHAT (what/) — the write-up, then PRE-PRODUCTION / PRODUCTION / POST-PRODUCTION ----
-function mountWhat(app) {
+// ---- PAGE · WHAT (what/) — like DREAM TEAM: the intro, then PRE-PRODUCTION / PRODUCTION / POST-PRODUCTION ----
+function mountWhat(app, phaseId) {
+  return mountStory(app, {
+    list: WHAT_STORY, total: WHAT_STORY.length, base: "what",
+    crumb: `<a href="${link("what/what-we-do")}">${LABELS.what}</a> &nbsp;/&nbsp; PRE · PRODUCTION · POST`,
+    onShow: c => document.querySelectorAll(".phase-menu a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
+  }, phaseId);
+}
+
+// ---- BACK POCKET · the squares version of WHAT WE DO (not linked; open #/what-squares to see it) ----
+function mountWhatSquares(app) {
   const [lede, ...rest] = WHAT_INTRO[0].paras;
   const phase = (c, i) => `<div class="phase" tabindex="0" aria-expanded="false">
-      <div class="sq" style="background-image:url('${c.img}')">
+      <div class="sq" style="background-image:url('${c.sq || c.img}')">
         ${c.clip ? `<video muted loop playsinline autoplay preload="metadata" src="${c.clip}"></video>` : ""}
         <div class="roll"><ul>${c.list.map((t, j) => `<li style="--d:${j * 60}ms">${t}</li>`).join("")}</ul></div>
       </div>
@@ -892,7 +917,8 @@ function route(first) {
     const p = PROJECTS.find(x => x.id === b && x.chapters);
     key = "what/" + b; sub = c; mount = el => mountProject(el, p, c);
   }
-  else if (a === "what")    mount = mountWhat;
+  else if (a === "what")    { sub = b; mount = el => mountWhat(el, b); }
+  else if (a === "what-squares") mount = mountWhatSquares;
   else if (a === "why")     mount = mountWhy;
   else if (a === "about")   mount = mountAbout;
   else if (a === "who")     { sub = b; mount = el => mountWho(el, b); }
@@ -924,6 +950,7 @@ function updateCorner() {
   const back = $(".corner .back"), fwd = $(".corner .fwd");
   back.href = link(prev[0]); back.title = back.ariaLabel = "PREVIOUS · " + prev[1]; back.hidden = !path;   // no back arrow on Home
   fwd.href = link(next[0]); fwd.innerHTML = "NEXT &nbsp;·&nbsp; " + next[1];
+  $(".corner").hidden = !path;                                                          // Home: just the menu
 }
 addEventListener("hashchange", () => route(false));
 document.addEventListener("click", e => {          // crumbs + end-card buttons that open the menu

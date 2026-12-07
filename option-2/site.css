@@ -373,3 +373,8 @@ a.head{text-decoration:none}
 .corner .fwd{padding:6px 0 7px;border-bottom:1px solid var(--red)}
 .open .corner{opacity:0;pointer-events:none}
 @media (max-width:700px){ .corner{right:18px;bottom:16px;gap:16px} .corner a{font-size:9px;letter-spacing:.25em} }
+.corner[hidden],.corner [hidden]{display:none}
+/* WHAT WE DO in the menu: the intro + three phases, two by two */
+.phase-menu{grid-template-columns:repeat(2,1fr)}
+.phase-menu i{aspect-ratio:4/3}
+.people a.intro-tile b{color:var(--ink)}
