@@ -193,7 +193,8 @@ const pager = path => {
   const i = ORDER.findIndex(([p]) => p === path), prev = ORDER[i - 1] || HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;
   return [{ label: "PREVIOUS &nbsp;·&nbsp; " + prev[1], href: "#/" + prev[0] }, { label: "NEXT &nbsp;·&nbsp; " + next[1], href: "#/" + next[0] }];
 };
-const pagerHTML = path => `<div class="end-links pager">${pager(path).map(l => `<a href="${l.href}">${l.label}</a>`).join("")}</div>`;
+// which ORDER page an address belongs to ("what/thin-space/scotland" → "what/thin-space")
+const orderKey = path => ORDER.map(([p]) => p).filter(p => path === p || path.startsWith(p + "/")).sort((a, b) => b.length - a.length)[0] || null;
 
 const WHAT_INTRO = [
   { id: "what-we-do", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "WHAT", title: "WHAT WE DO",
@@ -235,7 +236,7 @@ const ABOUT_INTRO = [
     paras: [
       "Flattery Films is a collective of award-winning directors, cinematographers, and producers united by a shared commitment to meaningful storytelling.",
       "We believe great storytelling begins with trust. It’s what allows us to look deeper, connect more honestly, and capture the moments that make a story worth telling." ],
-    links: pager("about") },
+    },
 ];
 const WHERE_INTRO = { id: "everywhere", intro: true, img: IMG + "alaska-helicopter-glacier.jpg", kicker: LABELS.go, title: "EVERYWHERE!",
   lede: "Air · Sea · Studio · Land.", paras: ["Flattery will get you everywhere!"] };
@@ -729,7 +730,7 @@ function mountProject(app, p, chapterId) {
   return mountStory(app, {
     list: p.chapters, total: p.chapters.length, base: "what/" + p.id,
     crumb: `<button data-mark>${LABELS.projects}</button> &nbsp;/&nbsp; ${p.title}`,
-    endLinks: `${p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>` : ""}${pager("what/" + p.id).map(l => `<a href="${l.href}">${l.label}</a>`).join("")}`,
+    endLinks: p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>` : "",
   }, chapterId);
 }
 
@@ -743,7 +744,7 @@ function mountWho(app, personId) {
     iris: true,
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
-    endLinks: pager("who").map(l => `<a href="${l.href}">${l.label}</a>`).join(""),
+    endLinks: "",
     onShow: c => document.querySelectorAll(".people a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
   }, personId);
 }
@@ -759,10 +760,10 @@ function mountWhat(app) {
       <b><i>${String(i + 1).padStart(2, "0")}</i>${c.title}</b><span class="hint">${c.list.length} SERVICES</span>
     </div>`;
   app.innerHTML = `<main class="wwd">
-    <header><div class="kicker">FLATTERY FILMS</div><h2>${LABELS.what}</h2>
+    <header><div class="kicker">${LABELS.what}</div><h2>GREAT STORYTELLING<br>BEGINS WITH TRUST.</h2>
       <p class="lede">${lede}</p><div class="cols">${rest.map(t => `<p>${t}</p>`).join("")}</div></header>
     <section class="phases">${PHASES.map(phase).join("")}</section>
-    ${pagerHTML("what")}
+
   </main>`;
   // mouse: the list rolls out while the cursor is on the square · touch / keyboard: tap or Enter to open and close
   app.querySelectorAll(".phase").forEach(el => {
@@ -790,8 +791,7 @@ function mountWhereStory(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), kicker: LABELS.go + " · " + String(i + 1).padStart(2, "0"), title: w.word, text: w.line,
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
-  worlds[worlds.length - 1].links = pager("where");
-  const list = [WHERE_INTRO, ...worlds];
+    const list = [WHERE_INTRO, ...worlds];
   return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND` }, chapterId);
 }
 
@@ -834,7 +834,7 @@ function mountWhere(app) {
 function mountMood(app) {
   const s = screen(app, "mood", `
     <div class="kicker">MOOD · REEL</div><h2>WE ARE<br>SUCH A MOOD</h2>
-    <button class="btn-line sound">PLAY WITH SOUND</button>${pagerHTML("mood")}`,
+    <button class="btn-line sound">PLAY WITH SOUND</button>`,
     `<video class="film" src="${REEL}" muted loop playsinline autoplay></video>`);
   const v = $("video", s), b = $(".sound", s);
   b.onclick = () => {
@@ -849,7 +849,7 @@ function mountContact(app) {
   screen(app, "contact", `
     <div class="kicker">CONTACT</div><h2>FLATTERY WILL GET<br>YOU EVERYWHERE</h2>
     <a class="email" href="mailto:${EMAIL}">${EMAIL.toUpperCase()}</a>
-    <ul class="socials">${SOCIAL.map(s => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}</ul>${pagerHTML("contact")}`,
+    <ul class="socials">${SOCIAL.map(s => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}</ul>`,
     `<div class="still" style="background-image:url('${PEN}Sean+Water+Shot.jpeg?format=auto')"></div>`);
 }
 
@@ -861,7 +861,7 @@ function mountStories(app) {
     : [`<li><span><b>${p.num}</b>${p.title} &nbsp;—&nbsp; SOON</span></li>`]);
   const s = screen(app, "stories", `
     <div class="kicker">STORIES</div><h2>EVERY IMAGE<br>HAS A STORY</h2>
-    <ul class="rows">${rows.join("")}</ul>${pagerHTML("stories")}`,
+    <ul class="rows">${rows.join("")}</ul>`,
     `<div class="still"></div>`);
   const still = $(".still", s);
   s.querySelectorAll("a[data-img]").forEach(a => a.addEventListener("pointerenter", () => {
@@ -910,6 +910,20 @@ function route(first) {
     page = { key, cleanup: typeof r === "function" ? r : r.cleanup, jump: r.jump };
   };
   first ? go() : cut(go);
+  updateCorner();
+}
+
+// ---- CORNER — a little back arrow and NEXT · TITLE, bottom right, on every page ----
+document.body.insertAdjacentHTML("beforeend", `<nav class="corner" aria-label="Previous and next page">
+  <a class="back"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 6H2M7 1 2 6l5 5"/></svg></a>
+  <a class="fwd"></a></nav>`);
+function updateCorner() {
+  const path = location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
+  const key = orderKey(path), i = key ? ORDER.findIndex(([p]) => p === key) : -1;
+  const prev = i > 0 ? ORDER[i - 1] : HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;   // from Home (or a page outside the order) NEXT is About Us
+  const back = $(".corner .back"), fwd = $(".corner .fwd");
+  back.href = link(prev[0]); back.title = back.ariaLabel = "PREVIOUS · " + prev[1]; back.hidden = !path;   // no back arrow on Home
+  fwd.href = link(next[0]); fwd.innerHTML = "NEXT &nbsp;·&nbsp; " + next[1];
 }
 addEventListener("hashchange", () => route(false));
 document.addEventListener("click", e => {          // crumbs + end-card buttons that open the menu
