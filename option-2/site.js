@@ -855,7 +855,7 @@ function mountWhere(app) {
 // ---- PAGE · MOOD (mood/) — the reel ----
 function mountMood(app) {
   // ---- what the page is made of — swap pictures and words here ----
-  const EYE = IMG + "thin-space-scotland-bagpiper.jpg";          // the picture inside the blinking O
+  const EYE = "../assets/img/mood/portraits-collage.jpg";       // the picture inside the blinking O — shown whole, on white
   // each mood board is laid out like a magazine spread: layout "a" · "a flip" (mirrored) · "c" (full-bleed)
   //   out = the outlined words · fill = the solid word · hero = big picture · side = small picture · strip = three small ones
   const M = "../assets/img/mood/";
@@ -907,7 +907,7 @@ function mountMood(app) {
           <p class="mp-sub">THE PLACES, THE LIGHT, AND THE FEELING IN BETWEEN.</p>
         </div>
         <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
-        <div class="mp-eye-cap"><div class="kicker">THIN SPACE · SCOTLAND</div><h2>LOOK<br>CLOSER.</h2></div>
+        <div class="mp-eye-cap"><div class="kicker">THREE MOOD BOARDS</div><h2>LOOK<br>CLOSER.</h2></div>
       </div>
     </section>
 
