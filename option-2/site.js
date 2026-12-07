@@ -586,7 +586,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
       <div class="body"><div><div class="inner">${
         m.phases
           ? `<div class="people phase-menu">${introTile(m)}${m.phases.map(p => `<a href="${link("what/" + p.id)}" data-id="${p.id}">
-               <i style="background-image:url('${p.sq || p.img}')"></i><b>${p.title}</b></a>`).join("")}</div>`
+               <i style="background-image:url('${p.img}')"></i><b>${p.title}</b></a>`).join("")}</div>`
         : m.people
           ? `<div class="people">${introTile(m)}${m.people.map(p => `<a href="${link("who/" + p.id)}" data-id="${p.id}">
                <i style="background-image:url('${p.img}');background-position:${p.pos || "center"}"></i>

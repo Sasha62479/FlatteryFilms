@@ -378,3 +378,5 @@ a.head{text-decoration:none}
 .phase-menu{grid-template-columns:repeat(2,1fr)}
 .phase-menu i{aspect-ratio:4/3}
 .people a.intro-tile b{color:var(--ink)}
+/* one service per line on the WHAT WE DO phase screens */
+.chap:not(.intro) .svc{columns:1;font-size:12px}
