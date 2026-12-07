@@ -413,7 +413,7 @@ a.head{text-decoration:none}
 .mb-title{font-weight:600;font-size:clamp(48px,9.6vw,170px);line-height:.95;letter-spacing:.02em;z-index:3;pointer-events:none;white-space:nowrap}
 .mb-title span{display:block}
 .mb-title .out{color:transparent;-webkit-text-stroke:2px var(--red)}
-.mb-title .fill{color:#0a0a0a}
+.mb-title .fill{color:#e6e3dc;mix-blend-mode:difference}   /* dark on the paper, light on the photos */
 .mb-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:10px;letter-spacing:.22em;line-height:1.6;z-index:3}
 .mb-meta dt{color:rgba(10,10,10,.5)}
 .mb-meta dd{font-weight:400}
@@ -445,7 +445,6 @@ a.head{text-decoration:none}
 .mb.c .mb-badge {left:82%;top:5%; width:11%}
 .mb.c .mb-badge text{fill:#e6e3dc}
 .mb.c .mb-title {left:4%; top:26%}
-.mb.c .mb-title .fill{color:#e6e3dc;text-shadow:0 0 50px rgba(0,0,0,.25)}
 .mb.c .mb-meta  {left:4%; top:74%}
 .mb.c .mb-strip {left:40%;top:72%;width:28%;height:24%}
 
