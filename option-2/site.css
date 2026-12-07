@@ -560,23 +560,3 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 .nav .plain a{color:#0a0a0a}
 .nav .plain a:hover{opacity:1;color:var(--red)}
 
-/* =====================================================================
-   TRIAL · WORDS ON WHITE TILES (We Go Everywhere + Dream Team) — the photos run at full brightness,
-   the words sit on a white card with a red block peeking out behind it, like the mood boards
-   ===================================================================== */
-.tiled .shade,.tiled.iris .shade{background:linear-gradient(180deg,rgba(6,6,7,.45) 0%,rgba(6,6,7,0) 20%),
-  linear-gradient(0deg,rgba(6,6,7,.35) 0%,rgba(6,6,7,0) 16%)}           /* just enough for the header and the corner links */
-.tiled .bg,.tiled.iris .bg{filter:saturate(1.08) contrast(1.04) brightness(1)}
-.tiled .chap{background:#fff;color:#0a0a0a;padding:30px 36px 32px;box-shadow:14px -14px 0 var(--red)}
-.tiled .chap,.tiled .chap *{text-shadow:none}
-.tiled .chap .kicker{color:rgba(10,10,10,.55)}
-.tiled .chap h2,.tiled .chap .lede,.tiled .chap.intro i{color:#0a0a0a}
-.tiled .chap p{color:rgba(10,10,10,.75)}
-.tiled .chap .svc{color:rgba(10,10,10,.65)}
-.tiled .chap .end-links a,.tiled .chap .end-links button,.tiled .chap p a{color:#0a0a0a}
-.tiled .chap.more{-webkit-mask-image:none;mask-image:none}
-.tiled .chap.intro{max-height:calc(100vh - 19vh - 120px)}
-.tiled .copy{bottom:14vh}
-.tiled .chap .credits{color:rgba(10,10,10,.45)}
-.tiled .chap .credits b,.tiled .chap .listen{color:#0a0a0a}
-.tiled .chap .listen.soon{color:rgba(10,10,10,.4)}

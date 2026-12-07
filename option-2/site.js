@@ -754,7 +754,7 @@ function mountWho(app, personId) {
   return mountStory(app, {
     list: [WHO_INTRO, ...TEAM.map((t, i) => ({ ...t, kicker: t.role, title: t.name, text: t.bio,
              pinLabel: t.name.split(" ")[0], pinNote: String(i + 1).padStart(2, "0") })), END],
-    iris: true, tiled: true,
+    iris: true,
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
     endLinks: "",
@@ -815,7 +815,7 @@ function mountWhereStory(app, chapterId) {
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
     const list = [WHERE_INTRO, ...worlds];
   return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND`,
-    onShow: c => markHere("where", c.id), tiled: true }, chapterId);
+    onShow: c => markHere("where", c.id) }, chapterId);
 }
 
 // =====================================================================
