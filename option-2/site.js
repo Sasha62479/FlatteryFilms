@@ -602,7 +602,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
     <button class="burger" id="openBtn" aria-label="Open menu">MENU <i></i></button>
     <div class="scrim" id="scrim"></div>
     <nav class="nav" aria-label="Main">
-      <a class="nav-home" href="${link("")}">HOME</a>
+      <a class="nav-home" href="${link("")}"><img class="nav-mark" src="../assets/img/brand/ff-mark-pressed.svg" alt="">HOME</a>
       <button class="close" id="closeBtn" aria-label="Close menu"></button>
       <div class="list">${MENU.map(item).join("")}</div>
       <ul class="plain">${LINKS.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul>
@@ -887,7 +887,7 @@ function mountMood(app) {
         <figure class="mb-hero" data-speed=".04"><img src="${b.hero}" alt="" loading="lazy" style="object-position:${b.heroPos || "center"}"></figure>
         <figure class="mb-side" data-speed="-.08"><img src="${b.side}" alt="" loading="lazy" style="object-position:${b.sidePos || "center"}"></figure>
         <div class="mb-badge" data-speed=".1"><svg viewBox="0 0 200 200"><defs><path id="mbc${k}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <circle cx="100" cy="100" r="99" /><text><textPath href="#mbc${k}">${BADGE + BADGE}</textPath></text></svg><b>${b.n}</b></div>
+          <circle cx="100" cy="100" r="99" /><text><textPath href="#mbc${k}">${BADGE + BADGE}</textPath></text></svg><b><i class="mark-outline"></i></b></div>
         <h3 class="mb-title"><span class="out">${b.out}</span><span class="fill">${b.fill}</span></h3>
         <dl class="mb-meta"><dt>MOOD BOARD</dt><dd>→ ${b.n}</dd>${b.meta.map(([t, d]) => `<dt>${t}</dt><dd>→ ${d}</dd>`).join("")}</dl>
         <div class="mb-strip" data-speed="-.03" style="--n:${b.strip.length}">${b.strip.map((src, i) => `<figure><img src="${src}" alt="" loading="lazy"><figcaption>0${i + 1}</figcaption></figure>`).join("")}</div>
@@ -1009,7 +1009,7 @@ function mountContact(app) {
         <div class="mb-red"></div>
         <figure><img src="${PIC}" alt=""></figure>
         <div class="mb-badge"><svg viewBox="0 0 200 200"><defs><path id="ctc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <circle cx="100" cy="100" r="99" /><text><textPath href="#ctc">${BADGE + BADGE}</textPath></text></svg><b>FF</b></div>
+          <circle cx="100" cy="100" r="99" /><text><textPath href="#ctc">${BADGE + BADGE}</textPath></text></svg><b><i class="mark-outline"></i></b></div>
       </div>
     </div>
   </main>`;
