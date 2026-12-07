@@ -177,7 +177,7 @@ TEAM.forEach(t => { if (BIOS[t.id]) { t.role = BIOS[t.id].role; t.paras = BIOS[t
 // MENU LABELS — change any wording here and it updates everywhere
 // (menu, the small location labels at the top of pages, and the "next" links).
 const LABELS = {
-  about: "ABOUT US", what: "WHAT WE DO", go: "WE GO EVERYWHERE", team: "DREAM TEAM", projects: "SEE WHAT WE DO",
+  about: "ABOUT US", what: "WHAT WE DO", go: "WE GO EVERYWHERE", team: "BEHIND THE LENS", projects: "IN THE CAN",
   stories: "OUR STORIES", mood: "WE ARE SUCH A MOOD", contact: "CONTACT",
   connect: "HOW WE CONNECT",   // not in the menu: the page between the last project and About Us
 };
