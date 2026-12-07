@@ -46,23 +46,17 @@ a{color:inherit}
 .item.is-open .body{grid-template-rows:1fr}
 .body>div{overflow:hidden}
 .inner{padding:0 44px 34px;color:var(--dim);font-size:14px;line-height:1.7;letter-spacing:.03em}
-.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;padding-bottom:20px}
-.stills a,.stills span{display:block;aspect-ratio:3/4;position:relative;text-decoration:none;
-  background:linear-gradient(160deg,#25272a,#121314) center/cover}
-.stills a{filter:grayscale(1) brightness(1.15);transition:filter .5s}
-.stills a:hover{filter:none}
-.stills b{position:absolute;left:0;bottom:-20px;font-weight:300;font-size:10px;letter-spacing:.25em;color:var(--dim);white-space:nowrap}
-.stills span{opacity:.45}
-
-/* WHO in the menu: portrait thumbnails, name underneath (DARK-style) */
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px;margin-top:4px;padding-bottom:6px}
-.people a{display:block;text-decoration:none}
-.people i{display:block;aspect-ratio:3/4;background:#121314 center/cover;filter:grayscale(1) brightness(1.15);transition:filter .5s}
-.people a:hover i,.people a:focus-visible i{filter:none}
-.people b{display:block;margin-top:10px;font-weight:300;font-size:10px;line-height:1.7;letter-spacing:.25em;color:var(--dim);transition:color .3s}
-.people a:hover b{color:#fff}
-.people a.here b{color:var(--ink)}
-.people a.here b::before{content:"";display:inline-block;width:12px;height:1px;background:var(--red);vertical-align:middle;margin-right:8px}
+/* pictures in the menu — every section the same: dimmed black-and-white, full colour on hover, label underneath */
+.tiles{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:22px 12px;margin-top:4px;padding-bottom:6px}
+.tiles a,.tiles span{display:block;text-decoration:none}
+.tiles i{display:block;aspect-ratio:3/4;background:#121314 center/cover;filter:grayscale(1);opacity:.7;transition:filter .5s,opacity .5s}
+.tiles.wide i{aspect-ratio:4/3}
+.tiles a:hover i,.tiles a:focus-visible i{filter:none;opacity:1}
+.tiles b{display:block;margin-top:10px;font-weight:300;font-size:10px;line-height:1.7;letter-spacing:.25em;color:var(--dim);transition:color .3s}
+.tiles a:hover b{color:#fff}
+.tiles a.here b{color:var(--ink)}
+.tiles a.here b::before{content:"";display:inline-block;width:12px;height:1px;background:var(--red);vertical-align:middle;margin-right:8px}
+.tiles .soon{opacity:.45;cursor:default}
 .inner .more{display:inline-block;margin-top:14px;color:var(--ink);text-decoration:none;font-size:10px;letter-spacing:.35em;border-bottom:1px solid var(--red);padding-bottom:5px}
 
 .plain{list-style:none;padding:36px 44px}
@@ -374,9 +368,5 @@ a.head{text-decoration:none}
 .open .corner{opacity:0;pointer-events:none}
 @media (max-width:700px){ .corner{right:18px;bottom:16px;gap:16px} .corner a{font-size:9px;letter-spacing:.25em} }
 .corner[hidden],.corner [hidden]{display:none}
-/* WHAT WE DO in the menu: the intro + three phases, two by two */
-.phase-menu{grid-template-columns:repeat(2,1fr)}
-.phase-menu i{aspect-ratio:4/3}
-.people a.intro-tile b{color:var(--ink)}
 /* one service per line on the WHAT WE DO phase screens */
 .chap:not(.intro) .svc{columns:1;font-size:12px}

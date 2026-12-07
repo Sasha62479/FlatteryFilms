@@ -216,7 +216,7 @@ const PHASES = [
   { id: "pre-production", title: "PRE-PRODUCTION", img: IMG + "pre-production-bote-collage-wide.jpg", sq: IMG + "pre-production-bote-collage.jpg",
     list: ["Permitting", "Show Development", "Original Scripting", "Script Rewrites", "Talent Acquisition",
            "Location Scouting &amp; Procurement", "Local Hires"] },
-  { id: "production", title: "PRODUCTION", img: IMG + "thin-space-scotland-dinner-shoot.jpg", sq: IMG + "sean-murphy-water-softbox.jpg",
+  { id: "production", title: "PRODUCTION", img: IMG + "thin-space-scotland-dinner-crew.jpg", sq: IMG + "sean-murphy-water-softbox.jpg",
     list: ["Studio &amp; On-Location Production", "Cinematic Drone Cinematography", "Deep-Sea Filming",
            "Behind-the-Scenes (BTS)", "World-Class Still Photography"] },
   { id: "post-production", title: "POST-PRODUCTION", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4",
@@ -547,6 +547,8 @@ function mountHome(app) {
 // =====================================================================
 // In this pen every page is "#/path". On the real site it's a folder: "/path/".
 const link = path => "#/" + path;
+// in the menu, a small red dash marks the picture for the screen you're on
+const markHere = (menu, id) => document.querySelectorAll(`[data-menu="${menu}"] a`).forEach(a => a.classList.toggle("here", a.dataset.id === id));
 const $ = (sel, root = document) => root.querySelector(sel);
 
 // ---- FOOTER — small social icons, bottom left on every page ----
@@ -562,13 +564,21 @@ const $ = (sel, root = document) => root.querySelector(sel);
 
 // ---- MENU (assets/site.js on the real site) ----
 (() => {
-  // href = goes straight to its page · services / people / projects = opens like an accordion
+  // href = goes straight to its page · tiles = opens like an accordion of pictures (first one = the section's intro)
+  //   cols = pictures per row · wide = landscape pictures instead of portraits
   const MENU = [
-    { label: LABELS.about,    href: link("about") },                    // About us
-    { label: LABELS.what,     phases: PHASES, intro: ["what/what-we-do", LABELS.what, WHAT_STORY[0].img] },
-    { label: LABELS.go,       href: link("where") },                    // Air · Sea · Studio · Land
-    { label: LABELS.team,     people: TEAM, intro: ["who/who-we-are", "WHO WE ARE", WHO_INTRO.img, WHO_INTRO.pos] },
-    { label: LABELS.projects, projects: PROJECTS },                     // Projects
+    { label: LABELS.about,    href: link("about") },
+    { label: LABELS.what,     key: "what", cols: 2, wide: true, tiles: [
+        { id: "what-we-do", href: link("what/what-we-do"), img: WHAT_STORY[0].img, label: LABELS.what },
+        ...PHASES.map(p => ({ id: p.id, href: link("what/" + p.id), img: p.img, label: p.title }))] },
+    { label: LABELS.go,       key: "where", cols: 3, wide: true, tiles: [
+        { id: "everywhere", href: link("where/everywhere"), img: WHERE_INTRO.img, label: "EVERYWHERE" },
+        ...WHERE.map(w => ({ id: w.word.toLowerCase(), href: link("where/" + w.word.toLowerCase()), img: WHERE_STILLS[w.word], label: w.word }))] },
+    { label: LABELS.team,     key: "who", cols: 3, tiles: [
+        { id: "who-we-are", href: link("who/who-we-are"), img: WHO_INTRO.img, pos: WHO_INTRO.pos, label: "WHO WE ARE" },
+        ...TEAM.map(p => ({ id: p.id, href: link("who/" + p.id), img: p.img, pos: p.pos, label: p.name.replace(" ", "<br>") }))] },
+    { label: LABELS.projects, key: "projects", cols: 3, tiles:
+        PROJECTS.map(p => ({ id: p.id, href: p.chapters ? link("what/" + p.id) : "", img: p.cover, label: `${p.num} · ${p.title}` })) },  // no page yet = greyed out
   ];
   const LINKS = [
     { label: LABELS.stories, href: link("stories") },
@@ -576,29 +586,15 @@ const $ = (sel, root = document) => root.querySelector(sel);
     { label: LABELS.contact, href: link("contact") },
   ];
 
-  // the first picture in DREAM TEAM and WHAT WE DO opens that section's intro page
-  const introTile = m => m.intro ? `<a href="${link(m.intro[0])}" data-id="${m.intro[0].split("/")[1]}" class="intro-tile">
-      <i style="background-image:url('${m.intro[2]}');background-position:${m.intro[3] || "center"}"></i><b>${m.intro[1]}</b></a>` : "";
+  const tile = t => `<${t.href ? `a href="${t.href}"` : `span class="soon"`} data-id="${t.id}">
+      <i style="${t.img ? `background-image:url('${t.img}');` : ""}background-position:${t.pos || "center"}"></i><b>${t.label}</b></${t.href ? "a" : "span"}>`;
   const item = m => m.href ? `
     <div class="item" data-label="${m.label}"><a class="head" href="${m.href}">${m.label}</a></div>` : `
     <div class="item" data-label="${m.label}">
       <button class="head" aria-expanded="false">${m.label} <span class="chev"></span></button>
-      <div class="body"><div><div class="inner">${
-        m.phases
-          ? `<div class="people phase-menu">${introTile(m)}${m.phases.map(p => `<a href="${link("what/" + p.id)}" data-id="${p.id}">
-               <i style="background-image:url('${p.img}')"></i><b>${p.title}</b></a>`).join("")}</div>`
-        : m.people
-          ? `<div class="people">${introTile(m)}${m.people.map(p => `<a href="${link("who/" + p.id)}" data-id="${p.id}">
-               <i style="background-image:url('${p.img}');background-position:${p.pos || "center"}"></i>
-               <b>${p.name.replace(" ", "<br>")}</b></a>`).join("")}</div>`
-        : m.projects
-          ? `<div class="stills">${m.projects.map(p => p.chapters
-              ? `<a href="${link("what/" + p.id)}" style="background-image:url('${p.cover}')"><b>${p.num} · ${p.title}</b></a>`
-              : `<span><b>${p.num} · ${p.title}</b></span>`).join("")}</div>`
-          : m.services
-            ? `<ul class="svc-menu">${m.services.map(s => `<li>${s}</li>`).join("")}</ul>`
-            : m.text
-      }${m.more ? `<a class="more" href="${link(m.more[1])}">${m.more[0]}</a>` : ""}</div></div></div>
+      <div class="body"><div><div class="inner">
+        <div class="tiles${m.wide ? " wide" : ""}" data-menu="${m.key}" style="--cols:${m.cols}">${m.tiles.map(tile).join("")}</div>
+      </div></div></div>
     </div>`;
 
   document.body.insertAdjacentHTML("afterbegin", `
@@ -761,7 +757,7 @@ function mountWho(app, personId) {
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
     endLinks: "",
-    onShow: c => document.querySelectorAll(".people:not(.phase-menu) a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
+    onShow: c => markHere("who", c.id),
   }, personId);
 }
 
@@ -770,7 +766,7 @@ function mountWhat(app, phaseId) {
   return mountStory(app, {
     list: WHAT_STORY, total: WHAT_STORY.length, base: "what",
     crumb: `<a href="${link("what/what-we-do")}">${LABELS.what}</a> &nbsp;/&nbsp; PRE · PRODUCTION · POST`,
-    onShow: c => document.querySelectorAll(".phase-menu a").forEach(a => a.classList.toggle("here", a.dataset.id === c.id)),
+    onShow: c => markHere("what", c.id),
   }, phaseId);
 }
 
@@ -817,7 +813,8 @@ function mountWhereStory(app, chapterId) {
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
     const list = [WHERE_INTRO, ...worlds];
-  return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND` }, chapterId);
+  return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND`,
+    onShow: c => markHere("where", c.id) }, chapterId);
 }
 
 // =====================================================================
