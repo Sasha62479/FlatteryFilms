@@ -562,6 +562,47 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 
 
 /* SHADING, take 3 (7 Dec 2026) — dark only on the left behind the words (and a whisper at the top for the
+   menu); the rest of every photo stays clean and vibrant. The dark is measured from the text column
+   (it starts 7vw in and is up to ~660px wide), so it always covers the words, on wide and narrow screens.
+   ?shade=old still shows the original. */
+.shade{background:linear-gradient(90deg,rgba(6,6,7,.8) 0,rgba(6,6,7,.5) calc(7vw + 360px),rgba(6,6,7,.14) calc(7vw + 620px),rgba(6,6,7,0) calc(7vw + 780px)),
+  linear-gradient(180deg,rgba(6,6,7,.32) 0%,rgba(6,6,7,0) 14%)}
+.iris .shade{background:linear-gradient(90deg,rgba(6,6,7,.88) 0,rgba(6,6,7,.64) calc(7vw + 420px),rgba(6,6,7,.18) calc(7vw + 650px),rgba(6,6,7,0) calc(7vw + 800px)),
+  linear-gradient(180deg,rgba(6,6,7,.32) 0%,rgba(6,6,7,0) 14%)}
+@media (max-width:700px){
+  .shade,.iris .shade{background:linear-gradient(0deg,rgba(6,6,7,.82) 0%,rgba(6,6,7,.4) 42%,rgba(6,6,7,.04) 72%),
+    linear-gradient(180deg,rgba(6,6,7,.45) 0%,rgba(6,6,7,0) 16%)}
+}
+/* ?shade=old — the previous, darker version, for comparing */
+.shade-old .bg{filter:saturate(1.05) contrast(1.06) brightness(.9)}
+.shade-old .iris .bg{filter:saturate(1) contrast(1.05) brightness(.8)}
+.shade-old .shade{background:linear-gradient(90deg,rgba(6,6,7,.85) 0%,rgba(6,6,7,.45) 42%,rgba(6,6,7,0) 70%),
+  linear-gradient(270deg,rgba(6,6,7,.55) 0%,rgba(6,6,7,.22) 16%,rgba(6,6,7,0) 32%),
+  radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.shade-old .iris .shade{background:linear-gradient(90deg,rgba(6,6,7,.92) 0%,rgba(6,6,7,.66) 38%,rgba(6,6,7,.12) 72%),
+  linear-gradient(270deg,rgba(6,6,7,.55) 0%,rgba(6,6,7,.22) 16%,rgba(6,6,7,0) 32%),
+  linear-gradient(0deg,rgba(6,6,7,.65) 0%,rgba(6,6,7,0) 42%),radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%)}
+
+/* =====================================================================
+   THE MENU ON WHITE PAPER (7 Dec 2026) — a moment of light every time it opens
+   ===================================================================== */
+.nav{background:#fff;color:#0a0a0a}
+.open .nav{box-shadow:0 0 70px rgba(0,0,0,.35)}
+.nav .close::before,.nav .close::after{background:#0a0a0a}
+.nav .list{border-top-color:rgba(10,10,10,.1)}
+.nav .item{border-bottom-color:rgba(10,10,10,.1)}
+.nav .head{color:#0a0a0a}
+.nav .head:hover{color:var(--red)}
+.nav .chev{border-color:rgba(10,10,10,.45)}
+.nav .inner{color:rgba(10,10,10,.6)}
+.nav .tiles i{background-color:#eee;opacity:.9}
+.nav .tiles b{color:rgba(10,10,10,.55)}
+.nav .tiles a:hover b,.nav .tiles a.here b{color:#0a0a0a}
+.nav .plain a{color:#0a0a0a}
+.nav .plain a:hover{opacity:1;color:var(--red)}
+
+
+/* SHADING, take 3 (7 Dec 2026) — dark only on the left behind the words (and a whisper at the top for the
    menu); the rest of every photo stays clean and vibrant. ?shade=old still shows the original. */
 .shade{background:linear-gradient(90deg,rgba(6,6,7,.78) 0%,rgba(6,6,7,.42) 28%,rgba(6,6,7,.08) 48%,rgba(6,6,7,0) 58%),
   linear-gradient(180deg,rgba(6,6,7,.32) 0%,rgba(6,6,7,0) 14%)}
