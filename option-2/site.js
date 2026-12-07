@@ -1077,6 +1077,9 @@ function route(first) {
   updateCorner();
 }
 
+// add ?shade=old to the address to see the photos with the previous, darker shading
+if (/[?&]shade=old\b/.test(location.search)) document.body.classList.add("shade-old");
+
 // ---- CORNER — a little back arrow and NEXT · TITLE, bottom right, on every page ----
 document.body.insertAdjacentHTML("beforeend", `<nav class="corner" aria-label="Previous and next page">
   <a class="back"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 6H2M7 1 2 6l5 5"/></svg></a>
