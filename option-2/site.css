@@ -577,3 +577,6 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 .tiled .chap.more{-webkit-mask-image:none;mask-image:none}
 .tiled .chap.intro{max-height:calc(100vh - 19vh - 120px)}
 .tiled .copy{bottom:14vh}
+.tiled .chap .credits{color:rgba(10,10,10,.45)}
+.tiled .chap .credits b,.tiled .chap .listen{color:#0a0a0a}
+.tiled .chap .listen.soon{color:rgba(10,10,10,.4)}
