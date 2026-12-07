@@ -903,7 +903,7 @@ function mountMood(app) {
         <div class="eye-red"></div>
         <div class="mp-hero-copy">
           <div class="kicker">${LABELS.mood}</div>
-          <h1 class="mp-word" aria-label="MOOD"><span>M</span><span class="o o1"></span><span class="o o2"></span><span>D</span></h1>
+          <h1 class="mp-word" aria-label="MOOD"><span>M</span><span class="o o1"></span><span class="o o2"><i class="ball"></i><svg class="lash" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 60 Q50 24 90 60"/></svg></span><span>D</span></h1>
           <p class="mp-sub">THE PLACES, THE LIGHT, AND THE FEELING IN BETWEEN.</p>
         </div>
         <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
@@ -938,15 +938,26 @@ function mountMood(app) {
     stage.style.setProperty("--copy", clamp(1 - p / .22).toFixed(3));
     stage.style.setProperty("--cap", clamp((p - .78) / .15).toFixed(3));
   };
-  // blinking: every few seconds the lid drops to a line and opens again (only while the eye is still closed)
-  let next = performance.now() + 1400, t0 = 0;
+  // the eyes: now and then both blink together; and now and then the second one winks —
+  // it closes on its own into a little smiling curve and holds it for a beat (only while the eye is still closed)
+  const ball = $(".o2 .ball", app), lash = $(".o2 .lash", app);
+  let next = performance.now() + 1800, t0 = 0, kind = "wink", lid2 = 1;
   const blink = now => {
     if (!alive) return;
+    lid = 1; lid2 = 1; let smile = 0;
     if (p < .02 && !still) {
       if (!t0 && now > next) t0 = now;
-      if (t0) { const t = (now - t0) / 260; lid = t >= 1 ? 1 : 1 - .94 * Math.sin(Math.PI * t);
-        if (t >= 1) { t0 = 0; next = now + (Math.random() < .25 ? 220 : 2600 + Math.random() * 2200); } }   // sometimes a double blink
-    } else lid = 1;
+      if (t0) {
+        if (kind === "blink") { const t = (now - t0) / 260; lid = lid2 = t >= 1 ? 1 : 1 - .94 * Math.sin(Math.PI * t);
+          if (t >= 1) { t0 = 0; kind = Math.random() < .4 ? "wink" : "blink"; next = now + (Math.random() < .25 ? 220 : 2400 + Math.random() * 2000); } }
+        else { const t = (now - t0) / 900;                          // close fast, hold, open
+          const shut = t < .15 ? t / .15 : t < .7 ? 1 : t < 1 ? 1 - (t - .7) / .3 : 0;
+          lid2 = 1 - .97 * ease(shut); smile = ease(clamp((shut - .5) * 2));
+          if (t >= 1) { t0 = 0; kind = "blink"; next = now + 2600 + Math.random() * 2400; } }
+      }
+    }
+    ball.style.transform = `scaleY(${lid2.toFixed(3)})`;
+    lash.style.opacity = smile.toFixed(3);
     paint(); requestAnimationFrame(blink);
   };
 
