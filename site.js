@@ -894,32 +894,6 @@ function screen(app, cls, inner, bg = "") {
 }
 const stopVideo = v => () => { v.pause(); v.removeAttribute("src"); v.load(); };
 
-// ---- PAGE · WHERE (where/) — a clip behind each word ----
-function mountWhere(app) {
-  const s = screen(app, "where", `
-    <div class="kicker">WHERE</div><h2>EVERYWHERE!</h2>
-    <ul class="words">${WHERE.map((w, i) => `<li><button data-i="${i}">${w.word}</button></li>`).join("")}</ul>
-    <p class="line"></p>`,
-    `<video class="film" muted loop playsinline autoplay></video>`);
-  const v = $("video", s), btns = [...s.querySelectorAll(".words button")];
-  let cur = -1, touched = false;
-  const pick = i => {
-    if (i === cur) return; cur = i;
-    btns.forEach((b, j) => b.classList.toggle("on", j === i));
-    $(".line", s).textContent = WHERE[i].line;
-    v.classList.add("dip");
-    setTimeout(() => { v.src = WHERE[i].clip; v.play().catch(() => {}); v.classList.remove("dip"); }, 350);
-  };
-  btns.forEach((b, i) => {
-    const go = () => { touched = true; pick(i); };
-    b.addEventListener("pointerenter", go); b.addEventListener("focus", go); b.addEventListener("click", go);
-  });
-  pick(0);
-  const timer = setInterval(() => !touched && pick((cur + 1) % WHERE.length), 9000);   // drifts through all four until someone hovers
-  const stop = stopVideo(v);
-  return { cleanup() { clearInterval(timer); stop(); } };
-}
-
 // ---- PAGE · MOOD (mood/) — the reel ----
 function mountMood(app) {
   // ---- what the page is made of — swap pictures and words here ----
