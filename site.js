@@ -562,7 +562,7 @@ function mountHome(app) {
     addEventListener("keydown", e => e.key === "Escape" && closeFilm());
     addEventListener("resize", placePeep);
     vid.muted = true;                                 // muted so browsers let it start on its own
-    const go = () => vid.paused && !peep.classList.contains("open") && vid.play().catch(() => {});
+    const go = () => alive && vid.paused && !peep.classList.contains("open") && vid.play().catch(() => {});
     go(); vid.addEventListener("canplay", go, { once: true });
     document.addEventListener("visibilitychange", go); addEventListener("pointerdown", go, { once: true });
   }
