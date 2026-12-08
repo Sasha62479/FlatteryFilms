@@ -48,23 +48,23 @@ const PROJECTS = [
   { id: "shelter",        num: "II",  title: "SHELTER" },          // add cover + chapters when ready
   // III · SHORT FILMS — Wil's independent films, most with Sean Murphy. Placeholder clips for now:
   //   clip = a silent looping video behind the panel (assets/video), img = its still (assets/img/posters)
-  { id: "short-films", num: "III", title: "SHORT FILMS", year: "WIL BEAUCHER", cover: "../assets/img/posters/short-films-intro.jpg",
+  { id: "short-films", num: "III", title: "SHORT FILMS", year: "WIL BEAUCHER", cover: "assets/img/posters/short-films-intro.jpg",
     chapters: [
-      { id: "intro", img: "../assets/img/posters/short-films-intro.jpg",
+      { id: "intro", img: "assets/img/posters/short-films-intro.jpg",
         kicker: "PROJECT III", title: "SHORT FILMS",
         text: "Wil wrote, directed and produced short films for BOTE, all of them with photographer <mark>Sean Murphy</mark>, from Alaska to Belize, Costa Rica and Mexico, alongside the brand’s spokespeople." },
-      { id: "devils-of-the-deep", clip: "../assets/video/short-devils-of-the-deep.mp4", img: "../assets/img/posters/short-devils-of-the-deep.jpg",
+      { id: "devils-of-the-deep", clip: "assets/video/short-devils-of-the-deep.mp4", img: "assets/img/posters/short-devils-of-the-deep.jpg",
         kicker: "SHORT FILM · BOTE", title: "DEVILS OF THE DEEP",
         text: "A parody of <i>River Monsters</i> with Jeremy Wade, written, produced and directed by Wil. One of the funniest things he’s made." },
-      { id: "beneath-the-surface", clip: "../assets/video/short-beneath-the-surface.mp4", img: "../assets/img/posters/short-beneath-the-surface.jpg",
+      { id: "beneath-the-surface", clip: "assets/video/short-beneath-the-surface.mp4", img: "assets/img/posters/short-beneath-the-surface.jpg",
         kicker: "SHORT FILM · BOTE", title: "BENEATH THE SURFACE",
         text: "A montage film. A few lines about it go here." },
-      { id: "simmer-down", clip: "../assets/video/short-simmer-down.mp4", img: "../assets/img/posters/short-simmer-down.jpg",
+      { id: "simmer-down", clip: "assets/video/short-simmer-down.mp4", img: "assets/img/posters/short-simmer-down.jpg",
         kicker: "SHORT FILM", title: "SIMMER DOWN",
         text: "A short film with photographer Sean Murphy. A few lines about this film go here." },
-      { id: "pura-vida", clip: "../assets/video/short-pura-vida.mp4", img: "../assets/img/posters/short-pura-vida.jpg",
+      { id: "pura-vida", clip: "assets/video/short-pura-vida.mp4", img: "assets/img/posters/short-pura-vida.jpg",
         kicker: "SHORT FILM", title: "PURA VIDA", text: "A few lines about this film go here." },
-      { id: "no-quarter", clip: "../assets/video/short-no-quarter.mp4", img: "../assets/img/posters/short-no-quarter.jpg",
+      { id: "no-quarter", clip: "assets/video/short-no-quarter.mp4", img: "assets/img/posters/short-no-quarter.jpg",
         kicker: "SHORT FILM", title: "NO QUARTER", text: "A few lines about this film go here." },
       { id: "end", kicker: "SHORT FILMS", title: "MORE FILMS COMING", end: true,
         text: "More of Wil’s films are on their way to this page." },
@@ -87,6 +87,7 @@ const TEAM = [
     bio: "Bio coming soon.", credits: "THIN SPACE — STILLS" },
   { id: "josh", name: "JOSH MEDAK", role: "DIRECTOR OF PHOTOGRAPHY", img: WP + "2024/02/josh-medak-400x300-1.jpg", pos: "55% 50%", bio: "Bio coming soon." },
   { id: "shane", name: "SHANE REYNOLDS", role: "DIRECTOR OF PHOTOGRAPHY", img: WP + "2024/02/shane-reynolds-400x300-1.jpg", pos: "45% 30%", bio: "Bio coming soon." },
+  { id: "paris", name: "PARIS", role: "SOCIAL MEDIA SPECIALIST", bio: "Bio coming soon." },
 ];
 
 // ---------------------------------------------------------------------
@@ -131,19 +132,20 @@ const REEL = WP + "2024/03/Flattery-Films-on-the-Ground-FINALRECUT.mp4";   // st
 //   paras: paragraphs · lede: the big opening line · list: a list in columns
 //   links: buttons at the bottom of that screen · clip: a video behind it
 // ---------------------------------------------------------------------
-const IMG = "../assets/img/stills/";
+const IMG = "assets/img/stills/";
 // Bigger team photos kept in the repo (assets/img/team/<id>.jpg).
 //   pos: which part of the photo stays in frame · pin: where the name tag sits on screen [left %, top %]
 const TEAM_PHOTOS = {
-  wil:     { img: "../assets/img/team/wil.jpg?v=colour",     pos: "50% 40%", pin: [62, 40] },
-  dani:    { img: "../assets/img/team/dani.jpg",    pos: "50% 25%", pin: [57, 24] },
-  steven:  { img: "../assets/img/team/steven.jpg",  pos: "58% 30%", pin: [68, 24],
-             reels: [["WATCH THE MULTI-CAMERA REEL", "../assets/video/steven-multi-camera-reel.mp4"],
-                     ["TWO AND A HALF MEN · DANCE SCENE", "../assets/video/steven-two-and-a-half-men-dance.mp4"]] },
-  suzanne: { img: "../assets/img/team/suzanne.jpg", pos: "35% 35%", pin: [48, 20] },
-  sean:    { img: "../assets/img/team/sean.jpg",    pos: "55% 40%", pin: [66, 22] },
-  josh:    { img: "../assets/img/team/josh.jpg",    pos: "62% 40%", pin: [74, 38] },
-  shane:   { img: "../assets/img/team/shane.jpg",   pos: "50% 30%", pin: [52, 30] },
+  wil:     { img: "assets/img/team/wil.jpg?v=colour",     pos: "50% 40%", pin: [62, 40] },
+  dani:    { img: "assets/img/team/dani.jpg",    pos: "50% 25%", pin: [57, 24] },
+  steven:  { img: "assets/img/team/steven.jpg",  pos: "58% 30%", pin: [68, 24],
+             reels: [["WATCH THE MULTI-CAMERA REEL", "assets/video/steven-multi-camera-reel.mp4"],
+                     ["TWO AND A HALF MEN · DANCE SCENE", "assets/video/steven-two-and-a-half-men-dance.mp4"]] },
+  suzanne: { img: "assets/img/team/suzanne.jpg", pos: "35% 35%", pin: [48, 20] },
+  sean:    { img: "assets/img/team/sean.jpg",    pos: "55% 40%", pin: [66, 22] },
+  josh:    { img: "assets/img/team/josh.jpg",    pos: "62% 40%", pin: [74, 38] },
+  shane:   { img: "assets/img/team/shane.jpg",   pos: "50% 30%", pin: [52, 30] },
+  paris:   { img: "assets/img/team/paris.jpg?v=2", pos: "50% 30%", pin: [60, 26] },
 };
 TEAM.forEach(t => Object.assign(t, TEAM_PHOTOS[t.id] || {}));
 // Full bios (as supplied 24 Nov 2026). Each person's screen scrolls inside if the bio is long.
@@ -151,13 +153,10 @@ const BIOS = {
   wil: { role: "FOUNDING PARTNER · WRITER / DIRECTOR", paras: [
     "Wil Beaucher is a passionate writer/director who has shaped narratives for over two decades. With a rich tapestry of experience, Wil is a seasoned architect of both rewriting existing projects and creating original film and television scripts. His storytelling prowess goes beyond fiction, extending into the dynamic realm of docu-style advertising where he crafts and directs compelling ad campaigns through personal connection.",
     "Wil’s ability to weave captivating stories, whether on the big screen or in the succinct moments of a commercial, reflects his deep understanding of the human experience and a commitment to storytelling that resonates to a myriad of target audiences. In the hands of this seasoned creator, narratives come alive, leaving an enduring impact on audiences, and establishing Wil Beaucher as a luminary in the art of visual storytelling." ] },
-  dani: { role: "FOUNDING PARTNER · EXECUTIVE PRODUCER", paras: [
-    "Dani Behr, a seasoned entertainment veteran, boasts an illustrious career spanning over 35 years.",
-    "Her journey began with acting with acclaimed theatre show producer Cameron Mackintosh, signing a record deal with WEA shortly after with her All-Girl Pop Group and then becoming a household name as a live TV Host. She achieved cult status in her native UK for her late-night show and was recognized with the prestigious ‘Best TV Presenter’ award. Dani continued to thrive across various media platforms, serving as a TV Host, Radio Host, Voice Over Artist, and TV Producer ever since. She has left her mark across all TV genres, collaborating with renowned networks such as ABC, NBCU, FOX, BBC, C4, and ITV.",
-    "Dubbed the ‘Voice Over Queen’, Dani has lent her voice to numerous brands including the BBC, Virgin Atlantic, and the iconic video game Lara Croft.",
-    "The Drive-time Radio Host on KISS FM, shared the stage and screen with acclaimed actors like Kate Winslet, Joseph Fiennes, Cate Blanchett, and Oprah Winfrey. Performed at legendary venues such as Wembley Stadium, The Old Vic, and Madison Square Gardens. <a href=\"https://www.danibehr.com\" target=\"_blank\" rel=\"noopener\">danibehr.com</a>",
-    "Currently, Dani serves as the Founder &amp; Executive Producer of DBI Entertainment, a dynamic TV &amp; Film Production company dedicated to creating scripted and non-scripted projects for the global marketplace. <a href=\"https://www.dbi-ent.com\" target=\"_blank\" rel=\"noopener\">dbi-ent.com</a>",
-    "Additionally, she has recently co-founded Flattery Films, a content creation production company specializing in storytelling through branded documentaries with her award-winning team." ] },
+  dani: { role: "FOUNDING PARTNER · EXECUTIVE PRODUCER", paras: [   // shortened 7 Dec 2026 — the full version is in the repo history
+    "Dani Behr is an entertainment veteran with a career spanning more than 35 years. She began in theatre with Cameron Mackintosh, signed with WEA in an all-girl pop group, and became a household name in the UK as a live TV host, winning ‘Best TV Presenter’ for her cult late-night show.",
+    "Since then she has worked as a TV host, drive-time radio host on KISS FM, producer and the ‘Voice Over Queen’ for the BBC, Virgin Atlantic and Lara Croft, with networks including ABC, NBCU, FOX, BBC, C4 and ITV.",
+    "Dani is Founder &amp; Executive Producer of <a href=\"https://www.dbi-ent.com\" target=\"_blank\" rel=\"noopener\">DBI Entertainment</a> and a co-founder of Flattery Films. <a href=\"https://www.danibehr.com\" target=\"_blank\" rel=\"noopener\">danibehr.com</a>" ] },
   steven: { role: "DIRECTOR OF PHOTOGRAPHY · CINEMATOGRAPHER", paras: [
     "Meet the visionary behind the lens, Steven V. Silver, a seasoned Director of Photography with an illustrious career adorned by 9 Emmy nominations and 3 Emmy wins. With an extraordinary eye for cinematography, Steven has left an indelible mark on the television landscape. His unparalleled talent has graced hit shows such as <i>2 1/2 Men</i>, <i>Big Bang Theory</i>, <i>Moms</i>, <i>Dharma and Greg</i>, and <i>Murphy Brown</i>.",
     "Steven’s commitment to capturing the essence of each moment has not only earned him critical acclaim but has also played an integral role in defining the visual identity of some of the most beloved sitcoms in television history. With a legacy of excellence, Steven V. Silver continues to illuminate screens and inspire audiences with his unique skill and creativity." ] },
@@ -179,7 +178,6 @@ TEAM.forEach(t => { if (BIOS[t.id]) { t.role = BIOS[t.id].role; t.paras = BIOS[t
 const LABELS = {
   about: "ABOUT US", what: "WHAT WE DO", go: "WE GO EVERYWHERE", team: "BEHIND THE LENS", projects: "IN THE CAN",
   stories: "OUR STORIES", mood: "WE ARE SUCH A MOOD", contact: "CONTACT",
-  connect: "HOW WE CONNECT",   // not in the menu: the page between the last project and About Us
 };
 const NEXT = (label, path) => ({ label: "NEXT &nbsp;·&nbsp; " + label, href: "#/" + path });   // same as link() below
 
@@ -211,7 +209,7 @@ const WHAT_INTRO = [
 ];
 // WHAT WE DO — three squares. Hover (or tap) one and its list rolls out over black.
 //   img = the square's picture · clip = optional silent video that plays in the square
-const V = "../assets/video/", POST = "../assets/img/posters/";
+const V = "assets/video/", POST = "assets/img/posters/";
 const PHASES = [
   { id: "pre-production", title: "PRE-PRODUCTION", img: IMG + "pre-production-bote-collage-wide.jpg", sq: IMG + "pre-production-bote-collage.jpg",
     list: ["Permitting", "Show Development", "Original Scripting", "Script Rewrites", "Talent Acquisition",
@@ -229,14 +227,6 @@ const WHAT_STORY = [
   ...PHASES.map((c, i) => ({ id: c.id, kicker: LABELS.what + " · " + String(i + 1).padStart(2, "0"), title: c.title,
     img: c.img, clip: c.clip, list: c.list })),
 ];
-const WHY_INTRO = [
-  { id: "how-we-connect", intro: true, img: IMG + "thin-space-scotland-dinner-shoot.jpg", kicker: "HOW WE CONNECT", title: "IT BEGINS<br>WITH CURIOSITY.",
-    paras: [
-      "FLATTERY FILMS TURNS THE POWER OF AUTHENTIC HUMAN STORYTELLING INTO CINEMATIC EXPERIENCES THAT MOVE AUDIENCES, FORGE EMOTIONAL CONNECTIONS, AND LEAVE A LASTING IMPRESSION.",
-     
-      "FLATTERY WILL GET YOU EVERYWHERE!." ],
-    links: [NEXT(LABELS.about, "about")] },
-];
 const ABOUT_INTRO = [
   { id: "about-us", intro: true, img: IMG + "thin-space-scotland-bagpiper.jpg", kicker: "ABOUT US", title: "REAL CONNECTION<br>HAS TO BE EARNED.",
     paras: [
@@ -247,8 +237,8 @@ const ABOUT_INTRO = [
 const WHERE_INTRO = { id: "everywhere", intro: true, img: IMG + "alaska-helicopter-glacier.jpg", kicker: LABELS.go, title: "EVERYWHERE!",
   lede: "Air · Sea · Studio · Land.", paras: ["Flattery will get you everywhere!"] };
 // placeholder clips (assets/video) — swap for the real ones when they're cut
-const WHERE_CLIPS = { AIR: ["../assets/video/where-air-flight.mp4", "../assets/img/posters/where-air-flight.jpg"],
-                      LAND: ["../assets/video/where-land-car-rollover.mp4", "../assets/img/posters/where-land-car-rollover.jpg"] };
+const WHERE_CLIPS = { AIR: ["assets/video/where-air-flight.mp4", "assets/img/posters/where-air-flight.jpg"],
+                      LAND: ["assets/video/where-land-car-rollover.mp4", "assets/img/posters/where-land-car-rollover.jpg"] };
 const WHERE_STILLS = { AIR: IMG + "wild-response-helicopter.jpg", SEA: IMG + "thin-space-mexico-underwater.jpg",
                        STUDIO: IMG + "sean-murphy-boxing.jpg", LAND: IMG + "thin-space-scotland-kilts-street.jpg" };
 const WHO_INTRO = { id: "who-we-are", intro: true, img: IMG + "sean-murphy-water-softbox.jpg", pos: "50% 55%", kicker: LABELS.team, title: "WHO WE ARE",
@@ -602,7 +592,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
     <button class="burger" id="openBtn" aria-label="Open menu">MENU <i></i></button>
     <div class="scrim" id="scrim"></div>
     <nav class="nav" aria-label="Main">
-      <a class="nav-home" href="${link("")}"><img class="nav-mark" src="../assets/img/brand/ff-mark-pressed.svg" alt="">HOME</a>
+      <a class="nav-home" href="${link("")}"><img class="nav-mark" src="assets/img/brand/ff-mark-pressed.svg" alt="">HOME</a>
       <button class="close" id="closeBtn" aria-label="Close menu"></button>
       <div class="list">${MENU.map(item).join("")}</div>
       <ul class="plain">${LINKS.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul>
@@ -734,6 +724,18 @@ function mountStory(app, { list, total, base, crumb, onShow, endLinks, iris, til
   // long write-ups and bios scroll inside their panel: fade the bottom edge while there's more to read
   C.forEach(el => { const upd = () => el.classList.toggle("more", el.scrollTop + el.clientHeight < el.scrollHeight - 4);
     el.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); requestAnimationFrame(upd); });
+  // …and once you reach the end (or the top) of that panel, the next scroll moves on to the next screen,
+  // so nobody has to move the mouse off the text to keep going
+  let lastStep = 0;
+  C.forEach(el => el.addEventListener("wheel", e => {
+    if (el.scrollHeight <= el.clientHeight + 4) return;                       // short text: the page scrolls as normal
+    const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 4, atTop = el.scrollTop <= 2;
+    if ((e.deltaY > 0 && atEnd) || (e.deltaY < 0 && atTop)) {
+      e.preventDefault();
+      const now = performance.now(); if (now - lastStep < 900) return; lastStep = now;
+      const to = S[cur + (e.deltaY > 0 ? 1 : -1)]; to && to.scrollIntoView({ behavior: "smooth" });
+    }
+  }, { passive: false }));
   return { jump, cleanup() { io.disconnect(); stopAudio(); B.forEach(b => b.tagName === "VIDEO" && b.pause()); app.classList.remove("iris"); removeEventListener("keydown", keys);
     document.documentElement.classList.remove("snap"); document.body.classList.remove("last"); } };
 }
@@ -749,16 +751,16 @@ function mountProject(app, p, chapterId) {
 
 // ---- PAGE · WHO (who/) ----
 function mountWho(app, personId) {
-  const END = { id: "collective", end: true, kicker: "FLATTERY FILMS", title: "THE COLLECTIVE",
-    text: "Directors, cinematographers and producers — more than 20 Emmy nominations between us, and one shared belief: attention reveals people's authentic beauty." };
+  // top sign: BEHIND THE LENS / THE COLLECTIVE on the intro, then the name of whoever is on screen
+  const sign = c => `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; ${c.id === WHO_INTRO.id ? "THE COLLECTIVE" : c.title}`;
   return mountStory(app, {
     list: [WHO_INTRO, ...TEAM.map((t, i) => ({ ...t, kicker: t.role, title: t.name, text: t.bio,
-             pinLabel: t.name.split(" ")[0], pinNote: String(i + 1).padStart(2, "0") })), END],
+             pinLabel: t.name.split(" ")[0], pinNote: String(i + 1).padStart(2, "0") }))],
     iris: true,
     total: TEAM.length + 1, base: "who",
     crumb: `<a href="${link("who/who-we-are")}">${LABELS.team}</a> &nbsp;/&nbsp; THE COLLECTIVE`,
     endLinks: "",
-    onShow: c => markHere("who", c.id),
+    onShow: c => { markHere("who", c.id); const el = $(".crumb", app); if (el) el.innerHTML = sign(c); },
   }, personId);
 }
 
@@ -796,11 +798,6 @@ function mountWhatSquares(app) {
     el.addEventListener("click", () => { if (!mouse) set(!el.classList.contains("open")); });
     el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(!el.classList.contains("open")); } });
   });
-}
-
-// ---- PAGE · WHY (why/) ----
-function mountWhy(app) {
-  return mountStory(app, { list: WHY_INTRO, total: WHY_INTRO.length, base: "why", crumb: `${LABELS.about} &nbsp;/&nbsp; ${LABELS.connect}` }, null);
 }
 
 // ---- PAGE · LISTEN (about/) ----
@@ -856,10 +853,10 @@ function mountWhere(app) {
 // ---- PAGE · MOOD (mood/) — the reel ----
 function mountMood(app) {
   // ---- what the page is made of — swap pictures and words here ----
-  const EYE = "../assets/img/mood/portraits-collage.jpg";       // the picture inside the blinking O — shown whole, on white
+  const EYE = "assets/img/mood/portraits-collage.jpg";       // the picture inside the blinking O — shown whole, on white
   // each mood board is laid out like a magazine spread: layout "a" · "a flip" (mirrored) · "c" (full-bleed)
   //   out = the outlined words · fill = the solid word · hero = big picture · side = small picture · strip = three small ones
-  const M = "../assets/img/mood/";
+  const M = "assets/img/mood/";
   const BOARDS = [
     { n: "I", layout: "a", out: "PAINT IT", fill: "LOUD",
       hero: M + "paint-jump.jpg", heroPos: "50% 40%", side: M + "spoonbill.jpg", sidePos: "48% 50%",
@@ -1058,7 +1055,7 @@ function route(first) {
   }
   else if (a === "what")    { sub = b; mount = el => mountWhat(el, b); }
   else if (a === "what-squares") mount = mountWhatSquares;
-  else if (a === "why")     mount = mountWhy;
+  else if (a === "why")     mount = mountAbout;   // the old How We Connect page now lands on About Us
   else if (a === "about")   mount = mountAbout;
   else if (a === "who")     { sub = b; mount = el => mountWho(el, b); }
   else if (a === "where")   { sub = b; mount = el => mountWhereStory(el, b); }
@@ -1082,17 +1079,19 @@ function route(first) {
 // add ?shade=old to the address to see the photos with the previous, darker shading
 if (/[?&]shade=old\b/.test(location.search)) document.body.classList.add("shade-old");
 
-// ---- CORNER — a little back arrow and NEXT · TITLE, bottom right, on every page ----
+// ---- CORNER — two clear buttons, bottom right, on every page but Home:  [← BACK]  [NEXT: TITLE →] ----
+const ARROW_L = '<svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M23 6H2M7 1 2 6l5 5"/></svg>';
+const ARROW_R = '<svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6h21M17 1l5 5-5 5"/></svg>';
 document.body.insertAdjacentHTML("beforeend", `<nav class="corner" aria-label="Previous and next page">
-  <a class="back"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 6H2M7 1 2 6l5 5"/></svg></a>
-  <a class="fwd"></a></nav>`);
+  <a class="back">${ARROW_L}<span>BACK</span></a>
+  <a class="fwd"><span></span>${ARROW_R}</a></nav>`);
 function updateCorner() {
   const path = location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
   const key = orderKey(path), i = key ? ORDER.findIndex(([p]) => p === key) : -1;
   const prev = i > 0 ? ORDER[i - 1] : HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;   // from Home (or a page outside the order) NEXT is About Us
   const back = $(".corner .back"), fwd = $(".corner .fwd");
-  back.href = link(prev[0]); back.title = back.ariaLabel = "PREVIOUS · " + prev[1]; back.hidden = !path;   // no back arrow on Home
-  fwd.href = link(next[0]); fwd.innerHTML = "NEXT &nbsp;·&nbsp; " + next[1];
+  back.href = link(prev[0]); back.title = back.ariaLabel = "Back to " + prev[1].toLowerCase(); back.hidden = !path;
+  fwd.href = link(next[0]); $("span", fwd).textContent = "NEXT: " + next[1]; fwd.ariaLabel = "Next: " + next[1].toLowerCase();
   $(".corner").hidden = !path;                                                          // Home: just the menu
 }
 addEventListener("hashchange", () => route(false));

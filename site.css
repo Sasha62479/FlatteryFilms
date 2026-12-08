@@ -96,7 +96,7 @@ a{color:inherit}
    SCROLL STORY — projects + WHO (what/thin-space/index.html on the site)
    ===================================================================== */
 html.snap{scroll-snap-type:y mandatory}
-.step{height:100vh;scroll-snap-align:start}
+.step{height:100vh;scroll-snap-align:start;scroll-snap-stop:always}   /* stop at every screen, even on a fast flick */
 
 /* background stills */
 .bg{position:fixed;inset:0;background:#0d0e10 center/cover no-repeat;opacity:0;transform:scale(1.08);
@@ -358,15 +358,19 @@ a.head{text-decoration:none}
 .open .foot{opacity:0;pointer-events:none}
 
 /* corner — little back arrow + NEXT · TITLE, bottom right on every page */
-.corner{position:fixed;right:28px;bottom:20px;z-index:25;display:flex;align-items:center;gap:22px;transition:opacity .3s}
-.corner a{color:var(--dim);text-decoration:none;font-size:10px;letter-spacing:.35em;line-height:1;transition:color .3s}
-.corner a:hover{color:var(--ink)}
-.corner .back{display:block;padding:6px 0}
-.corner .back svg{width:22px;height:11px;display:block;transition:transform .3s}
-.corner .back:hover svg{transform:translateX(-4px)}
-.corner .fwd{padding:6px 0 7px;border-bottom:1px solid var(--red)}
+/* corner — two soft, light buttons (BACK and NEXT: TITLE), clearly apart, clearly clickable */
+.corner{position:fixed;right:24px;bottom:18px;z-index:25;display:flex;align-items:center;gap:10px;transition:opacity .3s}
+.corner a{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;border-radius:12px;background:rgba(246,244,239,.92);color:#0a0a0a;
+  text-decoration:none;font-size:10px;letter-spacing:.28em;line-height:1;box-shadow:0 6px 24px rgba(0,0,0,.22);transition:background .3s,transform .3s}
+.corner a:hover{background:#fff;transform:translateY(-1px)}
+.corner svg{width:20px;height:10px;display:block;flex:none;transition:transform .3s}
+.corner .fwd svg{color:var(--red)}
+.corner .back:hover svg{transform:translateX(-3px)}
+.corner .fwd:hover svg{transform:translateX(3px)}
+.corner a:focus{outline:none}
+.corner a:focus-visible{outline:2px solid var(--red);outline-offset:3px}   /* keyboard users still see where they are */
 .open .corner{opacity:0;pointer-events:none}
-@media (max-width:700px){ .corner{right:18px;bottom:16px;gap:16px} .corner a{font-size:9px;letter-spacing:.25em} }
+@media (max-width:700px){ .corner{right:14px;bottom:14px;gap:8px} .corner a{height:36px;padding:0 12px;font-size:9px;letter-spacing:.18em} .corner .back span{display:none} }
 .corner[hidden],.corner [hidden]{display:none}
 /* one service per line on the WHAT WE DO phase screens */
 .chap:not(.intro) .svc{columns:1;font-size:12px}
@@ -485,7 +489,8 @@ a.head{text-decoration:none}
   .mb-strip{grid-column:1 / -1;aspect-ratio:3/1}
 }
 body.paper-top .burger{color:#0a0a0a}
-body.paper-br .corner a{color:rgba(10,10,10,.75)}
+body.paper-br .corner a{background:#0a0a0a;color:#f6f4ef}   /* on the white pages the buttons turn dark */
+body.paper-br .corner a:hover{background:#222}
 body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 
 /* the big outlined project number (PROJECT I, III…) on each project's first screen */
@@ -614,6 +619,6 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 }
 
 /* THE FF MARK (7 Dec 2026) — outlined in the centre of the rotating stamps, pressed-in at the top of the menu */
-.mark-outline{display:block;width:34%;aspect-ratio:1272/1180;background:url(../assets/img/brand/ff-mark-outline.svg) center/contain no-repeat}
+.mark-outline{display:block;width:34%;aspect-ratio:1272/1180;background:url(assets/img/brand/ff-mark-outline.svg) center/contain no-repeat}
 .nav-home{display:flex;align-items:center;gap:14px}
 .nav-mark{width:30px;height:auto;display:block}
