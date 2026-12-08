@@ -145,7 +145,7 @@ const TEAM_PHOTOS = {
   sean:    { img: "assets/img/team/sean.jpg",    pos: "55% 40%", pin: [66, 22] },
   josh:    { img: "assets/img/team/josh.jpg",    pos: "62% 40%", pin: [74, 38] },
   shane:   { img: "assets/img/team/shane.jpg",   pos: "50% 30%", pin: [52, 30] },
-  paris:   { img: "assets/img/team/paris.jpg?v=2", pos: "50% 30%", pin: [60, 26] },
+  paris:   { img: "assets/img/team/paris.jpg?v=2", pos: "50% 30%", pin: [74, 16] },
 };
 TEAM.forEach(t => Object.assign(t, TEAM_PHOTOS[t.id] || {}));
 // Full bios (as supplied 24 Nov 2026). Each person's screen scrolls inside if the bio is long.
