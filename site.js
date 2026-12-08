@@ -806,6 +806,76 @@ function mountAbout(app) {
 }
 
 // ---- PAGE · WHERE (where/) — the write-up, then one full screen per world ----
+// ---- PAGE · WE GO EVERYWHERE (where/) — a map of red pins; each world opens out of its pin into the whole
+//      screen as you scroll, holds while its words come in, then closes back into the dot ----
+//   PIN = where each world's dot sits on the screen [left %, top %] (kept on the right, the words live on the left)
+const WHERE_PINS = { AIR: [76, 24], SEA: [86, 64], STUDIO: [62, 74], LAND: [68, 44] };
+function mountWhere(app, chapterId) {
+  const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), n: String(i + 1).padStart(2, "0"), word: w.word, line: w.line,
+    pin: WHERE_PINS[w.word] || [70, 50],
+    img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
+    clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
+  app.classList.remove("iris");
+  app.innerHTML = `<main class="we">
+    <div class="crumb">${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND</div>
+    <section class="we-intro" data-id="everywhere">
+      <div class="we-copy"><div class="kicker">${LABELS.go}</div>
+        <h1 class="we-title"><span class="out">EVERY</span><span class="fill">WHERE!</span></h1>
+        <p class="we-sub">AIR · SEA · STUDIO · LAND</p></div>
+      ${worlds.map(w => `<a class="we-pin" href="${link("where/" + w.id)}" style="left:${w.pin[0]}%;top:${w.pin[1]}%"><i></i><b>${w.n} · ${w.word}</b></a>`).join("")}
+      <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
+    </section>
+    ${worlds.map(w => `<section class="we-world" data-id="${w.id}">
+      <div class="we-stage" style="--px:${w.pin[0]}%;--py:${w.pin[1]}%">
+        <div class="we-media">${w.clip ? `<video muted loop playsinline preload="none" data-src="${w.clip}" poster="${w.img}"></video>` : `<img src="${w.img}" alt="" loading="lazy">`}</div>
+        <div class="we-shade"></div>
+        <div class="we-dot"></div><div class="we-label">${w.n} · ${w.word}</div>
+        <div class="we-text"><div class="kicker">${LABELS.go} · ${w.n}</div><h2>${w.word}</h2><p>${w.line}</p></div>
+      </div></section>`).join("")}
+  </main>`;
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
+  const secs = [...app.querySelectorAll(".we-world")], intro = $(".we-intro", app);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let here = "", ticking = false;
+  // how open a world is, from how far you've scrolled through it: opens (0–40%), holds (40–65%), closes (65–100%)
+  const openness = p => p < .4 ? ease(p / .4) : p < .65 ? 1 : ease(1 - (p - .65) / .35);
+  const tick = () => {
+    ticking = false;
+    let best = intro.getBoundingClientRect().bottom > innerHeight * .5 ? "everywhere" : "";
+    secs.forEach((sec, i) => {
+      const r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+      const e = still ? (p > .05 && p < .95 ? 1 : 0) : openness(p);
+      const stage = sec.firstElementChild, w = worlds.at(i);
+      const cx = innerWidth * w.pin[0] / 100, cy = innerHeight * w.pin[1] / 100;
+      const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
+      const rad = 7 + e * (far - 7);
+      stage.style.setProperty("--clip", `circle(${rad.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`);
+      stage.style.setProperty("--z", (1.15 - .15 * e).toFixed(4));
+      stage.style.setProperty("--d", clamp(1 - e * 4).toFixed(3));             // the dot and its label fade as it opens
+      stage.style.setProperty("--t", clamp((e - .7) / .3).toFixed(3));         // the words come in once it's (nearly) full
+      const v = $("video", stage);
+      if (v) { if (e > .02 && r.top < innerHeight && r.bottom > 0) { if (!v.src) v.src = v.dataset.src; v.paused && v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
+      if (e > .5) best = w.id;
+    });
+    if (best && best !== here) { here = best; history.replaceState(null, "", link("where/" + best)); markHere("where", best); }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+
+  // a pin (in the intro or the menu) takes you to the moment its world is fully open
+  const jump = id => {
+    const sec = secs.find(x => x.dataset.id === id);
+    const y = sec ? sec.offsetTop + .52 * (sec.offsetHeight - innerHeight) : 0;
+    scrollTo({ top: y, behavior: Math.abs(y - scrollY) > innerHeight * 3 ? "auto" : "smooth" });
+  };
+  app.querySelectorAll(".we-pin").forEach(a => a.addEventListener("click", e => { e.preventDefault(); jump(a.getAttribute("href").split("/").pop()); }));
+  if (chapterId && chapterId !== "everywhere") requestAnimationFrame(() => { jump(chapterId); onScroll(); }); else { scrollTo(0, 0); onScroll(); }
+  return { jump, cleanup: () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll);
+    app.querySelectorAll(".we video").forEach(v => v.pause()); } };
+}
+
+// the previous We Go Everywhere (full-screen chapters) — kept as a fallback, open #/where-classic to see it
 function mountWhereStory(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), kicker: LABELS.go + " · " + String(i + 1).padStart(2, "0"), title: w.word, text: w.line,
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
@@ -1058,7 +1128,8 @@ function route(first) {
   else if (a === "why")     mount = mountAbout;   // the old How We Connect page now lands on About Us
   else if (a === "about")   mount = mountAbout;
   else if (a === "who")     { sub = b; mount = el => mountWho(el, b); }
-  else if (a === "where")   { sub = b; mount = el => mountWhereStory(el, b); }
+  else if (a === "where")   { sub = b; mount = el => mountWhere(el, b); }
+  else if (a === "where-classic") { sub = b; mount = el => mountWhereStory(el, b); }
   else if (a === "mood")    mount = mountMood;
   else if (a === "contact") mount = mountContact;
   else if (a === "stories") mount = mountStories;
