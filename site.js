@@ -862,25 +862,26 @@ function mountWhere(app, chapterId) {
     ticking = false;
     const r = map.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
     stage.style.setProperty("--intro", clamp(1 - (p - START * .3) / (SPAN * .2)).toFixed(3));   // the title fades as AIR opens
-    let lit = 0, best = p < START + SPAN * .15 ? "everywhere" : "";
+    let lit = 0, open = 0, best = p < START + SPAN * .15 ? "everywhere" : "";
     worlds.forEach((w, i) => {
       const q = clamp((p - START - i * SPAN) / SPAN);                       // 0 → 1 across this world's stretch of scroll
       const e = still ? (q > .05 && q < .95 ? 1 : 0) : q < .35 ? ease(q / .35) : q < .7 ? 1 : ease(1 - (q - .7) / .3);
       const [cx, cy] = pts.at(i), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
       const m = media.at(i), t = texts.at(i), pin = pins.at(i);
-      m.style.clipPath = `circle(${(7 + e * (far - 7)).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+      m.style.clipPath = `circle(${(e * far).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       m.style.setProperty("--z", (1.15 - .15 * e).toFixed(4));
       m.style.zIndex = e > 0 ? 2 : 1;
       t.style.setProperty("--t", clamp((e - .7) / .3).toFixed(3));
       pin.style.setProperty("--d", clamp(1 - e * 4).toFixed(3));
       pin.classList.toggle("now", p >= START + i * SPAN - SPAN * .25 && p < START + (i + 1) * SPAN - SPAN * .3);
       pin.classList.toggle("seen", q >= .7);
-      if (e > .5) best = w.id;
+      open = Math.max(open, e); if (e > .5) best = w.id;
       if (q > .7) lit = i < N - 1 ? cum.at(i) + (cum.at(i + 1) - cum.at(i)) * ease((q - .7) / .3) : cum.at(i); else if (q > 0) lit = Math.max(lit, cum.at(i));
       const v = $("video", m);
       if (v) { if (e > .02) { if (!v.src) v.src = v.dataset.src; v.paused && v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
     });
     $(".r-mask", svg).setAttribute("stroke-dashoffset", (total - lit).toFixed(1));
+    stage.style.setProperty("--open", open.toFixed(3));
     stage.style.setProperty("--shade", Math.max(...texts.map(t => +t.style.getPropertyValue("--t") || 0)).toFixed(3));
     if (best && best !== here) { here = best; history.replaceState(null, "", link("where/" + best)); markHere("where", best); }
   };

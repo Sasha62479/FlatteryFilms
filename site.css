@@ -636,7 +636,7 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
   background:linear-gradient(90deg,rgba(6,6,7,.8) 0,rgba(6,6,7,.45) calc(7vw + 360px),rgba(6,6,7,0) calc(7vw + 700px)),
     linear-gradient(180deg,rgba(6,6,7,.32) 0%,rgba(6,6,7,0) 14%)}
 /* the route: a line made of tiny dots — faint all the way, red where you've already travelled */
-.we-route{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:calc(1 - var(--shade,0))}
+.we-route{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:calc(1 - var(--open,0))}
 .we-route path{fill:none;stroke-linecap:round}
 .we-route .r-faint{stroke:rgba(233,230,223,.3);stroke-width:1.8;stroke-dasharray:0 8}
 .we-route .r-lit{stroke:var(--red);stroke-width:2.6;stroke-dasharray:0 8}
@@ -647,7 +647,7 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 .we-title .out{color:transparent;-webkit-text-stroke:2px var(--red)}
 .we-sub{font-size:11px;letter-spacing:.45em;color:var(--dim);margin-top:4vh}
 .we-pin{position:absolute;z-index:5;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--dim);font-size:10px;letter-spacing:.35em;
-  transform:translate(-7px,-50%);transition:color .3s;opacity:calc(1 - var(--shade,0))}
+  transform:translate(-7px,-50%);transition:color .3s;opacity:calc(1 - var(--open,0))}
 .we-pin b{font-weight:400;opacity:var(--d,1);white-space:nowrap}
 .we-pin i{position:relative;width:14px;height:14px;border-radius:50%;background:rgba(163,1,1,.55);flex:none;transition:background .4s,transform .3s}
 .we-pin i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dotted rgba(233,230,223,.32)}   /* a faint dotted ring, like the route */
