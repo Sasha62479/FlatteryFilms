@@ -619,7 +619,8 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 }
 
 /* THE FF MARK (7 Dec 2026) — outlined in the centre of the rotating stamps, pressed-in at the top of the menu */
-.mark-outline{display:block;width:34%;aspect-ratio:1272/1180;background:url(assets/img/brand/ff-mark-outline.svg) center/contain no-repeat}
+.mark-outline{display:block;width:34%;aspect-ratio:1286/1193;background:url(assets/img/brand/ff-mark-engraved-outline.png) center/contain no-repeat}
+.mb.c .mark-outline,.ct-pic .mark-outline{background-image:url(assets/img/brand/ff-mark-engraved.png)}   /* over photos the outline would vanish, so the red engraved mark */
 .nav-home{display:flex;align-items:center;gap:14px}
 .nav-mark{width:30px;height:auto;display:block}
 

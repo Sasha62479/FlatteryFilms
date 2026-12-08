@@ -593,7 +593,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
     <button class="burger" id="openBtn" aria-label="Open menu">MENU <i></i></button>
     <div class="scrim" id="scrim"></div>
     <nav class="nav" aria-label="Main">
-      <a class="nav-home" href="${link("")}"><img class="nav-mark" src="assets/img/brand/ff-mark-pressed.svg" alt="">HOME</a>
+      <a class="nav-home" href="${link("")}"><img class="nav-mark" src="assets/img/brand/ff-mark-engraved.png" alt="">HOME</a>
       <button class="close" id="closeBtn" aria-label="Close menu"></button>
       <div class="list">${MENU.map(item).join("")}</div>
       <ul class="plain">${LINKS.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul>
