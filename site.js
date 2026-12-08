@@ -543,7 +543,7 @@ function mountHome(app) {
     if (!btn) return;
     const b = btn.getBoundingClientRect();
     peep.style.setProperty("--cx", (b.left + b.width / 2) + "px"); peep.style.setProperty("--cy", (b.top + b.height / 2) + "px");
-    peep.style.setProperty("--r", (b.width / 2 - 3) + "px");
+    peep.style.setProperty("--pr", (b.width / 2 - 3) + "px");
   };
   const openFilm = () => {
     if (!peep || peep.classList.contains("open")) return;
