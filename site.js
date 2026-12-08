@@ -87,7 +87,8 @@ const TEAM = [
     bio: "Bio coming soon.", credits: "THIN SPACE — STILLS" },
   { id: "josh", name: "JOSH MEDAK", role: "DIRECTOR OF PHOTOGRAPHY", img: WP + "2024/02/josh-medak-400x300-1.jpg", pos: "55% 50%", bio: "Bio coming soon." },
   { id: "shane", name: "SHANE REYNOLDS", role: "DIRECTOR OF PHOTOGRAPHY", img: WP + "2024/02/shane-reynolds-400x300-1.jpg", pos: "45% 30%", bio: "Bio coming soon." },
-  { id: "paris", name: "PARIS", role: "SOCIAL MEDIA SPECIALIST", bio: "Bio coming soon." },
+  { id: "paris", name: "PARIS GORHAM", role: "SOCIAL MEDIA SPECIALIST · DIGITAL PRODUCER",
+    bio: "Paris understands what it takes to turn compelling content into a cultural conversation." },
 ];
 
 // ---------------------------------------------------------------------
@@ -171,6 +172,11 @@ const BIOS = {
   shane: { role: "DIRECTOR OF PHOTOGRAPHY · CINEMATOGRAPHER", paras: [
     "Shane is a veteran at producing long and shortform material in the most adventurous destinations around the world. Whether he’s hosting, shooting, or editing… his musical background, adventurous spirit, and laid-back humor are evident in his unique style.",
     "Whether he’s part of the team or a one-man-show, Shane’s creativity and adaptability have made him a force within the world of TV and video production. Creating, hosting, and shooting television shows for Nat Geo, Animal Planet, and the Travel Channel, Shane has shot in over 30 countries and accumulated over 32 major awards." ] },
+  paris: { role: "SOCIAL MEDIA SPECIALIST · DIGITAL PRODUCER", paras: [
+    "Paris understands what it takes to turn compelling content into a cultural conversation. With seven years of experience across sports, entertainment, and digital media, he brings together creative storytelling, audience intelligence, and digital strategy to build engaged communities and extend the reach of the stories they connect with.",
+    "His professional credits include work with Blue Wire, SGG Media, Live Drive, and NFL Hall of Famer Cris Carter. As lead producer of <i>The Splash Sisters</i> podcast, Paris helped generate more than two million organic views within 48 hours of its debut, without a dollar spent on advertising.",
+    "A graduate of New York University’s Sports Management program, Paris has generated more than 100 million content views, managed over 20 social media channels with a combined following exceeding eight million, and helped drive six-figure campaign revenues.",
+    "At Flattery Films, Paris bridges the worlds of cinematic storytelling and digital media, developing strategies that expand audience reach, strengthen brand relationships, and give the stories we tell a life well beyond the screen." ] },
 };
 TEAM.forEach(t => { if (BIOS[t.id]) { t.role = BIOS[t.id].role; t.paras = BIOS[t.id].paras; t.intro = true; } });
 // MENU LABELS — change any wording here and it updates everywhere
@@ -218,20 +224,25 @@ const PHASES = [
     list: ["Studio &amp; On-Location Production", "Cinematic Drone Cinematography", "Deep-Sea Filming",
            "Behind-the-Scenes (BTS)", "World-Class Still Photography"] },
   { id: "post-production", title: "POST-PRODUCTION", img: POST + "short-beneath-the-surface.jpg", clip: V + "what-we-do-beneath-the-surface.mp4",
-    list: ["Editing", "Editorial Direction", "Color Correction", "Sound Design", "Original Scoring", "Voiceover",
-           "Fast-Channel Creation"] },
+    list: ["Editing", "Editorial Direction", "Color Correction", "Sound Design", "Original Scoring", "Voiceover"] },   // "Fast-Channel Creation" left out of the 8 Dec copy
 ];
 const WHAT_STORY = [
   { id: "what-we-do", intro: true, img: IMG + "sean-murphy-bison.jpg", kicker: LABELS.what, title: "GREAT STORYTELLING<br>BEGINS WITH TRUST.",
-    paras: WHAT_INTRO[0].paras.slice(0, 4) },        // the 5th paragraph ("We believe great storytelling…") is on ABOUT US
+    paras: [   // copy from Sasha, 8 Dec 2026
+      "Flattery Films creates cinematic documentaries and docuseries that explore the honesty, complexity, and beauty of the human experience.",
+      "We bring that same documentary sensibility to branded content, uncovering the human stories behind brands and creating films that connect with audiences on a deeper, more meaningful level.",
+      "Whether following extraordinary individuals around the world or partnering with a global brand, our purpose remains the same: to tell stories with integrity, depth, and lasting resonance." ] },
   ...PHASES.map((c, i) => ({ id: c.id, kicker: LABELS.what + " · " + String(i + 1).padStart(2, "0"), title: c.title,
     img: c.img, clip: c.clip, list: c.list })),
 ];
-const ABOUT_INTRO = [
+const ABOUT_INTRO = [   // copy from Sasha, 8 Dec 2026
   { id: "about-us", intro: true, img: IMG + "thin-space-scotland-bagpiper.jpg", kicker: "ABOUT US", title: "REAL CONNECTION<br>HAS TO BE EARNED.",
     paras: [
-      "Flattery Films is a collective of award-winning directors, cinematographers, and producers united by a shared commitment to meaningful storytelling.",
-      "We believe great storytelling begins with trust. It’s what allows us to look deeper, connect more honestly, and capture the moments that make a story worth telling." ],
+      "Documentary storytelling is at the heart of Flattery Films. From original documentaries and docuseries to cinematic branded content, we bring an instinct for authentic human storytelling to everything we create.",
+      "Our collective brings decades of experience across filmmaking and television, with a track record that includes:",
+      `<span class="stats"><span><b>20</b>EMMY NOMINATIONS</span><span><b>9</b>EMMY WINS</span><span><b>1B+</b>VIEWS WORLDWIDE</span></span>`,
+      "Beyond our documentary work, our filmmakers have contributed to some of television’s most recognizable series, including <i>The Big Bang Theory</i>, <i>Two and a Half Men</i>, and <i>The Ellen DeGeneres Show</i>, as well as major motion pictures such as <i>The Hunger Games</i>, <i>Barbie</i>, <i>Ant-Man</i>, <i>Black Panther</i>, and <i>Spider-Man</i>.",
+      "Our experience spans genres and formats, united by a shared belief that extraordinary filmmaking begins with a story worth telling." ],
     },
 ];
 const WHERE_INTRO = { id: "everywhere", intro: true, img: IMG + "alaska-helicopter-glacier.jpg", kicker: LABELS.go, title: "EVERYWHERE!",
@@ -262,9 +273,17 @@ const SOCIAL = [
 // =====================================================================
 //  PAGE · HOME — the film-strip logo (same code as index.html)
 // =====================================================================
+// HOME_MONTAGE = the film you peek at through the logo (and that opens full screen on PLAY).
+//   Placeholder cut from clips already on the site — swap in Wil's montage (with sound) when it's ready.
+const HOME_MONTAGE = { src: "assets/video/home-montage-placeholder.mp4", poster: "assets/img/posters/home-montage-placeholder.jpg" };
 function mountHome(app) {
-  app.innerHTML = `<main class="hero"><div class="hero-in"><canvas id="logo" aria-label="Flattery Films logo as a moving film strip"></canvas>
+  // ?home=strip shows the earlier version (photos running through the logo like film)
+  const PLAYMODE = new URLSearchParams(location.search).get("home") !== "strip";
+  app.innerHTML = `<main class="hero"><div class="hero-in"><div class="logo-wrap"><canvas id="logo" aria-label="Flattery Films logo"></canvas>
+      ${PLAYMODE ? `<button class="peep-btn" aria-label="Play the Flattery Films montage"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><span>PLAY</span></button>` : ""}</div>
     <p class="tagline">FLATTERY WILL GET YOU EVERYWHERE!</p></div></main>
+    ${PLAYMODE ? `<div class="peep"><video muted loop playsinline autoplay preload="auto" src="${HOME_MONTAGE.src}" poster="${HOME_MONTAGE.poster}"></video>
+      <button class="peep-x" aria-label="Close the film">CLOSE</button></div>` : ""}
     <div class="lightbox" id="lightbox"><figure><img alt=""><p></p><a class="story-link" hidden>READ THE STORY</a></figure></div>`;
   let alive = true;
   const STILLS = HOME_STILLS;
@@ -420,8 +439,9 @@ function mountHome(app) {
     ctx.clearRect(0, 0, W, W); hits = [];
     ctx.save(); ctx.clip(outline, "nonzero");
     ctx.fillStyle = "#101113"; ctx.fill(outline);
+    if (PLAYMODE) peekThrough();
 
-    for (const R of routes) {
+    for (const R of (PLAYMODE ? [] : routes)) {
       R.offset -= speed * dt;
       ctx.save();
       ctx.clip(pieces[R.piece]);                  // keep this film inside its own half of the logo
@@ -465,7 +485,7 @@ function mountHome(app) {
     }
     ctx.restore();
     drawRims(dt);
-    cv.style.cursor = nearest() ? "pointer" : "default";
+    cv.style.cursor = PLAYMODE || nearest() ? "pointer" : "default";
     requestAnimationFrame(frame);
   }
 
@@ -507,6 +527,42 @@ function mountHome(app) {
     }
   }
 
+  // ---- PLAY: the montage, drawn where it would sit if it filled the screen — so the letters and the circle
+  //      are windows onto the same film. Through the letters it's black-and-white; through the circle, in colour ----
+  const peep = $(".peep", app), vid = peep && $("video", peep), btn = $(".peep-btn", app);
+  const GREY = "filter" in ctx;
+  function peekThrough() {
+    if (!vid || vid.readyState < 2) return;
+    const r = cv.getBoundingClientRect(), iw = vid.videoWidth, ih = vid.videoHeight, sc = Math.max(innerWidth / iw, innerHeight / ih);
+    const dw = iw * sc, dh = ih * sc;
+    ctx.globalAlpha = IDLE_ALPHA; if (GREY) ctx.filter = "grayscale(1) contrast(1.15) brightness(.95)";
+    ctx.drawImage(vid, (innerWidth - dw) / 2 - r.left, (innerHeight - dh) / 2 - r.top, dw, dh);
+    if (GREY) ctx.filter = "none"; ctx.globalAlpha = 1;
+  }
+  const placePeep = () => {                       // the full-screen film is clipped to the circle in the middle of the logo
+    if (!btn) return;
+    const b = btn.getBoundingClientRect();
+    peep.style.setProperty("--cx", (b.left + b.width / 2) + "px"); peep.style.setProperty("--cy", (b.top + b.height / 2) + "px");
+    peep.style.setProperty("--r", (b.width / 2 - 3) + "px");
+  };
+  const openFilm = () => {
+    if (!peep || peep.classList.contains("open")) return;
+    placePeep(); peep.classList.add("open"); document.body.classList.add("film-open");
+    vid.currentTime = 0; vid.muted = false; vid.loop = false; vid.controls = true; vid.play().catch(() => {});
+  };
+  const closeFilm = () => {
+    if (!peep || !peep.classList.contains("open")) return;
+    peep.classList.remove("open"); document.body.classList.remove("film-open");
+    vid.controls = false; vid.muted = true; vid.loop = true; vid.play().catch(() => {});
+  };
+  if (peep) {
+    btn.addEventListener("click", openFilm);
+    $(".peep-x", peep).addEventListener("click", closeFilm);
+    vid.addEventListener("ended", closeFilm);
+    addEventListener("keydown", e => e.key === "Escape" && closeFilm());
+    addEventListener("resize", placePeep); requestAnimationFrame(placePeep);
+  }
+
   function nearest() {
     let best = null, bd = Infinity;
     for (const h of hits) { const d = Math.hypot(h.x - mouse.x, h.y - mouse.y); if (d < h.r && d < bd) { bd = d; best = h; } }
@@ -516,6 +572,7 @@ function mountHome(app) {
   // click a frame → open that still large, in colour, with its story
   const lb = app.querySelector("#lightbox");
   cv.addEventListener("click", () => {
+    if (PLAYMODE) return openFilm();               // the whole logo is a play button too
     const h = nearest(); if (!h) return;
     lb.querySelector("img").src = h.f.src; lb.querySelector("p").textContent = h.f.caption;
     const sl = lb.querySelector(".story-link"); sl.hidden = !h.f.story; if (h.f.story) sl.href = link(h.f.story);
@@ -530,7 +587,8 @@ function mountHome(app) {
 
   addEventListener("resize", build);
   build(); requestAnimationFrame(frame);
-  return () => { alive = false; removeEventListener("resize", build); };
+  return () => { alive = false; removeEventListener("resize", build); removeEventListener("resize", placePeep);
+    document.body.classList.remove("film-open"); vid && vid.pause(); };
 }
 
 // =====================================================================
@@ -582,7 +640,8 @@ const $ = (sel, root = document) => root.querySelector(sel);
   const item = m => m.href ? `
     <div class="item" data-label="${m.label}"><a class="head" href="${m.href}">${m.label}</a></div>` : `
     <div class="item" data-label="${m.label}">
-      <button class="head" aria-expanded="false">${m.label} <span class="chev"></span></button>
+      <div class="head-row"><a class="head" href="${m.tiles.find(t => t.href).href}">${m.label}</a>
+        <button class="unfold" aria-expanded="false" aria-label="Show the ${m.label.toLowerCase()} pages"><span class="chev"></span></button></div>
       <div class="body"><div><div class="inner">
         <div class="tiles${m.wide ? " wide" : ""}" data-menu="${m.key}" style="--cols:${m.cols}">${m.tiles.map(tile).join("")}</div>
       </div></div></div>
@@ -604,17 +663,17 @@ const $ = (sel, root = document) => root.querySelector(sel);
   const openAt = label => {                                   // open the menu with one section unfolded
     open();
     const it = [...document.querySelectorAll(".item")].find(i => i.dataset.label === label);
-    if (it && !it.classList.contains("is-open")) it.querySelector(".head").click();
+    if (it && !it.classList.contains("is-open")) it.querySelector(".unfold")?.click();
   };
   $("#openBtn").onclick = open; $("#closeBtn").onclick = close; $("#scrim").onclick = close;
   addEventListener("keydown", e => e.key === "Escape" && close());
-  document.querySelectorAll(".item button.head").forEach(btn => btn.onclick = () => {
-    const it = btn.parentElement, was = it.classList.contains("is-open");
-    document.querySelectorAll(".item").forEach(i => { i.classList.remove("is-open"); i.querySelector(".head").setAttribute("aria-expanded", "false"); });
+  document.querySelectorAll(".item .unfold").forEach(btn => btn.onclick = () => {
+    const it = btn.closest(".item"), was = it.classList.contains("is-open");
+    document.querySelectorAll(".item").forEach(i => { i.classList.remove("is-open"); i.querySelector(".unfold")?.setAttribute("aria-expanded", "false"); });
     if (!was) { it.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); }
   });
   document.querySelectorAll(".item").forEach(it => it.addEventListener("pointerenter", e => {
-    const btn = it.querySelector("button.head");
+    const btn = it.querySelector(".unfold");
     if (e.pointerType === "mouse" && btn && !it.classList.contains("is-open")) btn.click();
   }));
   $(".nav").addEventListener("click", e => { if (e.target.closest("a")) close(); });   // any link closes the menu
@@ -811,7 +870,7 @@ function mountAbout(app) {
 //      Scrolling opens each world out of its pin into the whole screen, holds while its words come in,
 //      then closes it back into the dot while the route draws itself, dot by dot, to the next pin ----
 //   PIN = where each world's dot sits [left %, top %] — kept to the right and low, the words live on the left
-const WHERE_PINS = { AIR: [62, 32], SEA: [86, 48], STUDIO: [76, 78], LAND: [60, 62] };
+const WHERE_PINS = { AIR: [65, 21], SEA: [90, 42], STUDIO: [81, 82], LAND: [64, 63] };
 function mountWhere(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), n: String(i + 1).padStart(2, "0"), word: w.word, line: w.line,
     pin: WHERE_PINS[w.word] || [70, 50],
@@ -821,8 +880,9 @@ function mountWhere(app, chapterId) {
   app.classList.remove("iris");
   app.innerHTML = `<main class="we">
     <div class="crumb">${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND</div>
-    <section class="we-map" style="height:${100 + N * 170}vh">
+    <section class="we-map" style="height:${100 + N * 300}vh">
       <div class="we-stage">
+        <div class="we-topo" aria-hidden="true"></div>
         ${worlds.map(w => `<div class="we-media" data-id="${w.id}">${w.clip ? `<video muted loop playsinline preload="none" data-src="${w.clip}" poster="${w.img}"></video>` : `<img src="${w.img}" alt="" loading="lazy">`}</div>`).join("")}
         <div class="we-shade"></div>
         <svg class="we-route" aria-hidden="true"><defs><mask id="we-mask" maskUnits="userSpaceOnUse"><path class="r-mask"/></mask></defs>
@@ -862,22 +922,23 @@ function mountWhere(app, chapterId) {
   const tick = () => {
     ticking = false;
     const r = map.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    stage.style.setProperty("--drift", (p * -6).toFixed(2) + "vh");   // the map drifts slowly as you travel
     stage.style.setProperty("--intro", clamp(1 - (p - START * .3) / (SPAN * .2)).toFixed(3));   // the title fades as AIR opens
     let lit = 0, open = 0, best = p < START + SPAN * .15 ? "everywhere" : "";
     worlds.forEach((w, i) => {
       const q = clamp((p - START - i * SPAN) / SPAN);                       // 0 → 1 across this world's stretch of scroll
-      const e = still ? (q > .05 && q < .95 ? 1 : 0) : q < .35 ? ease(q / .35) : q < .7 ? 1 : ease(1 - (q - .7) / .3);
+      const e = still ? (q > .05 && q < .95 ? 1 : 0) : q < .45 ? ease(q / .45) : q < .72 ? 1 : ease(1 - (q - .72) / .28);
       const [cx, cy] = pts.at(i), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
       const m = media.at(i), t = texts.at(i), pin = pins.at(i);
       m.style.clipPath = `circle(${(e * far).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       m.style.setProperty("--z", (1.15 - .15 * e).toFixed(4));
       m.style.zIndex = e > 0 ? 2 : 1;
-      t.style.setProperty("--t", clamp((e - .7) / .3).toFixed(3));
+      t.style.setProperty("--t", clamp((e - .75) / .25).toFixed(3));
       pin.style.setProperty("--d", clamp(1 - e * 4).toFixed(3));
       pin.classList.toggle("now", p >= START + i * SPAN - SPAN * .25 && p < START + (i + 1) * SPAN - SPAN * .3);
-      pin.classList.toggle("seen", q >= .7);
+      pin.classList.toggle("seen", q >= .72);
       open = Math.max(open, e); if (e > .5) best = w.id;
-      if (q > .7) lit = i < N - 1 ? cum.at(i) + (cum.at(i + 1) - cum.at(i)) * ease((q - .7) / .3) : cum.at(i); else if (q > 0) lit = Math.max(lit, cum.at(i));
+      if (q > .72) lit = i < N - 1 ? cum.at(i) + (cum.at(i + 1) - cum.at(i)) * ease((q - .72) / .28) : cum.at(i); else if (q > 0) lit = Math.max(lit, cum.at(i));
       const v = $("video", m);
       if (v) { if (e > .02) { if (!v.src) v.src = v.dataset.src; v.paused && v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
     });
