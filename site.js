@@ -286,15 +286,16 @@ function mountHome(app) {
   const PUSH   = 10;    // how far perforations lift away from the cursor, px
   const BAND   = 12;    // width of the faint film strip under the holes, px (0 = none)
 
-  // Logo outline traced from the artwork, centred on 0,0, scaled to 1.
-  const SHAPES = [[[0.5, -0.4188], [0.3375, -0.2563], [0.3347, -0.2563], [0.3333, 0.3291], [0.035, 0.3291], [0.0336, 0.0462], [-0.0952, 0.1751], [-0.098, 0.3291], [-0.2507, 0.3291], [-0.416, 0.4944], [0.4034, 0.4944], [0.4286, 0.4888], [0.4594, 0.472], [0.4846, 0.444], [0.4958, 0.4202], [0.5, 0.402]], [[0.4146, -0.4944], [-0.3978, -0.4944], [-0.4216, -0.4902], [-0.4426, -0.4818], [-0.4594, -0.4706], [-0.4762, -0.4538], [-0.4916, -0.4272], [-0.4986, -0.402], [-0.4986, 0.4216], [-0.3347, 0.2577], [-0.3347, 0.105], [-0.3319, 0.1022], [-0.1807, 0.1022], [-0.0518, -0.0266], [-0.3347, -0.0294], [-0.3347, -0.3277], [0.2521, -0.3291], [0.2521, -0.3319]]];
+  // Logo outline from Sasha's vector (assets/img/brand/ff-logo-engraved.svg), centred on 0,0, scaled so the width is 1.
+  // [0] = the bottom/right F, [1] = the top/left F; the gap between them is the diagonal arrow.
+  const SHAPES = [[[-0.217,0.2906], [-0.0371,0.2906], [-0.037,0.1235], [0.0861,0.0093], [0.0862,0.2922], [0.3392,0.2923], [0.3392,-0.2254], [0.4999,-0.3736], [0.4999,0.3722], [0.4973,0.3896], [0.4898,0.409], [0.4802,0.4236], [0.4657,0.4386], [0.452,0.4482], [0.4339,0.4565], [0.4177,0.4607], [0.3947,0.463], [-0.403,0.4639]], [[-0.0537,-0.039], [-0.1333,0.0347], [-0.3136,0.0348], [-0.3133,0.2017], [-0.4997,0.3746], [-0.4993,-0.3727], [-0.4966,-0.3899], [-0.489,-0.4092], [-0.4773,-0.4265], [-0.4625,-0.4409], [-0.4483,-0.4504], [-0.4327,-0.4575], [-0.4163,-0.462], [-0.3991,-0.4639], [0.404,-0.4631], [0.2433,-0.3145], [-0.3153,-0.3148], [-0.3154,-0.0797], [-0.0106,-0.0793]]];
   // The film's path through each bar of the logo (centre line + bar width), same units.
   // piece = which half of the logo the film stays inside (0 = right/bottom half, 1 = top/left half).
   const ROUTES = [
-    { w: 0.131, pts: [[-0.417, 0.0365], [0.06, 0.0365]], piece: 1, clip: [-0.335, -1, 1, 1] },  // F middle arm (starts at the left bar's inner edge)
-    { w: 0.133, pts: [[-0.0315, 0.4115], [-0.0315, -0.06]], piece: 0, clip: [-1, -1, 1, 0.329] }, // inner stem (starts at the bottom bar's top edge)
-    { w: 0.165, pts: [[0.52, -0.4115], [-0.417, -0.4115], [-0.417, 0.53]], piece: 1 },  // top bar → left bar
-    { w: 0.166, pts: [[0.4165, -0.53], [0.4165, 0.4115], [-0.53, 0.4115]], piece: 0 },  // right bar → bottom bar
+    { w: 0.114, pts: [[-0.407, -0.0225], [0.08, -0.0225]], piece: 1, clip: [-0.3145, -1, 1, 1] },  // F middle arm (starts at the left bar's inner edge)
+    { w: 0.123, pts: [[0.0246, 0.3775], [0.0246, -0.12]], piece: 0, clip: [-1, -1, 1, 0.2906] },   // inner stem (starts at the bottom bar's top edge)
+    { w: 0.167, pts: [[0.55, -0.3893], [-0.4069, -0.3893], [-0.4069, 0.55]], piece: 1 },  // top bar → left bar
+    { w: 0.167, pts: [[0.4196, -0.55], [0.4196, 0.3775], [-0.55, 0.3775]], piece: 0 },    // right bar → bottom bar
   ];
 
   const cv = app.querySelector("#logo"), ctx = cv.getContext("2d");
