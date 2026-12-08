@@ -806,72 +806,98 @@ function mountAbout(app) {
 }
 
 // ---- PAGE · WHERE (where/) — the write-up, then one full screen per world ----
-// ---- PAGE · WE GO EVERYWHERE (where/) — a map of red pins; each world opens out of its pin into the whole
-//      screen as you scroll, holds while its words come in, then closes back into the dot ----
-//   PIN = where each world's dot sits on the screen [left %, top %] (kept on the right, the words live on the left)
-const WHERE_PINS = { AIR: [76, 24], SEA: [86, 64], STUDIO: [62, 74], LAND: [68, 44] };
+// ---- PAGE · WE GO EVERYWHERE (where/) — one map: four red pins joined by a dotted route.
+//      Scrolling opens each world out of its pin into the whole screen, holds while its words come in,
+//      then closes it back into the dot while the route draws itself, dot by dot, to the next pin ----
+//   PIN = where each world's dot sits [left %, top %] — kept to the right and low, the words live on the left
+const WHERE_PINS = { AIR: [62, 32], SEA: [86, 48], STUDIO: [76, 78], LAND: [60, 62] };
 function mountWhere(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), n: String(i + 1).padStart(2, "0"), word: w.word, line: w.line,
     pin: WHERE_PINS[w.word] || [70, 50],
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
+  const N = worlds.length, START = .03, SPAN = (1 - START) / N;    // the first world starts opening on the first scroll
   app.classList.remove("iris");
   app.innerHTML = `<main class="we">
     <div class="crumb">${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND</div>
-    <section class="we-intro" data-id="everywhere">
-      <div class="we-copy"><div class="kicker">${LABELS.go}</div>
-        <h1 class="we-title"><span class="out">EVERY</span><span class="fill">WHERE!</span></h1>
-        <p class="we-sub">AIR · SEA · STUDIO · LAND</p></div>
-      ${worlds.map(w => `<a class="we-pin" href="${link("where/" + w.id)}" style="left:${w.pin[0]}%;top:${w.pin[1]}%"><i></i><b>${w.n} · ${w.word}</b></a>`).join("")}
-      <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
-    </section>
-    ${worlds.map(w => `<section class="we-world" data-id="${w.id}">
-      <div class="we-stage" style="--px:${w.pin[0]}%;--py:${w.pin[1]}%">
-        <div class="we-media">${w.clip ? `<video muted loop playsinline preload="none" data-src="${w.clip}" poster="${w.img}"></video>` : `<img src="${w.img}" alt="" loading="lazy">`}</div>
+    <section class="we-map" style="height:${100 + N * 170}vh">
+      <div class="we-stage">
+        ${worlds.map(w => `<div class="we-media" data-id="${w.id}">${w.clip ? `<video muted loop playsinline preload="none" data-src="${w.clip}" poster="${w.img}"></video>` : `<img src="${w.img}" alt="" loading="lazy">`}</div>`).join("")}
         <div class="we-shade"></div>
-        <div class="we-dot"></div><div class="we-label">${w.n} · ${w.word}</div>
-        <div class="we-text"><div class="kicker">${LABELS.go} · ${w.n}</div><h2>${w.word}</h2><p>${w.line}</p></div>
-      </div></section>`).join("")}
+        <svg class="we-route" aria-hidden="true"><defs><mask id="we-mask" maskUnits="userSpaceOnUse"><path class="r-mask"/></mask></defs>
+          <path class="r-faint"/><path class="r-lit" mask="url(#we-mask)"/></svg>
+        <div class="we-copy"><div class="kicker">${LABELS.go}</div>
+          <h1 class="we-title"><span class="out">EVERY</span><span class="fill">WHERE!</span></h1>
+          <p class="we-sub">AIR · SEA · STUDIO · LAND</p></div>
+        ${worlds.map(w => `<a class="we-pin" data-id="${w.id}" href="${link("where/" + w.id)}" style="left:${w.pin[0]}%;top:${w.pin[1]}%"><i></i><b>${w.n} · ${w.word}</b></a>`).join("")}
+        ${worlds.map(w => `<div class="we-text" data-id="${w.id}"><div class="kicker">${LABELS.go} · ${w.n}</div><h2>${w.word}</h2><p>${w.line}</p></div>`).join("")}
+        <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
+      </div>
+    </section>
   </main>`;
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
-  const secs = [...app.querySelectorAll(".we-world")], intro = $(".we-intro", app);
+  const map = $(".we-map", app), stage = $(".we-stage", app), svg = $(".we-route", app);
+  const media = [...app.querySelectorAll(".we-media")], texts = [...app.querySelectorAll(".we-text")], pins = [...app.querySelectorAll(".we-pin")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // the route: a smooth curve through the pins (drawn in screen pixels so the dots stay round)
+  let pts = [], cum = [0], total = 1;
+  const build = () => {
+    const W = innerWidth, H = innerHeight;
+    pts = worlds.map(w => [W * w.pin[0] / 100, H * w.pin[1] / 100]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {                       // Catmull-Rom through the pins, as cubic curves
+      const p0 = pts.at(Math.max(0, i - 1)), p1 = pts.at(i), p2 = pts.at(i + 1), p3 = pts.at(Math.min(pts.length - 1, i + 2));
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.querySelectorAll("path").forEach(p => p.setAttribute("d", d));
+    const probe = $(".r-faint", svg); total = probe.getTotalLength();
+    // how far along the route each pin sits
+    cum = pts.map(([x, y]) => { let best = 0, bd = 1e9; for (let L = 0; L <= total; L += 4) { const q = probe.getPointAtLength(L), dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < bd) { bd = dd; best = L; } } return best; });
+    $(".r-mask", svg).setAttribute("stroke-dasharray", `${total} ${total}`);
+  };
   let here = "", ticking = false;
-  // how open a world is, from how far you've scrolled through it: opens (0–40%), holds (40–65%), closes (65–100%)
-  const openness = p => p < .4 ? ease(p / .4) : p < .65 ? 1 : ease(1 - (p - .65) / .35);
   const tick = () => {
     ticking = false;
-    let best = intro.getBoundingClientRect().bottom > innerHeight * .5 ? "everywhere" : "";
-    secs.forEach((sec, i) => {
-      const r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
-      const e = still ? (p > .05 && p < .95 ? 1 : 0) : openness(p);
-      const stage = sec.firstElementChild, w = worlds.at(i);
-      const cx = innerWidth * w.pin[0] / 100, cy = innerHeight * w.pin[1] / 100;
-      const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
-      const rad = 7 + e * (far - 7);
-      stage.style.setProperty("--clip", `circle(${rad.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`);
-      stage.style.setProperty("--z", (1.15 - .15 * e).toFixed(4));
-      stage.style.setProperty("--d", clamp(1 - e * 4).toFixed(3));             // the dot and its label fade as it opens
-      stage.style.setProperty("--t", clamp((e - .7) / .3).toFixed(3));         // the words come in once it's (nearly) full
-      const v = $("video", stage);
-      if (v) { if (e > .02 && r.top < innerHeight && r.bottom > 0) { if (!v.src) v.src = v.dataset.src; v.paused && v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
+    const r = map.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    stage.style.setProperty("--intro", clamp(1 - (p - START * .3) / (SPAN * .2)).toFixed(3));   // the title fades as AIR opens
+    let lit = 0, best = p < START + SPAN * .15 ? "everywhere" : "";
+    worlds.forEach((w, i) => {
+      const q = clamp((p - START - i * SPAN) / SPAN);                       // 0 → 1 across this world's stretch of scroll
+      const e = still ? (q > .05 && q < .95 ? 1 : 0) : q < .35 ? ease(q / .35) : q < .7 ? 1 : ease(1 - (q - .7) / .3);
+      const [cx, cy] = pts.at(i), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
+      const m = media.at(i), t = texts.at(i), pin = pins.at(i);
+      m.style.clipPath = `circle(${(7 + e * (far - 7)).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+      m.style.setProperty("--z", (1.15 - .15 * e).toFixed(4));
+      m.style.zIndex = e > 0 ? 2 : 1;
+      t.style.setProperty("--t", clamp((e - .7) / .3).toFixed(3));
+      pin.style.setProperty("--d", clamp(1 - e * 4).toFixed(3));
+      pin.classList.toggle("now", p >= START + i * SPAN - SPAN * .25 && p < START + (i + 1) * SPAN - SPAN * .3);
+      pin.classList.toggle("seen", q >= .7);
       if (e > .5) best = w.id;
+      if (q > .7) lit = i < N - 1 ? cum.at(i) + (cum.at(i + 1) - cum.at(i)) * ease((q - .7) / .3) : cum.at(i); else if (q > 0) lit = Math.max(lit, cum.at(i));
+      const v = $("video", m);
+      if (v) { if (e > .02) { if (!v.src) v.src = v.dataset.src; v.paused && v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
     });
+    $(".r-mask", svg).setAttribute("stroke-dashoffset", (total - lit).toFixed(1));
+    stage.style.setProperty("--shade", Math.max(...texts.map(t => +t.style.getPropertyValue("--t") || 0)).toFixed(3));
     if (best && best !== here) { here = best; history.replaceState(null, "", link("where/" + best)); markHere("where", best); }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+  const onResize = () => { build(); onScroll(); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
+  build();
 
-  // a pin (in the intro or the menu) takes you to the moment its world is fully open
+  // a pin (on the map or in the menu) takes you to the moment its world is fully open
   const jump = id => {
-    const sec = secs.find(x => x.dataset.id === id);
-    const y = sec ? sec.offsetTop + .52 * (sec.offsetHeight - innerHeight) : 0;
+    const i = worlds.findIndex(w => w.id === id);
+    const y = map.offsetTop + (i < 0 ? 0 : (START + (i + .52) * SPAN) * (map.offsetHeight - innerHeight));
     scrollTo({ top: y, behavior: Math.abs(y - scrollY) > innerHeight * 3 ? "auto" : "smooth" });
   };
-  app.querySelectorAll(".we-pin").forEach(a => a.addEventListener("click", e => { e.preventDefault(); jump(a.getAttribute("href").split("/").pop()); }));
+  pins.forEach(a => a.addEventListener("click", e => { e.preventDefault(); jump(a.dataset.id); }));
   if (chapterId && chapterId !== "everywhere") requestAnimationFrame(() => { jump(chapterId); onScroll(); }); else { scrollTo(0, 0); onScroll(); }
-  return { jump, cleanup: () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll);
+  return { jump, cleanup: () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onResize);
     app.querySelectorAll(".we video").forEach(v => v.pause()); } };
 }
 
@@ -1128,15 +1154,15 @@ if (/[?&]shade=old\b/.test(location.search)) document.body.classList.add("shade-
 const ARROW_L = '<svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M23 6H2M7 1 2 6l5 5"/></svg>';
 const ARROW_R = '<svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6h21M17 1l5 5-5 5"/></svg>';
 document.body.insertAdjacentHTML("beforeend", `<nav class="corner" aria-label="Previous and next page">
-  <a class="back">${ARROW_L}<span>BACK</span></a>
-  <a class="fwd"><span></span>${ARROW_R}</a></nav>`);
+  <a class="back">${ARROW_L}</a>
+  <a class="fwd">${ARROW_R}</a></nav>`);
 function updateCorner() {
   const path = location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
   const key = orderKey(path), i = key ? ORDER.findIndex(([p]) => p === key) : -1;
   const prev = i > 0 ? ORDER[i - 1] : HOME_PAGE, next = ORDER[i + 1] || HOME_PAGE;   // from Home (or a page outside the order) NEXT is About Us
   const back = $(".corner .back"), fwd = $(".corner .fwd");
   back.href = link(prev[0]); back.title = back.ariaLabel = "Back to " + prev[1].toLowerCase(); back.hidden = !path;
-  fwd.href = link(next[0]); $("span", fwd).textContent = "NEXT: " + next[1]; fwd.ariaLabel = "Next: " + next[1].toLowerCase();
+  fwd.href = link(next[0]); fwd.title = "Next: " + next[1].toLowerCase(); fwd.ariaLabel = fwd.title;
   $(".corner").hidden = !path;                                                          // Home: just the menu
 }
 addEventListener("hashchange", () => route(false));
