@@ -439,7 +439,7 @@ function mountHome(app) {
     ctx.clearRect(0, 0, W, W); hits = [];
     ctx.save(); ctx.clip(outline, "nonzero");
     ctx.fillStyle = "#101113"; ctx.fill(outline);
-    if (PLAYMODE) peekThrough();
+    if (PLAYMODE) { peekThrough(); if (peep && !peep.classList.contains("open")) placePeep(); }
 
     for (const R of (PLAYMODE ? [] : routes)) {
       R.offset -= speed * dt;
@@ -560,7 +560,11 @@ function mountHome(app) {
     $(".peep-x", peep).addEventListener("click", closeFilm);
     vid.addEventListener("ended", closeFilm);
     addEventListener("keydown", e => e.key === "Escape" && closeFilm());
-    addEventListener("resize", placePeep); requestAnimationFrame(placePeep);
+    addEventListener("resize", placePeep);
+    vid.muted = true;                                 // muted so browsers let it start on its own
+    const go = () => vid.paused && !peep.classList.contains("open") && vid.play().catch(() => {});
+    go(); vid.addEventListener("canplay", go, { once: true });
+    document.addEventListener("visibilitychange", go); addEventListener("pointerdown", go, { once: true });
   }
 
   function nearest() {
