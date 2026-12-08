@@ -122,8 +122,8 @@ const HOME_STILLS = [
 const WHERE = [
   { word: "AIR",    clip: WP + "2024/02/ff-above-web.mp4",                       line: "Drone and aerial — the view from above." },
   { word: "SEA",    clip: WP + "2024/02/ff-below-web.mp4",                       line: "Deep-sea capabilities — the view from below." },
-  { word: "STUDIO", clip: WP + "2024/02/FlatteryFilms-STUDIO-NETWORK.mp4",       line: "Studio, network, product and marketing." },
   { word: "LAND",   clip: WP + "2024/03/Flattery-Films-on-the-Ground-FINALRECUT.mp4", line: "On the ground, wherever the story is." },
+  { word: "STUDIO", clip: WP + "2024/02/FlatteryFilms-STUDIO-NETWORK.mp4",       line: "Studio, network, product and marketing." },
 ];
 const REEL = WP + "2024/03/Flattery-Films-on-the-Ground-FINALRECUT.mp4";   // stand-in until the new reel is cut
 
@@ -246,7 +246,7 @@ const ABOUT_INTRO = [   // copy from Sasha, 8 Dec 2026
     },
 ];
 const WHERE_INTRO = { id: "everywhere", intro: true, img: IMG + "alaska-helicopter-glacier.jpg", kicker: LABELS.go, title: "EVERYWHERE!",
-  lede: "Air · Sea · Studio · Land.", paras: ["Flattery will get you everywhere!"] };
+  lede: "Air · Sea · Land · Studio.", paras: ["Flattery will get you everywhere!"] };
 // placeholder clips (assets/video) — swap for the real ones when they're cut
 const WHERE_CLIPS = { AIR: ["assets/video/where-air-flight.mp4", "assets/img/posters/where-air-flight.jpg"],
                       LAND: ["assets/video/where-land-car-rollover.mp4", "assets/img/posters/where-land-car-rollover.jpg"] };
@@ -295,15 +295,17 @@ function mountHome(app) {
   const COLOR_REACH = 1.3;  // how far the colour spreads from the cursor, in frame-widths
 
   // 3) OUTLINE — the film-strip outline around the logo (sizes are px at a 520px-wide logo; they scale with it)
-  const GAP    = 9.5;   // px from one perforation to the next
-  const HOLE_W = 3;   // perforation length (along the outline), px
-  const HOLE_H = 5;     // perforation height (across the outline), px
-  const ROUND  = 0.9;   // corner rounding of each perforation, px
+  const GAP    = 8;     // px from one dot to the next
+  const DOT    = 1.7;   // dot radius, px — little round dots, like the PLAY ring
+  const DOTS   = new URLSearchParams(location.search).get("home") !== "strip";   // ?home=strip keeps the old film perforations
+  const HOLE_W = 3;   // (strip version) perforation length (along the outline), px
+  const HOLE_H = 5;     // (strip version) perforation height (across the outline), px
+  const ROUND  = 0.9;   // (strip version) corner rounding of each perforation, px
   const OUTLINE_SPEED       = 6;   // how fast the outline runs, px per second
   const OUTLINE_HOVER_SPEED = 20;  // outline speed while the cursor is on the logo
   const REACH  = 80;    // cursor influence radius, px
   const PUSH   = 10;    // how far perforations lift away from the cursor, px
-  const BAND   = 12;    // width of the faint film strip under the holes, px (0 = none)
+  const BAND   = DOTS ? 0 : 12;    // width of the faint film strip under the holes, px (0 = none)
 
   // Logo outline from Sasha's vector (assets/img/brand/ff-logo-engraved.svg), centred on 0,0, scaled so the width is 1.
   // [0] = the bottom/right F, [1] = the top/left F; the gap between them is the diagonal arrow.
@@ -519,7 +521,9 @@ function mountHome(app) {
         hd.glow += (f - hd.glow) * 0.1;
         ctx.globalAlpha = Math.min(1, 0.9 + hd.glow * 0.5);
         ctx.fillStyle = hd.glow > 0.05 ? "#fff" : "#A30101";
-        const grow = 1 + hd.glow * 0.35, w = HOLE_W * K * grow, hh = HOLE_H * K * grow;
+        const grow = 1 + hd.glow * 0.35;
+        if (DOTS) { ctx.beginPath(); ctx.arc(hx + hd.lx, hy + hd.ly, DOT * K * grow, 0, Math.PI * 2); ctx.fill(); return; }
+        const w = HOLE_W * K * grow, hh = HOLE_H * K * grow;
         ctx.save(); ctx.translate(hx + hd.lx, hy + hd.ly); ctx.rotate(ang);
         ctx.beginPath(); ctx.roundRect(-w / 2, -hh / 2, w, hh, ROUND * K); ctx.fill();
         ctx.restore();
@@ -873,28 +877,35 @@ function mountAbout(app) {
 // ---- PAGE · WE GO EVERYWHERE (where/) — one map: four red pins joined by a dotted route.
 //      Scrolling opens each world out of its pin into the whole screen, holds while its words come in,
 //      then closes it back into the dot while the route draws itself, dot by dot, to the next pin ----
-//   PIN = where each world's dot sits [left %, top %] — kept to the right and low, the words live on the left
-const WHERE_PINS = { AIR: [65, 21], SEA: [90, 42], STUDIO: [81, 82], LAND: [64, 63] };
+//   The map is Sasha's topography (assets/img/where/topography.svg, 3202 × 1606). Pins and route are in the map's own units,
+//   so they stay on the same hills and contour lines at any screen size. The route was traced along the contour lines.
+const WHERE_MAP = { w: 3202, h: 1606, keepRight: 150 };   // keepRight = map units we may crop off the right edge (the left is where the words are)
+const WHERE_PINS = { AIR: [2130, 470], SEA: [2800, 560], LAND: [2760, 1120], STUDIO: [2160, 1180] };
+const WHERE_ROUTE = { cum: [0, 758.0, 1378.0, 2683.3], total: 2683.3,
+  d: "M2130 470 L2229 461 L2247 455 L2265 448 L2303 435 L2331 420 L2360 406 L2387 392 L2412 381 L2434 372 L2453 366 L2471 363 L2490 363 L2510 366 L2531 371 L2553 378 L2577 388 L2603 399 L2630 414 L2658 431 L2686 449 L2712 467 L2736 489 L2758 506 L2777 521 L2800 560 L2805 544 L2816 553 L2825 561 L2831 565 L2837 574 L2841 583 L2844 594 L2846 607 L2846 621 L2844 638 L2841 655 L2837 675 L2832 695 L2827 718 L2822 740 L2818 763 L2815 786 L2813 807 L2812 827 L2812 846 L2812 863 L2812 878 L2811 892 L2809 905 L2806 917 L2802 930 L2797 943 L2791 956 L2785 971 L2779 986 L2774 1003 L2770 1020 L2767 1036 L2765 1053 L2764 1070 L2764 1088 L2766 1106 L2760 1120 L2773 1144 L2779 1166 L2786 1190 L2794 1216 L2801 1242 L2807 1268 L2811 1293 L2814 1317 L2815 1338 L2814 1356 L2810 1372 L2804 1384 L2797 1395 L2787 1403 L2776 1409 L2763 1414 L2748 1418 L2733 1421 L2717 1422 L2700 1423 L2683 1423 L2666 1423 L2648 1422 L2629 1421 L2609 1419 L2588 1417 L2566 1415 L2543 1412 L2520 1409 L2498 1405 L2478 1400 L2460 1393 L2445 1383 L2433 1372 L2424 1357 L2417 1340 L2412 1319 L2408 1296 L2404 1270 L2400 1242 L2395 1211 L2388 1178 L2380 1144 L2368 1110 L2355 1076 L2339 1047 L2322 1024 L2304 1009 L2285 1003 L2266 1007 L2248 1020 L2232 1039 L2218 1062 L2205 1084 L2193 1109 L2187 1122 L2182 1134 L2160 1180" };
 function mountWhere(app, chapterId) {
   const worlds = WHERE.map((w, i) => ({ id: w.word.toLowerCase(), n: String(i + 1).padStart(2, "0"), word: w.word, line: w.line,
-    pin: WHERE_PINS[w.word] || [70, 50],
+    pin: WHERE_PINS[w.word] || [2400, 800],
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
   const N = worlds.length, START = .03, SPAN = (1 - START) / N;    // the first world starts opening on the first scroll
+  const M = WHERE_MAP;
   app.classList.remove("iris");
   app.innerHTML = `<main class="we">
-    <div class="crumb">${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND</div>
+    <div class="crumb">${LABELS.go} &nbsp;/&nbsp; AIR · SEA · LAND · STUDIO</div>
     <section class="we-map" style="height:${100 + N * 300}vh">
       <div class="we-stage">
-        <div class="we-topo" aria-hidden="true"></div>
+        <div class="we-geo under" aria-hidden="true"><img class="we-topo" src="assets/img/where/topography.svg" alt=""></div>
         ${worlds.map(w => `<div class="we-media" data-id="${w.id}">${w.clip ? `<video muted loop playsinline preload="none" data-src="${w.clip}" poster="${w.img}"></video>` : `<img src="${w.img}" alt="" loading="lazy">`}</div>`).join("")}
         <div class="we-shade"></div>
-        <svg class="we-route" aria-hidden="true"><defs><mask id="we-mask" maskUnits="userSpaceOnUse"><path class="r-mask"/></mask></defs>
-          <path class="r-faint"/><path class="r-lit" mask="url(#we-mask)"/></svg>
+        <div class="we-geo over">
+          <svg class="we-route" viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true"><defs><mask id="we-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${M.w}" height="${M.h}"><path class="r-mask" d="${WHERE_ROUTE.d}"/></mask></defs>
+            <path class="r-faint" d="${WHERE_ROUTE.d}"/><path class="r-lit" d="${WHERE_ROUTE.d}" mask="url(#we-mask)"/></svg>
+          ${worlds.map((w, i) => `<a class="we-pin${w.pin[0] > M.w * .8 ? " left" : ""}" data-id="${w.id}" href="${link("where/" + w.id)}" style="left:${w.pin[0] / M.w * 100}%;top:${w.pin[1] / M.h * 100}%;--k:${i}"><i></i><b>${w.n} · ${w.word}</b></a>`).join("")}
+        </div>
         <div class="we-copy"><div class="kicker">${LABELS.go}</div>
           <h1 class="we-title"><span class="out">EVERY</span><span class="fill">WHERE!</span></h1>
-          <p class="we-sub">AIR · SEA · STUDIO · LAND</p></div>
-        ${worlds.map(w => `<a class="we-pin" data-id="${w.id}" href="${link("where/" + w.id)}" style="left:${w.pin[0]}%;top:${w.pin[1]}%"><i></i><b>${w.n} · ${w.word}</b></a>`).join("")}
+          <p class="we-sub">AIR · SEA · LAND · STUDIO</p></div>
         ${worlds.map(w => `<div class="we-text" data-id="${w.id}"><div class="kicker">${LABELS.go} · ${w.n}</div><h2>${w.word}</h2><p>${w.line}</p></div>`).join("")}
         <div class="mp-scroll"><span>SCROLL</span><i></i><span>DOWN</span></div>
       </div>
@@ -905,28 +916,20 @@ function mountWhere(app, chapterId) {
   const map = $(".we-map", app), stage = $(".we-stage", app), svg = $(".we-route", app);
   const media = [...app.querySelectorAll(".we-media")], texts = [...app.querySelectorAll(".we-text")], pins = [...app.querySelectorAll(".we-pin")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // the route: a smooth curve through the pins (drawn in screen pixels so the dots stay round)
-  let pts = [], cum = [0], total = 1;
+  // fit the map to the screen (cover, kept to the right) and work out where each pin lands on screen
+  let pts = [];
+  const { cum, total } = WHERE_ROUTE;
   const build = () => {
-    const W = innerWidth, H = innerHeight;
-    pts = worlds.map(w => [W * w.pin[0] / 100, H * w.pin[1] / 100]);
-    let d = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 0; i < pts.length - 1; i++) {                       // Catmull-Rom through the pins, as cubic curves
-      const p0 = pts.at(Math.max(0, i - 1)), p1 = pts.at(i), p2 = pts.at(i + 1), p3 = pts.at(Math.min(pts.length - 1, i + 2));
-      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
-    }
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.querySelectorAll("path").forEach(p => p.setAttribute("d", d));
-    const probe = $(".r-faint", svg); total = probe.getTotalLength();
-    // how far along the route each pin sits
-    cum = pts.map(([x, y]) => { let best = 0, bd = 1e9; for (let L = 0; L <= total; L += 4) { const q = probe.getPointAtLength(L), dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < bd) { bd = dd; best = L; } } return best; });
+    const W = innerWidth, H = innerHeight, k = Math.max(W / M.w, H / M.h);
+    const ox = Math.min(0, W - (M.w - M.keepRight) * k), oy = (H - M.h * k) / 2;
+    app.querySelectorAll(".we-geo").forEach(g => Object.assign(g.style, { left: ox + "px", top: oy + "px", width: M.w * k + "px", height: M.h * k + "px" }));
+    pts = worlds.map(w => [ox + w.pin[0] * k, oy + w.pin[1] * k]);
     $(".r-mask", svg).setAttribute("stroke-dasharray", `${total} ${total}`);
   };
   let here = "", ticking = false;
   const tick = () => {
     ticking = false;
     const r = map.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
-    stage.style.setProperty("--drift", (p * -6).toFixed(2) + "vh");   // the map drifts slowly as you travel
     stage.style.setProperty("--intro", clamp(1 - (p - START * .3) / (SPAN * .2)).toFixed(3));   // the title fades as AIR opens
     let lit = 0, open = 0, best = p < START + SPAN * .15 ? "everywhere" : "";
     worlds.forEach((w, i) => {
@@ -974,7 +977,7 @@ function mountWhereStory(app, chapterId) {
     img: (WHERE_CLIPS[w.word] || [])[1] || WHERE_STILLS[w.word],
     clip: w.word === "STUDIO" ? null : (WHERE_CLIPS[w.word] || [w.clip])[0] }));
     const list = [WHERE_INTRO, ...worlds];
-  return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · STUDIO · LAND`,
+  return mountStory(app, { list, total: list.length, base: "where", crumb: `${LABELS.go} &nbsp;/&nbsp; AIR · SEA · LAND · STUDIO`,
     onShow: c => markHere("where", c.id) }, chapterId);
 }
 
@@ -1221,8 +1224,28 @@ if (/[?&]shade=old\b/.test(location.search)) document.body.classList.add("shade-
 const ARROW_L = '<svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M23 6H2M7 1 2 6l5 5"/></svg>';
 const ARROW_R = '<svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6h21M17 1l5 5-5 5"/></svg>';
 document.body.insertAdjacentHTML("beforeend", `<nav class="corner" aria-label="Previous and next page">
+  <a class="all" role="button" tabindex="0" hidden><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></a>
   <a class="back">${ARROW_L}</a>
   <a class="fwd">${ARROW_R}</a></nav>`);
+// the grid button (and Esc): jump out of a long section — opens the menu on that section's pictures
+function sectionOf(path) {
+  const [a, b] = path.split("/");
+  if (a === "who") return [LABELS.team, "See all bios"];
+  if (a === "what" && b && PROJECTS.find(x => x.id === b)) return [LABELS.projects, "See all projects"];
+  if (a === "what") return [LABELS.what, "See all of " + LABELS.what.toLowerCase()];
+  if (a === "where" || a === "where-classic") return [LABELS.go, "See all places"];
+  return null;
+}
+function openSection() {
+  const sec = sectionOf(location.hash.replace(/^#\/?/, "")); if (sec) window.FFMenu.openAt(sec[0]);
+}
+addEventListener("keydown", e => {                      // Esc: close what's open first (menu, film, video); otherwise step out of the section
+  if (e.key !== "Escape" || document.body.classList.contains("open") || document.body.classList.contains("film-open")) return;
+  if (document.querySelector(".player:not([hidden]), .lightbox.show")) return;
+  if (sectionOf(location.hash.replace(/^#\/?/, ""))) { e.preventDefault(); openSection(); }
+}, true);
+document.addEventListener("click", e => { if (e.target.closest(".corner .all")) { e.preventDefault(); openSection(); } });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest?.(".corner .all")) { e.preventDefault(); openSection(); } });
 function updateCorner() {
   const path = location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
   const key = orderKey(path), i = key ? ORDER.findIndex(([p]) => p === key) : -1;
@@ -1231,6 +1254,8 @@ function updateCorner() {
   back.href = link(prev[0]); back.title = back.ariaLabel = "Back to " + prev[1].toLowerCase(); back.hidden = !path;
   fwd.href = link(next[0]); fwd.title = "Next: " + next[1].toLowerCase(); fwd.ariaLabel = fwd.title;
   $(".corner").hidden = !path;                                                          // Home: just the menu
+  const sec = sectionOf(path), all = $(".corner .all");
+  all.hidden = !sec; if (sec) { all.title = sec[1] + " (Esc)"; all.ariaLabel = sec[1]; }
 }
 addEventListener("hashchange", () => route(false));
 document.addEventListener("click", e => {          // crumbs + end-card buttons that open the menu

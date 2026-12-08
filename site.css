@@ -394,6 +394,9 @@ a.head{text-decoration:none}
   border:1px solid rgba(255,255,255,.28);box-shadow:0 4px 18px rgba(0,0,0,.12);transition:background .3s,transform .3s}
 .corner a:hover{background:rgba(246,244,239,.85);transform:translateY(-1px)}
 .corner svg{width:20px;height:10px;display:block;flex:none;transition:transform .3s}
+.corner .all{margin-right:6px}
+.corner .all svg{width:14px;height:14px}
+.corner .all:hover svg{transform:scale(1.12)}
 .corner .fwd svg{color:var(--red)}
 .corner .back:hover svg{transform:translateX(-3px)}
 .corner .fwd:hover svg{transform:translateX(3px)}
@@ -658,8 +661,10 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
    WE GO EVERYWHERE (7 Dec 2026) — a dotted "map" with red pins; each world opens out of its pin
    ===================================================================== */
 .we{position:relative}
-.we-topo{position:absolute;inset:-8vh 0;z-index:0;pointer-events:none;opacity:.09;transform:translateY(var(--drift,0));
-  background:url(assets/img/where/topography.svg) center/cover no-repeat}   /* Sasha's topography (Adobe Stock 2064541404), very faint */
+.we-geo{position:absolute;pointer-events:none}             /* the map, fitted to the screen by the script */
+.we-geo.under{z-index:0}
+.we-geo.over{z-index:4}
+.we-topo{display:block;width:100%;height:100%;opacity:.09}   /* Sasha's topography (Adobe Stock 2064541404), very faint */
 .we .crumb{position:absolute;z-index:7}
 .we-map{position:relative}
 .we-stage{position:sticky;top:0;height:100vh;overflow:hidden}
@@ -669,27 +674,29 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
   background:linear-gradient(90deg,rgba(6,6,7,.8) 0,rgba(6,6,7,.45) calc(7vw + 360px),rgba(6,6,7,0) calc(7vw + 700px)),
     linear-gradient(180deg,rgba(6,6,7,.32) 0%,rgba(6,6,7,0) 14%)}
 /* the route: a line made of tiny dots — faint all the way, red where you've already travelled */
-.we-route{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:calc(1 - var(--open,0))}
+.we-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:calc(1 - var(--open,0));overflow:visible}
 .we-route path{fill:none;stroke-linecap:round}
-.we-route .r-faint{stroke:rgba(233,230,223,.3);stroke-width:1.8;stroke-dasharray:0 8}
-.we-route .r-lit{stroke:var(--red);stroke-width:2.6;stroke-dasharray:0 8}
-.we-route .r-mask{stroke:#fff;stroke-width:14}
+.we-route .r-faint{stroke:rgba(233,230,223,.34);stroke-width:4;stroke-dasharray:0 15}
+.we-route .r-lit{stroke:var(--red);stroke-width:5.6;stroke-dasharray:0 15}
+.we-route .r-mask{stroke:#fff;stroke-width:30}
 .we-copy{position:absolute;left:7vw;top:50%;transform:translateY(-50%);z-index:4;opacity:var(--intro,1)}
-.we-title{font-weight:600;font-size:clamp(70px,12.5vw,210px);line-height:.92;letter-spacing:.02em;margin-top:3vh}
+.we-title{font-weight:600;font-size:clamp(52px,8.2vw,140px);line-height:.92;letter-spacing:.02em;margin-top:3vh}
 .we-title span{display:block}
 .we-title .out{color:transparent;-webkit-text-stroke:2px var(--red)}
 .we-sub{font-size:11px;letter-spacing:.45em;color:var(--dim);margin-top:4vh}
-.we-pin{position:absolute;z-index:5;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--dim);font-size:10px;letter-spacing:.35em;
-  transform:translate(-7px,-50%);transition:color .3s;opacity:calc(1 - var(--open,0))}
+.we-pin{position:absolute;display:flex;align-items:center;gap:20px;text-decoration:none;color:var(--dim);font-size:10px;letter-spacing:.35em;
+  transform:translate(-11px,-50%);transition:color .3s;opacity:calc(1 - var(--open,0));pointer-events:auto}
+.we-pin.left{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-50%)}
 .we-pin b{font-weight:400;opacity:var(--d,1);white-space:nowrap}
-.we-pin i{position:relative;width:14px;height:14px;border-radius:50%;background:rgba(163,1,1,.55);flex:none;transition:background .4s,transform .3s}
-.we-pin i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dotted rgba(233,230,223,.32)}   /* a faint dotted ring, like the route */
-.we-pin.seen i,.we-pin.now i{background:var(--red)}
-.we-pin.now i{animation:we-pulse 2.6s ease-out infinite}
+.we-pin i{position:relative;width:22px;height:22px;border-radius:50%;background:var(--red);flex:none;transition:transform .3s;
+  animation:we-pulse 2.6s ease-out infinite;animation-delay:calc(var(--k,0) * -.65s)}
+.we-pin i::after{content:"";position:absolute;inset:-11px;border-radius:50%;border:1.5px dotted rgba(233,230,223,.32)}   /* a faint dotted ring, like the route */
+.we-pin:not(.seen):not(.now) i{background:rgba(163,1,1,.75)}
 .we-pin.now{color:var(--ink)}
+.we-pin.now i{animation-duration:1.6s}
 .we-pin:hover{color:var(--ink)}
-.we-pin:hover i{transform:scale(1.3)}
-@keyframes we-pulse{0%{box-shadow:0 0 0 0 rgba(163,1,1,.6)}70%{box-shadow:0 0 0 20px rgba(163,1,1,0)}100%{box-shadow:0 0 0 0 rgba(163,1,1,0)}}
+.we-pin:hover i{transform:scale(1.2)}
+@keyframes we-pulse{0%{box-shadow:0 0 0 0 rgba(163,1,1,.7)}70%{box-shadow:0 0 0 26px rgba(163,1,1,0)}100%{box-shadow:0 0 0 0 rgba(163,1,1,0)}}
 .we .mp-scroll{z-index:6;opacity:var(--intro,1)}
 .we-text{position:absolute;z-index:6;left:7vw;bottom:18vh;max-width:560px;pointer-events:none;opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0)) * 24px))}
 .we-text h2{font-weight:300;font-size:clamp(48px,8vw,130px);letter-spacing:.2em;line-height:1;margin:2.4vh 0}
