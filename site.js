@@ -1242,7 +1242,7 @@ function openSection() {
 addEventListener("keydown", e => {                      // Esc: close what's open first (menu, film, video); otherwise step out of the section
   if (e.key !== "Escape" || document.body.classList.contains("open") || document.body.classList.contains("film-open")) return;
   if (document.querySelector(".player:not([hidden]), .lightbox.show")) return;
-  if (sectionOf(location.hash.replace(/^#\/?/, ""))) { e.preventDefault(); openSection(); }
+  if (sectionOf(location.hash.replace(/^#\/?/, ""))) { e.preventDefault(); e.stopPropagation(); openSection(); }
 }, true);
 document.addEventListener("click", e => { if (e.target.closest(".corner .all")) { e.preventDefault(); openSection(); } });
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest?.(".corner .all")) { e.preventDefault(); openSection(); } });
