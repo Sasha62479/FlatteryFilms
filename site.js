@@ -599,6 +599,10 @@ function mountHome(app) {
     document.body.classList.remove("film-open"); vid && vid.pause(); };
 }
 
+// Safari draws the "iris" (photo opening as a circle) unreliably — it showed the last bio's photo everywhere.
+// There, the photos crossfade instead.
+if (/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)) document.documentElement.classList.add("no-iris");
+
 // =====================================================================
 //  SHARED · links, menu, page switching
 // =====================================================================
@@ -922,7 +926,8 @@ function mountWhere(app, chapterId) {
   let pts = [];
   const { cum, total } = WHERE_ROUTE;
   const build = () => {
-    const W = innerWidth, H = innerHeight, tall = W / H < 1.05;
+    const W = stage.clientWidth, H = stage.clientHeight, tall = W / H < 1.05;
+    lastSize = W + "x" + H;
     let k, ox, oy;
     if (tall) {                                     // phones / upright tablets: words on top, the map with its route underneath
       const [x0, y0, x1, y1] = M.box, rx = 24, ry = H * .38, rw = W - 48, rh = H * .47;
@@ -946,7 +951,7 @@ function mountWhere(app, chapterId) {
     worlds.forEach((w, i) => {
       const q = clamp((p - START - i * SPAN) / SPAN);                       // 0 → 1 across this world's stretch of scroll
       const e = still ? (q > .05 && q < .95 ? 1 : 0) : q < .45 ? ease(q / .45) : q < .72 ? 1 : ease(1 - (q - .72) / .28);
-      const [cx, cy] = pts.at(i), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
+      const [cx, cy] = pts.at(i), far = Math.hypot(Math.max(cx, stage.clientWidth - cx), Math.max(cy, stage.clientHeight - cy)) + 40;
       const m = media.at(i), t = texts.at(i), pin = pins.at(i);
       m.style.clipPath = `circle(${(e * far).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       m.style.setProperty("--z", (1.15 - .15 * e).toFixed(4));
@@ -966,7 +971,8 @@ function mountWhere(app, chapterId) {
     if (best && best !== here) { here = best; history.replaceState(null, "", link("where/" + best)); markHere("where", best); }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
-  const onResize = () => { build(); onScroll(); };
+  let lastSize = "";
+  const onResize = () => { if (stage.clientWidth + "x" + stage.clientHeight === lastSize) return; build(); onScroll(); };   // the phone's address bar sliding doesn't count
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
   build();
 
