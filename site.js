@@ -881,7 +881,7 @@ function mountAbout(app) {
 //      then closes it back into the dot while the route draws itself, dot by dot, to the next pin ----
 //   The map is Sasha's topography (assets/img/where/topography.svg, 3202 × 1606). Pins and route are in the map's own units,
 //   so they stay on the same hills and contour lines at any screen size. The route was traced along the contour lines.
-const WHERE_MAP = { w: 3202, h: 1606, keepRight: 150 };   // keepRight = map units we may crop off the right edge (the left is where the words are)
+const WHERE_MAP = { w: 3202, h: 1606, keepRight: 150, box: [2100, 333, 2876, 1453] };   // box = the part with the route, fitted in on tall (phone) screens   // keepRight = map units we may crop off the right edge (the left is where the words are)
 const WHERE_PINS = { AIR: [2130, 470], SEA: [2800, 560], LAND: [2760, 1120], STUDIO: [2160, 1180] };
 const WHERE_ROUTE = { cum: [0, 758.0, 1378.0, 2683.3], total: 2683.3,
   d: "M2130 470 L2229 461 L2247 455 L2265 448 L2303 435 L2331 420 L2360 406 L2387 392 L2412 381 L2434 372 L2453 366 L2471 363 L2490 363 L2510 366 L2531 371 L2553 378 L2577 388 L2603 399 L2630 414 L2658 431 L2686 449 L2712 467 L2736 489 L2758 506 L2777 521 L2800 560 L2805 544 L2816 553 L2825 561 L2831 565 L2837 574 L2841 583 L2844 594 L2846 607 L2846 621 L2844 638 L2841 655 L2837 675 L2832 695 L2827 718 L2822 740 L2818 763 L2815 786 L2813 807 L2812 827 L2812 846 L2812 863 L2812 878 L2811 892 L2809 905 L2806 917 L2802 930 L2797 943 L2791 956 L2785 971 L2779 986 L2774 1003 L2770 1020 L2767 1036 L2765 1053 L2764 1070 L2764 1088 L2766 1106 L2760 1120 L2773 1144 L2779 1166 L2786 1190 L2794 1216 L2801 1242 L2807 1268 L2811 1293 L2814 1317 L2815 1338 L2814 1356 L2810 1372 L2804 1384 L2797 1395 L2787 1403 L2776 1409 L2763 1414 L2748 1418 L2733 1421 L2717 1422 L2700 1423 L2683 1423 L2666 1423 L2648 1422 L2629 1421 L2609 1419 L2588 1417 L2566 1415 L2543 1412 L2520 1409 L2498 1405 L2478 1400 L2460 1393 L2445 1383 L2433 1372 L2424 1357 L2417 1340 L2412 1319 L2408 1296 L2404 1270 L2400 1242 L2395 1211 L2388 1178 L2380 1144 L2368 1110 L2355 1076 L2339 1047 L2322 1024 L2304 1009 L2285 1003 L2266 1007 L2248 1020 L2232 1039 L2218 1062 L2205 1084 L2193 1109 L2187 1122 L2182 1134 L2160 1180" };
@@ -922,8 +922,17 @@ function mountWhere(app, chapterId) {
   let pts = [];
   const { cum, total } = WHERE_ROUTE;
   const build = () => {
-    const W = innerWidth, H = innerHeight, k = Math.max(W / M.w, H / M.h);
-    const ox = Math.min(0, W - (M.w - M.keepRight) * k), oy = (H - M.h * k) / 2;
+    const W = innerWidth, H = innerHeight, tall = W / H < 1.05;
+    let k, ox, oy;
+    if (tall) {                                     // phones / upright tablets: words on top, the map with its route underneath
+      const [x0, y0, x1, y1] = M.box, rx = 24, ry = H * .38, rw = W - 48, rh = H * .47;
+      k = Math.min(rw / (x1 - x0), rh / (y1 - y0));
+      ox = rx + (rw - (x1 - x0) * k) / 2 - x0 * k; oy = ry + (rh - (y1 - y0) * k) / 2 - y0 * k;
+    } else {
+      k = Math.max(W / M.w, H / M.h);
+      ox = Math.min(0, W - (M.w - M.keepRight) * k); oy = (H - M.h * k) / 2;
+    }
+    stage.classList.toggle("tall", tall);
     app.querySelectorAll(".we-geo").forEach(g => Object.assign(g.style, { left: ox + "px", top: oy + "px", width: M.w * k + "px", height: M.h * k + "px" }));
     pts = worlds.map(w => [ox + w.pin[0] * k, oy + w.pin[1] * k]);
     $(".r-mask", svg).setAttribute("stroke-dasharray", `${total} ${total}`);

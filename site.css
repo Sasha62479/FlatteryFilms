@@ -737,3 +737,14 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
   .ct-pic .mb-badge{width:26% !important;left:-8%;bottom:-6%}
   .nav-social{padding:24px 24px 36px}
 }
+
+/* We Go Everywhere on tall screens: title at the top, the map below it (the top of the map fades out under the words) */
+.we-stage.tall .we-copy{top:124px;transform:none}
+.we-stage.tall .we-title{margin-top:1.5vh}
+.we-stage.tall .we-sub{margin-top:2vh}
+.we-stage.tall .we-geo.under{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.we-stage.tall .we-pin{gap:14px;font-size:9px;letter-spacing:.28em}
+.we-stage.tall .we-pin i{width:18px;height:18px}
+.we-stage.tall .we-pin.left{transform:translate(calc(-100% + 9px),-50%)}
+.we-stage.tall .we-pin:not(.left){transform:translate(-9px,-50%)}
+@media (max-width:600px){ .we-stage.tall .we-copy{left:20px;top:88px} .we-stage.tall .we-text{left:20px;right:20px;bottom:15vh} }
