@@ -665,6 +665,8 @@ const $ = (sel, root = document) => root.querySelector(sel);
       <div class="list">${MENU.map(item).join("")}</div>
       <ul class="plain">${LINKS.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul>
     </nav>`);
+  { const f = document.querySelector(".foot");            // the social icons again, at the foot of the menu (on phones they live only here)
+    if (f) document.querySelector(".nav").insertAdjacentHTML("beforeend", `<div class="nav-social">${f.innerHTML}</div>`); }
 
   const body = document.body;
   const open = () => body.classList.add("open"), close = () => body.classList.remove("open");

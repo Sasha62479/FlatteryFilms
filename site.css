@@ -706,3 +706,34 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
   .we-text{bottom:16vh;right:7vw}
   .we-shade{background:linear-gradient(0deg,rgba(6,6,7,.82) 0%,rgba(6,6,7,.4) 40%,rgba(6,6,7,0) 66%)}
 }
+
+.nav-social{display:flex;gap:22px;padding:28px 44px 40px;color:#0a0a0a}
+.nav-social a{color:inherit;opacity:.6;transition:opacity .3s}
+.nav-social a:hover{opacity:1;color:var(--red)}
+.nav-social svg{width:20px;height:20px;display:block}
+
+/* =====================================================================
+   SMALL SCREENS — phones (≤ 600px) and tablets (≤ 1024px). Kept last so it wins.
+   ===================================================================== */
+@media (max-width:1024px){
+  /* text over photos: on narrower screens the words cover most of the picture, so the dark is even across it,
+     strongest at the bottom where the words sit */
+  .shade,.iris .shade{background:linear-gradient(0deg,rgba(6,6,7,.9) 0%,rgba(6,6,7,.72) 45%,rgba(6,6,7,.5) 75%,rgba(6,6,7,.55) 100%)}
+  .chap .kicker,.chap h2,.chap p,.chap .svc,.crumb{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+}
+@media (max-width:860px){
+  .wordmark{font-size:20px;letter-spacing:.6em;top:24px}
+}
+@media (max-width:600px){
+  /* header: FLATTERY FILMS small on the left, MENU on the right, one line */
+  .wordmark{font-size:12px;letter-spacing:.42em;padding-left:0;margin:0;top:22px;left:20px;right:auto;transform:none}
+  .burger{top:16px;right:16px}
+  .crumb{top:58px;left:20px;right:20px;font-size:9px;letter-spacing:.28em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* bottom of the screen: the corner buttons only (the social links are on Contact and in the menu) */
+  .foot{display:none}
+  .next{left:20px;transform:none;bottom:26px}
+  .chap.intro{max-height:calc(100vh - 14vh - 150px)}
+  /* Contact: a smaller stamp tucked on the photo's corner */
+  .ct-pic .mb-badge{width:26% !important;left:-8%;bottom:-6%}
+  .nav-social{padding:24px 24px 36px}
+}
