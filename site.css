@@ -752,3 +752,7 @@ body.paper-bl .foot a{color:rgba(10,10,10,.6)}
 /* the home film on an upright screen: show the whole frame once it's open (letterboxed), not a crop */
 @media (max-aspect-ratio:1/1){ .peep.open video{object-fit:contain} }
 @media (max-width:600px){ #logo{width:min(96vw,92vh)} .tagline{margin-top:2vh;font-size:10px;letter-spacing:.38em;padding:0 20px} }
+/* phones: size full-screen pages to the visible screen (between Safari's bars), not the tallest possible */
+@supports (height:100svh){
+  .step{height:100svh} .we-stage{height:100svh} .hero{min-height:100svh}
+}
